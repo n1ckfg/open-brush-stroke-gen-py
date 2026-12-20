@@ -1,0 +1,17 @@
+{
+  "shader": "AdditiveScrolling",
+  "unity_shader": "Brush/Special/AdditiveScrolling",
+  "brush": "(synthetic:AdditiveScrolling)",
+  "brush_guid": "",
+  "prefab_class": "",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.334521484375,
+  "png": "examples/output/shaders/AdditiveScrolling.png",
+  "geometry": "synthetic Ink circle mesh (shader not referenced by any catalog brush)",
+  "geometry_fallback": true,
+  "nonblank_verified": true,
+  "notes": "no catalog brush references this shader; synthetic material used; flat-colour render (unique_colors=2); non-blank verified by nonblack_fraction"
+}

@@ -748,6 +748,15 @@ class TubeBrush(GeometryBrush):
                 geom.m_Texcoord0.v3.append(Vec3.zero)
             elif info.size == 2:
                 geom.m_Texcoord0.v2.append(Vec2.zero)
+            elif info.size == 4:
+                geom.m_Texcoord0.v4.append(Vec4(0.0, 0.0, 0.0, 0.0))
+            info1 = geom.m_Layout.texcoord1
+            if info1.size == 2:
+                geom.m_Texcoord1.v2.append(Vec2.zero)
+            elif info1.size == 3:
+                geom.m_Texcoord1.v3.append(Vec3.zero)
+            elif info1.size == 4:
+                geom.m_Texcoord1.v4.append(Vec4(0.0, 0.0, 0.0, 0.0))
 
     def AppendVert(
         self,
@@ -764,6 +773,7 @@ class TubeBrush(GeometryBrush):
         uv3 = Vec3(uv.x, uv.y, radius)
         tan4 = Vec4(tan.x, tan.y, tan.z, 1.0)
         geom = self.m_geometry
+        use_v3_uv0 = geom.m_Layout.texcoord0.size == 3
         if i >= len(geom.m_Vertices):
             self._ensure_vert_capacity(geom, i)
             geom.m_Vertices.append(v)
@@ -771,19 +781,26 @@ class TubeBrush(GeometryBrush):
                 geom.m_Normals.append(n)
             if geom.m_Layout.bUseColors:
                 geom.m_Colors.append(Color32(c.r, c.g, c.b, c.a))
-            if self.m_Desc.m_TubeStoreRadiusInTexcoord0Z:
+            if use_v3_uv0:
                 geom.m_Texcoord0.v3.append(uv3)
             else:
                 geom.m_Texcoord0.v2.append(uv)
             if geom.m_Layout.bUseTangents:
                 geom.m_Tangents.append(tan4)
+            info1 = geom.m_Layout.texcoord1
+            if info1.size == 2:
+                geom.m_Texcoord1.v2.append(Vec2.zero)
+            elif info1.size == 3:
+                geom.m_Texcoord1.v3.append(Vec3.zero)
+            elif info1.size == 4:
+                geom.m_Texcoord1.v4.append(Vec4(0.0, 0.0, 0.0, 0.0))
         else:
             geom.m_Vertices[i] = v
             if geom.m_Layout.bUseNormals:
                 geom.m_Normals[i] = n
             if geom.m_Layout.bUseColors:
                 geom.m_Colors[i] = Color32(c.r, c.g, c.b, c.a)
-            if self.m_Desc.m_TubeStoreRadiusInTexcoord0Z:
+            if use_v3_uv0:
                 geom.m_Texcoord0.v3[i] = uv3
             else:
                 geom.m_Texcoord0.v2[i] = uv

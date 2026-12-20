@@ -1,19 +1,25 @@
-# Open Brush Stroke Generator — Python Port Status (Phase 1a + 1b + 2 + 3)
+# Open Brush Stroke Generator — Python Port Status (Phase 1a + 1b + 2 + 3 + 4)
 
 This repository is a cross-platform Python port of the deterministic stroke
 geometry portion of the Unity Open Brush C# codebase. The C# repository
-(`/root/work/open-brush-stroke-gen-only`) is treated as a read-only behavioral
-specification. Phase 1a ported the core math/RNG/geometry pipeline and the
-QuadStrip brush family. Phase 1b ports the GeometryBrush family
-(Flat, Thick, Tube, Spray, MidpointPlusLifetimeSpray and the particles geometry
-builder). Phase 2 adds an offscreen wgpu renderer, the shared WGSL shader
-contract (`_common.wgsl`), desktop-branch ports of the 12 shared base Unity
-shaders plus a generic fallback shader, a shader validation CLI, example PNG
-renders, and adapter-dependent smoke tests. The port still does not include
-pointer input, the remaining hull/script brush families, or particle
-simulation/animation.
+(`../open-brush-stroke-gen-only`, override via `OPENBRUSH_SOURCE`) is treated
+as a read-only behavioral specification. Phase 1a ported the core
+math/RNG/geometry pipeline and the QuadStrip brush family. Phase 1b ported the
+core GeometryBrush family (Flat, Thick, Tube, Spray, MidpointPlusLifetimeSpray,
+and GeniusParticles). Phase 2 added an offscreen wgpu renderer, the shared WGSL
+shader contract (`_common.wgsl`), desktop-branch ports of the 12 shared base
+Unity shaders plus a generic fallback shader, a shader validation CLI, example
+PNG renders, and adapter-dependent smoke tests. Phase 3 ported 57 brush
+shaders. Phase 4 completes all remaining catalog brush classes (108 / 108
+manifest descriptors, 121 / 121 total, 0 stubs), adds
+`Stroke.SetParentKeepWorldPosition` and
+`GeniusParticlesBrush.unpack_particle_quads`, ports the 4 remaining portable
+WGSL shaders (73 / 74 Unity shaders, 74 WGSL bodies incl. `Fallback`), and
+fixes renderer/shader fidelity limitations (multi-pass pipelines, per-shader
+`cull_mode`, `additive_min` blending, descriptor blend overrides, and
+bottom-left dissolve dither origin).
 
-- Python: 3.12 (`/root/venv/bin/python`), NumPy, Pillow, pytest.
+- Python: 3.12 (`python3`), NumPy, Pillow, wgpu, pytest.
 - Determinism: formulas and operation order follow the C# source, evaluated in
   Python float64 and packed to `float32` (`uint8` for colors) only when copying
   into `MeshData`, matching Unity's `Mesh` data types. Outputs are bit-identical
@@ -34,7 +40,7 @@ simulation/animation.
 | `Assets/Scripts/Brushes/BrushDescriptor.cs` | `src/openbrush/catalog.py` | `BrushDescriptor` view over extracted JSON with Unity field names and Pythonic aliases, including prefab-script tuning fields. |
 | `Assets/Scripts/BrushCatalog.cs` | `src/openbrush/catalog.py`, `tools/extract_assets.py` | Catalog extraction + `BrushCatalog` facade (GUID/name lookup, manifest/GUI/all lists). |
 | `Assets/Scripts/TiltBrushManifest.cs` | `tools/extract_assets.py` | Parses `Manifest.asset` and `Manifest_Experimental.asset`, resolving asset GUIDs via `.meta` files, plus `m_Supersedes` hidden compatibility descriptors. |
-| `Assets/Scripts/ControlPoint.cs`, `StrokeData.cs`, `Stroke.cs` | `src/openbrush/stroke.py` | Ported `ControlPoint`, `StrokeData`, `Stroke` lifecycle (`Recreate`, `Uncreate`, `SetParent`, `LeftTransformControlPoints`, `m_ControlPointsToDrop`). |
+| `Assets/Scripts/ControlPoint.cs`, `StrokeData.cs`, `Stroke.cs` | `src/openbrush/stroke.py` | Ported `ControlPoint`, `StrokeData`, `Stroke` lifecycle (`Recreate`, `Uncreate`, `SetParent`, `SetParentKeepWorldPosition`, `LeftTransformControlPoints`, `m_ControlPointsToDrop`). |
 | `Assets/Scripts/PointerScript.cs` | `src/openbrush/canvas.py` | Ported replay subset: `GetTransformForLine`, `BeginLineFromMemory`, `UpdateLineFromStroke`, `ApplyChangesToVisuals`, `FinalizeSolitaryBrush`, `RecreateLineFromMemory`, deterministic replay clock wiring. |
 | `Assets/Scripts/CanvasScript.cs` | `src/openbrush/canvas.py` | Minimal `Canvas` stand-in holding a `pose` TrTransform; no scene graph/rendering. |
 | `Assets/Scripts/Brushes/BaseBrushScript.cs` | `src/openbrush/brushes/base.py` | Ported: `Create`, `InitBrush`, `UpdatePosition_LS`, `PressuredSize`, `PressuredRandomSize`, `PressuredOpacity`, `GetSpawnInterval`, `ComputeSurfaceFrameNew`, `ComputeST` (including explicit index offsets), `ComputeS`, `ComputeTangentSpaceForQuads`, `MirrorQuadFace`, `MirrorTangents`, `HashFloat01`, `FinalizeSolitaryBrush`. |
@@ -49,8 +55,13 @@ simulation/animation.
 | `Assets/Scripts/Brushes/TubeBrush.cs` | `src/openbrush/brushes/tube.py` | Ported cross-sections, soft/hard edges, end caps, `LoftedProfile` and shape modifiers (`DoubleSidedTaper`, `Sin`, `Comet`, `Taper`, `Petal`), uv0 radius-in-Z layout, preview reset clearing displacements. |
 | `Assets/Scripts/Brushes/SprayBrush.cs` | `src/openbrush/brushes/spray.py` | Ported spray quads, atlas V selection, spawn interval, salts, preview decay timers and `m_DecayedKnots` accounting, preview reset. |
 | `Assets/Scripts/Brushes/MidpointPlusLifetimeSprayBrush.cs` | `src/openbrush/brushes/midpoint_spray.py` | Ported midpoint quads, uv0/uv1 layout with lifetime creation time in `uv1.w`, deterministic birth-time switch. |
-| `Assets/Scripts/Brushes/GeniusParticlesBrush.cs` | `src/openbrush/brushes/particles.py` | Ported geometry side: particle quads, rotation/alpha/atlas salts, uv0 time/rotation, uv1 position, normals-as-position, preview decay and single-particle fallback finalize. The vertex-data overload contract from `ARCHITECTURE.md` §6 is not modeled (see gaps). |
-| All other `Assets/Scripts/Brushes/*.cs` | `src/openbrush/brushes/stubs.py` | Clearly marked stubs (`StubBrush`) that raise `NotImplementedError`; not half-ported. |
+| `Assets/Scripts/Brushes/GeniusParticlesBrush.cs` | `src/openbrush/brushes/particles.py` | Ported geometry side: particle quads, rotation/alpha/atlas salts, uv0 time/rotation, uv1 position, normals-as-position, preview decay, single-particle fallback finalize, plus `ParticleQuadData` and `unpack_particle_quads()` vertex-data unpack helper. |
+| `Assets/Scripts/Brushes/HullBrush.cs`, `ConcaveHullBrush.cs` | `src/openbrush/brushes/hull.py`, `src/openbrush/convex_hull.py` | Ported with zero-dependency deterministic 3D Quickhull (`convex_hull_3d`), all `KnotConversion` modes, faceted/smooth angle-weighted normals, interior tracking, and simplify modes. |
+| `Assets/Scripts/Brushes/SliceBrush.cs` | `src/openbrush/brushes/slice.py` | Ported parallel-transport quad slice brush with length-in-meters `uv0.z`. |
+| `Assets/Scripts/Brushes/SquareBrush.cs`, `Square3DPrintBrush.cs`, `PrintableBrush.cs` | `src/openbrush/brushes/square.py` | Ported rectangular, beveled 3D-print (all 6 start/end/flip cases), and envelope-tapered printable brushes. |
+| `Assets/Scripts/Brushes/TetraBrush.cs`, `BubbleWandBrush.cs` | `src/openbrush/brushes/tetra.py` | Ported non-manifest C# brush classes; `BubbleWandBrush` captures `_Radius`, `_BubbleCenter`, `_ReleaseTime` deterministically using `m_CurrentSketchTimeSeconds`. |
+| `Assets/Scripts/Brushes/{Blocks,Environment,Pbr,Svg}BrushScript.cs` | `src/openbrush/brushes/layout_only.py` | Ported faithfully as layout-only container scripts (`LayoutOnlyBrushScript`) returning exact `VertexLayout` and empty `MeshData`. |
+| `src/openbrush/brushes/stubs.py` | `src/openbrush/brushes/stubs.py` | Retains `StubBrush` fail-loud base class for backwards compatibility; `STUB_BRUSHES` is empty (`{}`). |
 | `Assets/Scenes/MinimalExample.cs` (`DrawCircle`) | `examples/draw_circle.py` | Ported example: 32-segment circle, radius 1.5, blue, Ink default; prints stats/layout; writes OBJ; `--brush`, `--out`. |
 | — | `examples/dump_brushes.py` | Phase 1b example: curated default manifest brush GUIDs (one per implemented prefab class plus Comet) run on circle and wavy varying-pressure paths with verts/tris/bounds/layout; `--all` runs every implemented manifest descriptor (90) and reports failures. |
 | `Assets/Scripts/ExportUtils.cs` (OBJ subset) | `src/openbrush/export.py` | Minimal Wavefront OBJ writer (`v`/`vn`/`vt`/`f`) from `MeshData`; no material/MTL export. |
@@ -109,32 +120,32 @@ Counts are for the 108 manifest descriptors, with total catalog entries
 | `SprayBrush` | 5 | 7 | **Ported** (`SprayBrush`); Splatter, CoarseBristles, DotMarker, Leaves2, Leaves. |
 | `MidpointPlusLifetimeSprayBrush` | 3 | 3 | **Ported** (`MidpointPlusLifetimeSprayBrush`); HyperGrid, WaveformParticles, DanceFloor. |
 | `GeniusParticlesBrush` | 7 | 7 | **Ported** (`GeniusParticlesBrush` geometry); Embers, Smoke, Snow, Stars, Bubbles, Dots, Rising Bubbles. |
-| `HullBrush` | 6 | 6 | Stub (`NotImplementedError`). |
-| `BlocksBrushScript` | 3 | 3 | Stub. |
-| `EnvironmentBrushScript` | 2 | 2 | Stub. |
-| `PbrBrushScript` | 2 | 2 | Stub. |
-| `ConcaveHullBrush` | 1 | 1 | Stub. |
-| `SliceBrush` | 1 | 1 | Stub. |
-| `Square3DPrintBrush` | 1 | 1 | Stub. |
-| `SquareBrush` | 1 | 1 | Stub. |
-| `SvgBrushScript` | 1 | 1 | Stub. |
-| **Total** | **108** | **121** | **90 / 108 manifest (83.3%), 103 / 121 total (85.1%) generated; 18 stubbed.** |
+| `HullBrush` | 6 | 6 | **Ported** (`HullBrush`); ShinyHull, MatteHull, UnlitHull, DiamondHull, SmoothHull, PassthroughHull. |
+| `BlocksBrushScript` | 3 | 3 | **Ported** layout-only (`BlocksBrushScript`); BlocksGem, BlocksGlass, BlocksBasic. |
+| `EnvironmentBrushScript` | 2 | 2 | **Ported** layout-only (`EnvironmentBrushScript`); EnvironmentDiffuse, EnvironmentDiffuseLightMap. |
+| `PbrBrushScript` | 2 | 2 | **Ported** layout-only (`PbrBrushScript`); PbrTemplate, PbrTransparentTemplate. |
+| `ConcaveHullBrush` | 1 | 1 | **Ported** (`ConcaveHullBrush`); ConcaveHull. |
+| `SliceBrush` | 1 | 1 | **Ported** (`SliceBrush`); Slice. |
+| `Square3DPrintBrush` | 1 | 1 | **Ported** (`Square3DPrintBrush`); 3D Printing Brush. |
+| `SquareBrush` | 1 | 1 | **Ported** (`SquareBrush`); SquarePaper. |
+| `SvgBrushScript` | 1 | 1 | **Ported** layout-only (`SvgBrushScript`); SvgTemplate. |
+| **Total** | **108** | **121** | **108 / 108 manifest (100%), 121 / 121 total (100%); 0 stubs (100 stroke-generating + 8 layout-only manifest).** |
 
 Coverage summary by family:
 
-- **90 implemented manifest descriptors**: 47 GeometryBrush-family descriptors
-  (25 TubeBrush + 6 FlatGeometryBrush + 1 ThickGeometryBrush + 5 SprayBrush +
-  3 MidpointPlusLifetimeSprayBrush + 7 GeniusParticlesBrush) plus 43 quad-strip
-  manifest entries (22 `QuadStripBrushStretchUV` + 20 `QuadStripBrushDistanceUV`
-  + 1 `QuadStripUnitizedUVBrush`). Including the base/internal QuadStrip family
-  tracking entries, the quad-strip coverage is 46 quad-strip entries (43
-  manifest entries + base/internal), and the total implemented catalog
-  footprint is 103 descriptors: 49 GeometryBrush-family (+2 superseded hidden
-  SprayBrush entries) and 54 quad-strip catalog entries.
-- **18 unimplemented manifest descriptors (18 catalog entries)**: 6
-  `HullBrush`, 3 `BlocksBrushScript`, 2 `EnvironmentBrushScript`, 2
-  `PbrBrushScript`, 1 `ConcaveHullBrush`, 1 `SliceBrush`, 1 `Square3DPrintBrush`,
-  1 `SquareBrush`, 1 `SvgBrushScript`.
+- **100 stroke-generating manifest descriptors**: 57 GeometryBrush-family
+  descriptors (25 TubeBrush + 7 GeniusParticlesBrush + 6 FlatGeometryBrush +
+  6 HullBrush + 5 SprayBrush + 3 MidpointPlusLifetimeSprayBrush +
+  1 ThickGeometryBrush + 1 ConcaveHullBrush + 1 SliceBrush + 1 SquareBrush +
+  1 Square3DPrintBrush) plus 43 quad-strip manifest entries
+  (22 `QuadStripBrushStretchUV` + 20 `QuadStripBrushDistanceUV` +
+  1 `QuadStripUnitizedUVBrush`). Non-manifest C# classes `PrintableBrush`,
+  `TetraBrush`, and `BubbleWandBrush` are also ported.
+- **8 layout-only container manifest descriptors**: 3 `BlocksBrushScript`,
+  2 `EnvironmentBrushScript`, 2 `PbrBrushScript`, 1 `SvgBrushScript`. These
+  exist in Unity solely to declare a `VertexLayout` and return empty `MeshData`.
+- **0 remaining stubs**: `STUB_BRUSHES` is empty; `StubBrush` is retained as
+  a fail-loud base class for backwards compatibility.
 
 ### Manifest brushes now generating geometry (90)
 
@@ -160,18 +171,20 @@ Coverage summary by family:
   FlatDeprecated.
 - **QuadStripUnitizedUVBrush (1)**: Wireframe.
 
-### Remaining stubs (18 manifest descriptors)
+### Remaining stubs (0 manifest descriptors)
 
-- **HullBrush (6)**: ShinyHull, MatteHull, UnlitHull, DiamondHull, SmoothHull,
-  PassthroughHull.
-- **BlocksBrushScript (3)**: BlocksGem, BlocksGlass, BlocksBasic.
-- **EnvironmentBrushScript (2)**: EnvironmentDiffuse, EnvironmentDiffuseLightMap.
-- **PbrBrushScript (2)**: PbrTemplate, PbrTransparentTemplate.
-- **ConcaveHullBrush (1)**: ConcaveHull.
-- **SliceBrush (1)**: Slice.
-- **Square3DPrintBrush (1)**: 3D Printing Brush.
-- **SquareBrush (1)**: SquarePaper.
-- **SvgBrushScript (1)**: SvgTemplate.
+All 108 manifest descriptors (and all 121 total catalog entries) are ported:
+
+- **Newly ported stroke-generating (10 manifest)**: `HullBrush` (6: ShinyHull,
+  MatteHull, UnlitHull, DiamondHull, SmoothHull, PassthroughHull),
+  `ConcaveHullBrush` (1: ConcaveHull), `SliceBrush` (1: Slice), `SquareBrush`
+  (1: SquarePaper), `Square3DPrintBrush` (1: 3D Printing Brush).
+- **Ported layout-only container scripts (8 manifest)**: `BlocksBrushScript`
+  (3: BlocksGem, BlocksGlass, BlocksBasic), `EnvironmentBrushScript` (2:
+  EnvironmentDiffuse, EnvironmentDiffuseLightMap), `PbrBrushScript` (2:
+  PbrTemplate, PbrTransparentTemplate), `SvgBrushScript` (1: SvgTemplate).
+- **Ported non-manifest C# classes (3)**: `PrintableBrush`, `TetraBrush`,
+  `BubbleWandBrush`.
 
 ## Verification
 
@@ -906,81 +919,105 @@ Batch port notes / limitations:
   Tube, MidpointSpray and GeniusParticles stay single-sided (`NS=1`) even when
   a manifest descriptor sets `m_RenderBackfaces=True`, matching the C# port.
 
+## Phase 4 — Remaining brushes, portable shaders & renderer fidelity fixes
+
+### 4.1 Remaining 4 portable WGSL shaders (73 / 74 Unity shaders, 74 WGSL bodies)
+
+| Shader (Unity name) | WGSL body | Validated | Render smoke (640x480) | Notes |
+| --- | --- | --- | --- | --- |
+| `Brush/Special/AdditiveScrolling` | `AdditiveScrolling.wgsl` | PASS | OK (flat, synthetic Ink circle, t=0.35): 2 unique colours, 0.3345 non-black | No catalog brush; omits clip/dissolve (absent in Unity source). |
+| `Brush/Special/HypercolorSingleSided` | `HypercolorSingleSided.wgsl` | PASS | OK (Hypercolor compat): 764 unique colours, 0.1491 non-black | `Cull Back` via `SHADER_CULL_MODES`; omits clip/dissolve. |
+| `Brush/Special/WigglyGraphiteSingleSided` | `WigglyGraphiteSingleSided.wgsl` | PASS | OK (flat, WigglyGraphite compat, t=0.25): 2 unique colours, 0.1134 non-black | `Cull Back`; preserves `_MainTex`-at-`uv_SecondaryTex` quirk; omits clip/dissolve. |
+| `Brush/Special/IntersectionDownsample` | `IntersectionDownsample.wgsl` | PASS | OK (flat, synthetic Ink circle): 2 unique colours, 0.2641 non-black | 4×4 first-valid downsample via `textureSampleLevel`; omits clip/dissolve. |
+
+Only `Brush/Special/Intersection` (Unity GPU-picking shader requiring
+`#pragma geometry geom` and `SV_PrimitiveID`, unsupported in WebGPU) remains
+unported.
+
+### 4.2 Renderer & shader fidelity fixes
+
+- **Multi-pass pipelines (`SHADER_PASSES` / `passes_for_shader`)**: `Toon`
+  (Pass 1 `cull="back"` colour + Pass 2 `cull="front"` inflated black outline),
+  `TubeToonInverted` (Pass 1 `cull="back"` black front fill + Pass 2
+  `cull="front"` inflated coloured edge), and `Electricity` (all 3 passes:
+  `mod = 1.0, 1.333, 1.77`).
+- **Per-shader culling (`SHADER_CULL_MODES`)**: 15 single-sided Unity
+  `Cull Back` shaders now enforce hardware `cull_mode="back"`.
+- **Blend fidelity (`additive_min` & `SHADER_BLEND_OVERRIDES`)**: Added WebGPU
+  `additive_min` (`color: One+One Add`, `alpha: One+One Min`) and descriptor
+  overrides for `BubbleWand` (`additive`), `WaveformTube` (`additive_min`),
+  `Drafting` (`additive_min`), `Slice` (`alpha`, with manual premultiply
+  removed from `Slice.wgsl`), and `Electricity` (`additive_min`).
+- **Dissolve dither origin**: `dissolve_dither()` in `_common.wgsl` converts
+  WGSL top-left `frag_px.y` to Unity's bottom-left screen origin.
+- **Bare-stem shader defaults lookup**: `shader_defaults_map()` now indexes
+  entries by `.shader` path stem so `resolve_material(..., shader="<Stem>")`
+  preserves Unity property defaults (including `_TimeSpeed = 1.0`).
+- **Real-geometry sample renders**: `DiamondHull` (70 unique colours, 0.3188
+  non-black) and `Slice` (4185 unique colours, 0.0138 non-black) now render
+  with their ported `HullBrush` and `SliceBrush` geometry (`geometry_fallback:
+  false`).
+
 ## Known gaps / deliberate omissions
 
-- 18 manifest descriptors remain explicit stubs (`HullBrush`, `ConcaveHullBrush`,
-  `SquareBrush`, `SliceBrush`, `Square3DPrintBrush`, `PrintableBrush`/script
-  print variants, `BlocksBrushScript`, `EnvironmentBrushScript`, `PbrBrushScript`,
-  `SvgBrushScript`) and raise `NotImplementedError` rather than emitting partial
-  geometry.
-- `GeniusParticlesBrush` implements the geometry-side behavior only; the
-  vertex-data overload contract (custom `GetVertexData`/`SetVertexData` packet
-  from `ARCHITECTURE.md` §6) is not modeled.
-- Rendering is offscreen-only (wgpu) and desktop/main shader branches only:
-  mobile shader LOD variants, HDR emulated/simple encoding, ODS/selection/
-  audio-reactive keyword variants, and Unity SH9 exact ambient evaluation are
-  not ported. The Standard* shaders use a documented equivalent lighting rig
-  (directional light + hemisphere ambient + Blinn-Phong specular) in
-  `_common.wgsl`.
-- 5 of the 74 extracted Unity shader names are not individually ported yet
-  (69 covered by dedicated WGSL bodies plus the generic `Fallback.wgsl`;
-  70 entries in `registry.json`); descriptors using those 5 render through
-  `Fallback.wgsl` (which stays visible for black-material/texture setups but
-  is not a visual match).
-- The renderer forces `cull_mode="none"` globally per the WGSL contract, so
-  single-sided shaders do not cull back faces. Alpha cutoff/dissolve dither
-  use WGSL framebuffer pixel coordinates (top-left origin) rather than Unity's
-  bottom-left screen coordinates, a vertical mirror of the 8x8 dither pattern.
-- `_BumpMap` missing-texture fallback is a neutral flat-normal 1x1 texel
-  `(128,128,255)` (Unity "bump" default) instead of white; all other missing
-  texture slots and `_GlobalNoiseTexture` use a white 1x1 fallback.
-- Particle helpers in `_common.wgsl` (billboard orientation, spread, preview
-  shrink, rotation) are available for Phase 3, but particle simulation,
-  animation, and scene/object brush registration are still absent.
-- No Unity scene object graph: `Canvas` is a pose holder; strokes generate
-  canvas-local geometry directly. Coordinate-space globals from `Coords.cs`
-  are not modeled.
-- `GeometryPool` omits file-backed/non-resident storage, `Mesh` object
-  interop, vertex-id streams, FBX export fields behavior, and C++ TiltBrushCpp
-  acceleration paths.
-- `Stroke` omits batching, selection/copy/undo plumbing, and world-space
-  reparenting transforms (`SetParentKeepWorldPosition`); `Recreate` returns the
-  finalized `MeshData` for Python callers instead of only mutating a Unity
-  object.
-- Three descriptors reference materials absent from the source tree (reported,
-  not fabricated). Thirteen referenced texture GUIDs are likewise absent and
-  reported in `data/extraction_report.json`; 86 available textures are copied.
-- One duplicate shader name (`Brush/Special/Intersection`) occurs at multiple
-  paths; `shaders.json` records the primary path plus `duplicate_paths`.
-- Python uses float64 intermediate math (packed to float32 in `MeshData`);
-  results are deterministic within this port but not guaranteed bit-identical to
-  Unity C# float32 builds.
-- Prefab tuning fields are extracted from the prefab MonoBehaviour block whose
-  script GUID maps to the descriptor's brush script; descriptors without those
-  serialized fields fall back to `BrushDescriptor` defaults matching C#.
-- Catalog data is extracted from the local Unity checkout and is not bundled
-  inside the wheel unless `data/` is packaged separately (editable install in
-  this repo resolves `data/` at repo root, or via `OPENBRUSH_DATA_DIR`).
+- **Unportable shader (1 / 74)**: `Brush/Special/Intersection` uses a Unity
+  geometry shader (`#pragma geometry geom` + `SV_PrimitiveID`) for GPU
+  collision picking, which WebGPU/WGSL does not support; it resolves to
+  `Fallback.wgsl`.
+- **Desktop/main, non-audio, NOTOOLKIT shader variants**: mobile shader LOD
+  variants, HDR emulated/simple encoding, ODS/selection/audio-reactive keyword
+  variants, and Unity SH9 exact ambient evaluation are not ported. Standard*
+  shaders use the documented lighting rig in `_common.wgsl`.
+- **Layout-only container scripts**: `BlocksBrushScript`,
+  `EnvironmentBrushScript`, `PbrBrushScript`, and `SvgBrushScript` exist in
+  Unity solely to declare a `VertexLayout` and do not generate stroke geometry
+  from control points.
+- **Coplanar 2D input for `ConcaveHullBrush` (`QuillPen`)**: Strictly planar XY
+  circles produce coplanar points and faithfully return an empty hull from
+  `convex_hull_3d`; 3D paths generate full convex-hull geometry.
+- **No particle simulation / scene object graph**: `Canvas` is a pose holder;
+  strokes generate canvas-local geometry directly. `GeniusParticlesBrush`
+  provides geometry and `unpack_particle_quads()` without live animation/sim.
+- **`_BumpMap` missing-texture fallback**: neutral flat-normal 1×1 texel
+  `(128,128,255)`; all other missing texture slots and `_GlobalNoiseTexture`
+  use a white 1×1 fallback.
+- **`GeometryPool` omissions**: file-backed/non-resident storage, Unity `Mesh`
+  interop, vertex-id streams, FBX export fields behavior, and C++
+  `TiltBrushCpp` acceleration.
+- **`Stroke` omissions**: batching, selection/copy/undo plumbing (`Recreate`
+  returns `MeshData`; `SetParentKeepWorldPosition` is ported).
+- **Source tree missing assets**: 3 descriptors reference materials absent from
+  the source tree and 13 referenced texture GUIDs are absent (reported in
+  `data/extraction_report.json`; 86 textures copied).
+- **Duplicate shader name**: `Brush/Special/Intersection` occurs at multiple
+  paths (`shaders.json` records primary path + `duplicate_paths`).
+- **Arithmetic precision**: Python uses `float64` intermediates packed to
+  `float32`/`uint8` in `MeshData`; deterministic within this port, not
+  guaranteed bit-identical to Unity C# `float32` builds.
+- **Data packaging**: `data/` is resolved relative to the repo root (or
+  `OPENBRUSH_DATA_DIR`) and is not bundled inside wheels unless packaged
+  separately.
 
-## Portability verification (local, after pod extraction)
+## Verification (local macOS, Apple M2 Max, Metal)
 
-- Pod (Runpod RTX 4090, Vulkan llvmpipe Mesa 25.2.8, wgpu 0.33.0): 112 pytest
-  passed; `tools/validate_shaders.py` → 70/70 PASS; 57 shader sample PNGs +
-  `render_strokes.py` outputs generated; 71 `.wgsl` files (incl. `_common.wgsl`).
-- Local Raspberry Pi 4B (V3D 4.2.14.0, Vulkan V3DV Mesa 24.2.8, wgpu 0.33.0):
-  112 pytest passed after two portability fixes:
-  1. `renderer.py` now reuses per-draw-slot buffers/bind groups (growing on
-     demand) instead of recreating them each frame, sets an explicit viewport,
-     and waits with `queue.on_submitted_work_done_sync()` before staging
-     readback. Allocating + GC'ing buffers/bind groups per frame caused
-     intermittent blank frames on V3D.
-  2. `tests/test_draw_circle.py` uses `sys.executable` instead of a hardcoded
-     pod interpreter path; `tools/extract_assets.py` defaults `--source` to the
-     sibling `../open-brush-stroke-gen-only` checkout (override with
-     `OPENBRUSH_SOURCE`).
-- Local V3D sample renders (`render_shader_samples.py` for StandardDoubleSided,
-  Unlit, SoftHighlighter, Plasma, NeonPulse, Electricity) all succeed with
-  non-blank output and match llvmpipe statistics qualitatively.
-- Known shader residuals: `Digital` renders sparse sparkle pixels at t=0
-  (nonblack 0.00024); `Snow`/`WigglyGraphiteDoubleSided`/other emissive shaders
-  are legitimately low-coverage or flat-colour on the constant-blue demo stroke.
+- `pytest -q` (Metal enabled): **122 passed** (0 failed, 0 skipped) across 11
+  test modules, including Ink regression checksum
+  `c4a50bd2a2f10892da694edad4e1a19f1067a006e0fb4b8d1fb400963795d99d` and
+  multi-pass/cull/blend/new-shader smoke tests.
+- `python3 examples/dump_brushes.py --all`: **199 meshes** generated across
+  100 stroke-generating manifest descriptors, **0 failures** (`ConcaveHull`
+  2D XY circle skipped as strictly coplanar `QuillPen`).
+- `python3 tools/validate_shaders.py`: **74/74 PASS, 0 FAIL** on Metal
+  (including all multi-pass pipelines for `Toon`, `TubeToonInverted`, and
+  `Electricity`).
+- `python3 examples/render_shader_samples.py`: all updated/new samples
+  rendered cleanly with 0 failures (`DiamondHull`: 70 colours / 0.3188;
+  `Slice`: 4185 colours / 0.0138; `BubbleWand`: 18728 colours / 0.3499;
+  `HypercolorSingleSided`: 764 colours / 0.1491; `AdditiveScrolling`: 0.3345;
+  `IntersectionDownsample`: 0.2641; `WigglyGraphiteSingleSided`: 0.1134).
+- `python3 examples/render_strokes.py --all --width 128 --height 128`:
+  **100/100 PNGs rendered, 0 failures, 0 blank renders** (`DanceFloor` at
+  representative `time=0.75`; `ConcaveHull` on slight 3D wave).
+- Earlier portability baselines also verified on Vulkan llvmpipe (Mesa 25.2.8)
+  and Raspberry Pi 4B V3D 4.2 (Mesa 24.2.8) with `renderer.py` per-draw-slot
+  buffer reuse and `on_submitted_work_done_sync()` readback synchronization.

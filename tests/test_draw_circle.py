@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import subprocess
 import sys
 
@@ -48,9 +49,13 @@ def test_ink_draw_circle_bounds_and_uvs():
 
 def test_draw_circle_example_function(tmp_path):
     root = repo_root()
-    if str(root) not in sys.path:
-        sys.path.insert(0, str(root))
-    from examples.draw_circle import draw_circle
+    spec = importlib.util.spec_from_file_location(
+        "openbrush_example_draw_circle", root / "examples" / "draw_circle.py"
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    draw_circle = mod.draw_circle
 
     out = tmp_path / "circle.obj"
     mesh = draw_circle(out=out)

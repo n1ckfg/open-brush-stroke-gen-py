@@ -168,6 +168,11 @@ def shader_defaults_map() -> Dict[str, _ShaderDefaults]:
         out[key] = sd
         if entry.get("name") and entry["name"] not in out:
             out[entry["name"]] = sd
+        path = entry.get("path")
+        if path:
+            stem = Path(path).stem
+            if stem not in out:
+                out[stem] = sd
     _DEFAULTS_CACHE = out
     return out
 
@@ -217,14 +222,28 @@ def blend_mode_from_value(value: Any) -> str:
     return {0: "opaque", 1: "alpha", 2: "additive", 3: "multiply"}.get(iv, "opaque")
 
 
+# Blend overrides matching Unity shader Blend/BlendOp where the catalog
+# descriptor's m_BlendMode disagrees with the shader source.
+SHADER_BLEND_OVERRIDES: Dict[str, str] = {
+    "BubbleWand": "additive",
+    "WaveformTube": "additive_min",
+    "Drafting": "additive_min",
+    "Slice": "alpha",
+    "Electricity": "additive_min",
+}
+
+
 def _resolve_blend_mode(
     shader_unity_name: str,
     material: Optional[dict],
     descriptor: Any,
     explicit: Optional[str],
+    shader_body: Optional[str] = None,
 ) -> str:
     if explicit is not None:
         return blend_mode_from_value(explicit)
+    if shader_body and shader_body in SHADER_BLEND_OVERRIDES:
+        return SHADER_BLEND_OVERRIDES[shader_body]
     hint = (shader_unity_name or "").lower()
     if "additive" in hint or "bloom" in hint:
         return "additive"
@@ -352,7 +371,7 @@ def resolve_material(
     all_defaults = shader_defaults_map()
     primary = all_defaults.get(unity_shader) or all_defaults.get(
         str(unity_shader).split("/")[-1]
-    )
+    ) or all_defaults.get(shader_body)
     defaults: Dict[str, Tuple[float, float, float, float]] = {}
     texture_props: set = set()
     if primary is not None:
@@ -423,7 +442,9 @@ def resolve_material(
             path_like = env.get("texture_path") or env.get("path")
         texture_paths[prop] = _resolve_texture_path(path_like)
 
-    blend = _resolve_blend_mode(unity_shader, mat_dict, descriptor, blend_mode)
+    blend = _resolve_blend_mode(
+        unity_shader, mat_dict, descriptor, blend_mode, shader_body=shader_body
+    )
     return ResolvedMaterial(
         shader_unity_name=unity_shader,
         shader_body=shader_body,
@@ -890,8 +911,15 @@ class Renderer:
             self._modules[shader_body] = module
         return module
 
-    def _get_pipeline(self, shader_body: str, blend_mode: str):
-        key = (shader_body, blend_mode)
+    def _get_pipeline(
+        self,
+        shader_body: str,
+        blend_mode: str,
+        cull_mode: str = "none",
+        vertex_entry: str = "vs_main",
+        fragment_entry: str = "fs_main",
+    ):
+        key = (shader_body, blend_mode, cull_mode, vertex_entry, fragment_entry)
         pipe = self._pipelines.get(key)
         if pipe is None:
             module = self._get_module(shader_body)
@@ -900,7 +928,13 @@ class Renderer:
                 module,
                 self._pipeline_layout,
                 blend_mode=blend_mode,
-                label=f"openbrush.pipeline.{shader_body}.{blend_mode}",
+                cull_mode=cull_mode,
+                vertex_entry=vertex_entry,
+                fragment_entry=fragment_entry,
+                label=(
+                    f"openbrush.pipeline.{shader_body}.{blend_mode}."
+                    f"{cull_mode}.{vertex_entry}.{fragment_entry}"
+                ),
             )
             self._pipelines[key] = pipe
             # V3D (Mesa 24.x) draws nothing on the first 1-2 frames that use a
@@ -1031,7 +1065,16 @@ class Renderer:
         # bind groups are reused per draw slot (see _get_draw_slot).
         draw_resources = []
         for slot_index, (_order, resolved, model, verts, indices) in enumerate(prepared):
-            pipeline = self._get_pipeline(resolved.shader_body, resolved.blend_mode)
+            pass_pipelines = [
+                self._get_pipeline(
+                    resolved.shader_body,
+                    sp.blend_mode or resolved.blend_mode,
+                    sp.cull_mode or "none",
+                    sp.vertex_entry,
+                    sp.fragment_entry,
+                )
+                for sp in _shaders.passes_for_shader(resolved.shader_body)
+            ]
             vb_bytes = np.ascontiguousarray(verts, dtype="<f4").tobytes()
             idx_bytes = np.ascontiguousarray(indices, dtype="<u4").tobytes()
             slot = self._get_draw_slot(slot_index, len(vb_bytes), len(idx_bytes))
@@ -1044,7 +1087,7 @@ class Renderer:
             self.device.queue.write_buffer(slot["index_buffer"], 0, idx_bytes)
             tex_bg = self._get_texture_bind_group(resolved)
             draw_resources.append(
-                (pipeline, slot, tex_bg, int(indices.shape[0]))
+                (pass_pipelines, slot, tex_bg, int(indices.shape[0]))
             )
         pending_warmup = bool(self._warmup_pending)
         self._warmup_pending.clear()
@@ -1068,14 +1111,15 @@ class Renderer:
                 depth_stencil_attachment=depth_attachment,
             )
             render_pass.set_viewport(0, 0, self.width, self.height, 0.0, 1.0)
-            for pipeline, slot, tex_bg, nidx in draw_resources:
-                render_pass.set_pipeline(pipeline)
+            for pass_pipelines, slot, tex_bg, nidx in draw_resources:
                 render_pass.set_bind_group(0, slot["frame_bg"])
                 render_pass.set_bind_group(1, slot["mat_bg"])
                 render_pass.set_bind_group(2, tex_bg)
                 render_pass.set_vertex_buffer(0, slot["vertex_buffer"])
                 render_pass.set_index_buffer(slot["index_buffer"], "uint32", 0, nidx * 4)
-                render_pass.draw_indexed(nidx, 1, 0, 0, 0)
+                for pipeline in pass_pipelines:
+                    render_pass.set_pipeline(pipeline)
+                    render_pass.draw_indexed(nidx, 1, 0, 0, 0)
             render_pass.end()
             self.device.queue.submit([encoder.finish()])
             self.device.queue.on_submitted_work_done_sync()
@@ -1174,6 +1218,7 @@ __all__ = [
     "Renderer",
     "DrawItem",
     "ResolvedMaterial",
+    "SHADER_BLEND_OVERRIDES",
     "resolve_material",
     "material_property_names",
     "shader_defaults_map",

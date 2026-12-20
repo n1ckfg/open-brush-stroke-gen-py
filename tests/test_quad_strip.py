@@ -301,24 +301,24 @@ def test_pointer_get_transform_for_line():
 
 
 def test_unported_brush_classes_have_clear_stubs():
-    BrushCatalog.init()
-    for prefab_class in STUB_PREFAB_CLASSES:
-        assert prefab_class not in BRUSH_CLASSES
-        assert prefab_class in STUB_BRUSHES
-        cls = STUB_BRUSHES[prefab_class]
-        assert issubclass(cls, object)
-    # A manifest brush of an unported class fails loudly at creation.
-    desc = next(b for b in BrushCatalog.manifest_brushes() if b.prefab_class in STUB_PREFAB_CLASSES)
-    xf = TrTransform.TRS(Vec3.zero, Quat.identity, 1.0)
-    with pytest.raises(NotImplementedError):
-        create_brush_for_descriptor(xf, desc, Color.blue, 1.0)
-    # Instantiating the stub directly also raises on any operation.
-    stub_cls = STUB_BRUSHES[desc.prefab_class]
-    stub = stub_cls()
+    from openbrush.brushes import StubBrush
+
+    # All catalog prefab classes are now ported; no stubs remain.
+    assert STUB_PREFAB_CLASSES == frozenset()
+    assert STUB_BRUSHES == {}
+    # StubBrush itself still fails loudly on every operation.
+    stub = StubBrush()
     with pytest.raises(NotImplementedError):
         stub.GetSpawnInterval(1.0)
     with pytest.raises(NotImplementedError):
         stub.ApplyChangesToVisuals()
+    # Unknown prefab class fails loudly at creation.
+    unknown_desc = type(get_desc(INK_GUID))(
+        {**get_desc(INK_GUID).as_dict(), "prefab_class": "UnknownFutureBrush"}
+    )
+    xf = TrTransform.TRS(Vec3.zero, Quat.identity, 1.0)
+    with pytest.raises(NotImplementedError):
+        create_brush_for_descriptor(xf, unknown_desc, Color.blue, 1.0)
 
 
 def test_dispatch_classes_match_implemented_family():

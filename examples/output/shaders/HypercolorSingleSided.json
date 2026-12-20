@@ -1,0 +1,17 @@
+{
+  "shader": "HypercolorSingleSided",
+  "unity_shader": "Brush/Special/HypercolorSingleSided",
+  "brush": "Hypercolor",
+  "brush_guid": "e8ef32b1-baa8-460a-9c2c-9cf8506794f5",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 764,
+  "nonblack_fraction": 0.14905924479166666,
+  "png": "examples/output/shaders/HypercolorSingleSided.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

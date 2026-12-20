@@ -8,7 +8,7 @@
   "width": 640,
   "height": 480,
   "unique_colors": 2,
-  "nonblack_fraction": 0.24974609375,
+  "nonblack_fraction": 0.30748046875,
   "png": "examples/output/shaders/Electricity.png",
   "geometry": "generated demo circle via FlatGeometryBrush",
   "geometry_fallback": false,

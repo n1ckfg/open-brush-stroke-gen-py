@@ -3,13 +3,9 @@
 // vertInflate(v, 0) and Cull Front black outline pass using vertInflate(v, 1).
 // Non-audio branch: bulge = 0. SHADER_SCRIPTING_ON clip/dissolve, fog omitted.)
 //
-// Renderer contract note: the offscreen renderer issues one pipeline per body
-// with cull_mode="none" and fixed vs_main/fs_main entry points, so the second
-// Cull Front edge pass cannot be drawn as a separate pass. The full
-// vertInflate outline math (including _OutlineMax NDC clamping) is ported in
-// toon_compute_pos(); vs_main runs the color pass with inflate = 0.0. The
-// color pass itself is complete and faithful: world-normal.y shading term and
-// unlit vertex colour output.
+// Both passes are exposed for the multi-pass renderer (see SHADER_PASSES):
+//   Pass 1 (cull="back"):  vs_main    / fs_main    (colour pass, inflate=0)
+//   Pass 2 (cull="front"): vs_outline / fs_outline (black outline, inflate=1)
 
 struct VOut {
     @builtin(position) pos: vec4f,
@@ -56,7 +52,6 @@ fn toon_compute_pos(
 @vertex
 fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
     var o: VOut;
-    // v.color = TbVertToNative(v.color); then vertInflate(v, 0).
     let color_native = tb_vert_to_native(in.color);
     let world_normal = model_normal(in.normal);
     let radius = in.uv0.z;
@@ -70,6 +65,17 @@ fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
     return o;
 }
 
+@vertex
+fn vs_outline(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
+    var o: VOut;
+    let radius = in.uv0.z;
+    o.pos = toon_compute_pos(in.pos, in.normal, radius, 1.0);
+    o.uv = transform_uv(in.uv0.xy, material.p__MainTex);
+    o.color = vec4f(0.0, 0.0, 0.0, 1.0);
+    o.id = f32(vid);
+    return o;
+}
+
 @fragment
 fn fs_main(in: VOut) -> @location(0) vec4f {
     if (clip_by_vertex_index(in.id)) {
@@ -78,7 +84,16 @@ fn fs_main(in: VOut) -> @location(0) vec4f {
     if (dissolve_dither(in.pos.xy)) {
         discard;
     }
-
-    // fragColor returns i.color directly (fog omitted).
     return in.color;
+}
+
+@fragment
+fn fs_outline(in: VOut) -> @location(0) vec4f {
+    if (clip_by_vertex_index(in.id)) {
+        discard;
+    }
+    if (dissolve_dither(in.pos.xy)) {
+        discard;
+    }
+    return vec4f(0.0, 0.0, 0.0, 1.0);
 }

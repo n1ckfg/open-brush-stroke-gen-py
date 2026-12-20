@@ -1,0 +1,17 @@
+{
+  "shader": "WigglyGraphiteSingleSided",
+  "unity_shader": "Brush/Special/WigglyGraphiteSingleSided",
+  "brush": "WigglyGraphite",
+  "brush_guid": "e814fef1-97fd-7194-4a2f-50c2bb918be2",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.11342447916666666,
+  "png": "examples/output/shaders/WigglyGraphiteSingleSided.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-shaded render: same single-winding constant-ambient behaviour as WigglyGraphiteDoubleSided on the demo ribbon (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

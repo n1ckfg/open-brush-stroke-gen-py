@@ -11,7 +11,7 @@ For the detailed C#-file → Python-module mapping, per-brush coverage lists, an
 - **Deterministic geometry generation**: Stroke meshes are reproducible across runs via a stateless O(1) salted PRNG (`StatelessRng`), explicit deterministic clock/decay/birth-time stand-ins on `GeometryBrush`, and fixed operation order mirroring the C# source.
 - **Pure-Python scalar math, NumPy at the boundary**: Hot geometry paths use immutable pure-Python value objects (`Vec2`, `Vec3`, `Vec4`, `Quat`, `Mat4`, `TrTransform`, `Color`, `Color32`, `HSLColor`) evaluated in `float64` and packed to `float32` / `int32` / `uint8` only when constructing `MeshData`.
 - **Three decoupled stages**: Offline asset extraction (`tools/extract_assets.py` → `data/`), runtime stroke geometry generation (`src/openbrush/` + `brushes/`), and offscreen WebGPU rendering / OBJ export (`render/`, `export.py`).
-- **Fail-loud boundaries**: Unported brush `prefab_class` types are registered as explicit `StubBrush` subclasses that raise `NotImplementedError` rather than emitting partial geometry. Unported shaders resolve cleanly to `Fallback.wgsl`.
+- **Fail-loud boundaries**: `StubBrush` raises `NotImplementedError` for any unknown/unported `prefab_class` (all 121 catalog entries are now ported). Unportable shaders (currently only `Brush/Special/Intersection`) resolve cleanly to `Fallback.wgsl`.
 - **Cross-driver offscreen rendering**: The `wgpu` renderer targets headless/offscreen execution (`rgba8unorm` + `depth32float`) with resource reuse and synchronization verified on Vulkan llvmpipe (Mesa 25.2) and Raspberry Pi V3D 4.2 (Mesa 24.2).
 
 ---
@@ -78,9 +78,10 @@ flowchart TD
 | `src/openbrush/geometry_pool.py` | `Semantic`, `TexcoordInfo`, `VertexLayout`, `TexcoordData`, mutable `GeometryPool`, and immutable-array `MeshData` with AABB bounds. |
 | `src/openbrush/catalog.py` | `BrushDescriptor`, `BrushCatalog` static facade, `data_dir()`, and JSON loaders (`load_catalog`, `load_materials`, `load_shaders`). |
 | `src/openbrush/canvas.py` | Minimal `Canvas` pose holder and `Pointer` deterministic replay subset (`RecreateLineFromMemory`). |
-| `src/openbrush/stroke.py` | `ControlPoint`, `StrokeData`, `Stroke` lifecycle (`NotCreated`, `BrushStroke`, `BatchedBrushStroke`), `Recreate`, `Uncreate`, `LeftTransformControlPoints`. |
+| `src/openbrush/convex_hull.py` | Pure-Python deterministic 3D Quickhull (`HullVertex`, `HullFace`, `ConvexHull3D`, `convex_hull_3d`) with zero extra dependencies. |
+| `src/openbrush/stroke.py` | `ControlPoint`, `StrokeData`, `Stroke` lifecycle (`NotCreated`, `BrushStroke`, `BatchedBrushStroke`), `Recreate`, `Uncreate`, `SetParentKeepWorldPosition`, `LeftTransformControlPoints`. |
 | `src/openbrush/export.py` | Wavefront OBJ exporter (`mesh_to_obj_string`, `write_obj`); no MTL output. |
-| `src/openbrush/brushes/__init__.py` | `BRUSH_CLASSES` dispatch table, `STUB_PREFAB_CLASSES`, `brush_class_for_descriptor()`, `create_brush_for_descriptor()`. |
+| `src/openbrush/brushes/__init__.py` | `BRUSH_CLASSES` (22 classes: 18 stroke-generating + 4 layout-only), `STROKE_BRUSH_CLASSES`, `LAYOUT_ONLY_BRUSH_CLASSES`, `STUB_PREFAB_CLASSES` (empty), `brush_class_for_descriptor()`, `create_brush_for_descriptor()`. |
 | `src/openbrush/brushes/base.py` | `BaseBrushScript`, unit constants (`METERS_TO_UNITS = 10.0`, `UNITS_TO_METERS = 0.1`), pressure/size/frame/tangent/mirroring helpers. |
 | `src/openbrush/brushes/master_brush.py` | Fixed 1000-quad / 6000-vertex scratch buffer used by `QuadStrip*` brushes. |
 | `src/openbrush/brushes/quad_strip.py` | `QuadStripBrush` ribbon state machine (spawn intervals, sharp-bend breaks, `FuseQuads`, backfaces, hue shift). |
@@ -91,20 +92,25 @@ flowchart TD
 | `src/openbrush/brushes/tube.py` | `TubeBrush` + `LoftedProfile` (closed cross-sections, end caps, hard/soft edges, 5 shape modifiers). |
 | `src/openbrush/brushes/spray.py` | `SprayBrush` (salted spray quads, atlas selection, preview decay). |
 | `src/openbrush/brushes/midpoint_spray.py` | `MidpointPlusLifetimeSprayBrush` (midpoint quads, `uv1.w` birth time). |
-| `src/openbrush/brushes/particles.py` | `GeniusParticlesBrush` geometry builder (billboard quad data, salts, preview decay; no particle simulation). |
-| `src/openbrush/brushes/stubs.py` | `StubBrush` base and 12 explicit stub classes raising `NotImplementedError`. |
+| `src/openbrush/brushes/particles.py` | `GeniusParticlesBrush` geometry builder + `ParticleQuadData` / `unpack_particle_quads()` vertex-data unpack helper (no particle simulation). |
+| `src/openbrush/brushes/hull.py` | `HullBrush` and `ConcaveHullBrush` (faceted/smooth angle-weighted normals, all `KnotConversion` modes, simplify modes). |
+| `src/openbrush/brushes/slice.py` | `SliceBrush` (parallel-transport slice quads with stroke length in `uv0.z`). |
+| `src/openbrush/brushes/square.py` | `SquareBrush`, `Square3DPrintBrush` (beveled 6-case start/end/flip), and `PrintableBrush` (envelope taper). |
+| `src/openbrush/brushes/tetra.py` | `TetraBrush` and `BubbleWandBrush` (non-manifest C# brush classes; deterministic material uniform capture). |
+| `src/openbrush/brushes/layout_only.py` | `LayoutOnlyBrushScript` + `BlocksBrushScript`, `EnvironmentBrushScript`, `PbrBrushScript`, `SvgBrushScript`. |
+| `src/openbrush/brushes/stubs.py` | Retains `StubBrush` fail-loud base class; `STUB_BRUSHES` is empty (`{}`). |
 | `src/openbrush/render/__init__.py` | Public renderer re-exports. |
 | `src/openbrush/render/camera.py` | Right-handed y-up `Camera`, WebGPU `[0, 1]` depth projection, `Camera.framing()` AABB fitter. |
 | `src/openbrush/render/shaders.py` | `_common.wgsl` assembly, Unity-name → WGSL resolution, explicit bind group / vertex layouts, pipeline factory, `validate_and_report()`. |
 | `src/openbrush/render/renderer.py` | `Renderer`, `DrawItem`, `ResolvedMaterial`, material packing, draw sorting, V3D-safe buffer reuse/warmup, staging `read_back()`, `save_png()`. |
 | `src/openbrush/render/shaders/_common.wgsl` | Authoritative shared WGSL contract (uniform structs, bindings, vertex inputs, math/color/lighting/noise/particle helpers). |
-| `src/openbrush/render/shaders/*.wgsl` | 70 WGSL shader bodies (`vs_main` / `fs_main`): 12 shared base + 57 brush shaders + `Fallback`. |
-| `src/openbrush/render/shaders/registry.json` | JSON manifest of all 70 ported WGSL bodies, Unity sources, validation status, and port notes. |
+| `src/openbrush/render/shaders/*.wgsl` | 74 WGSL shader bodies (`vs_main` / `fs_main` plus multi-pass entry points): 12 shared base + 61 brush shaders + `Fallback`. |
+| `src/openbrush/render/shaders/registry.json` | JSON manifest of all 74 ported WGSL bodies, Unity sources, validation status, and port notes. |
 | `data/` | Extracted `catalog.json`, `materials.json`, `shaders.json`, `extraction_report.json`, and `textures/*.png`. |
 | `tools/extract_assets.py` | Offline Unity YAML/meta/texture extractor generating `data/`. |
-| `tools/validate_shaders.py` | CLI compiling every WGSL body through `wgpu`/naga and creating a render pipeline (`PASS`/`FAIL`). |
+| `tools/validate_shaders.py` | CLI compiling every WGSL body (and all multi-pass pipelines) through `wgpu`/naga (`PASS`/`FAIL`). |
 | `examples/` | `draw_circle.py`, `dump_brushes.py`, `render_strokes.py`, `render_shader_samples.py`. |
-| `tests/` | 10 `pytest` modules covering math, RNG, catalog, pool/export, QuadStrip, GeometryBrush, draw_circle regression, port status, and renderer/shaders. |
+| `tests/` | 11 `pytest` modules (122 tests) covering math, RNG, catalog, pool/export, QuadStrip, GeometryBrush, Hull/Slice/Square/Tetra/LayoutOnly, draw_circle regression, port status, and renderer/shaders. |
 | `docs/PORT_STATUS.md` | Detailed C#→Python status matrix, coverage breakdown, verification logs, and per-shader port notes. |
 
 ---
@@ -193,7 +199,7 @@ classDiagram
     BaseBrushScript <|-- StubBrush
 ```
 
-**Coverage**: `BRUSH_CLASSES` maps **10 implemented classes** covering **90 / 108 manifest descriptors (83.3%)** and **103 / 121 total catalog entries (85.1%)**. `STUB_BRUSHES` defines 12 explicit stub classes; 9 of them account for the remaining **18 manifest descriptors**: `HullBrush` (6), `BlocksBrushScript` (3), `EnvironmentBrushScript` (2), `PbrBrushScript` (2), `ConcaveHullBrush` (1), `SliceBrush` (1), `Square3DPrintBrush` (1), `SquareBrush` (1), and `SvgBrushScript` (1).
+**Coverage**: `BRUSH_CLASSES` maps **22 implemented classes** (18 stroke-generating + 4 layout-only container scripts) covering **108 / 108 manifest descriptors (100%)** and **121 / 121 total catalog entries (100%)**, with **0 remaining stubs** (`STUB_BRUSHES = {}`). Of the 108 manifest descriptors, **100** generate stroke geometry (43 QuadStrip + 57 GeometryBrush-family) and **8** are layout-only container scripts (`BlocksBrushScript` 3, `EnvironmentBrushScript` 2, `PbrBrushScript` 2, `SvgBrushScript` 1). Non-manifest C# classes `PrintableBrush`, `TetraBrush`, and `BubbleWandBrush` are also ported.
 
 #### QuadStrip Family (`master_brush.py`, `quad_strip.py`, `quad_strip_variants.py`) — 43 manifest / 54 total
 
@@ -293,24 +299,20 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
 
 #### Shader Registry & Resolution
 
-`resolve_shader_name()` accepts a WGSL stem or Unity shader name (mapped through `data/shaders.json` paths) and falls back to `Fallback`. `src/openbrush/render/shaders/registry.json` tracks **70 ported WGSL bodies** (12 shared base + 57 brush shaders + `Fallback`), covering **69 / 74** extracted Unity shaders. The **5 unported shaders** that currently resolve to `Fallback.wgsl` are:
+`resolve_shader_name()` accepts a WGSL stem or Unity shader name (mapped through `data/shaders.json` paths) and falls back to `Fallback`. `src/openbrush/render/shaders/registry.json` tracks **74 ported WGSL bodies** (12 shared base + 61 brush shaders + `Fallback`), covering **73 / 74** extracted Unity shaders. The **1 unportable shader** that resolves to `Fallback.wgsl` is:
 
-- `Brush/Special/AdditiveScrolling`
-- `Brush/Special/HypercolorSingleSided`
-- `Brush/Special/Intersection`
-- `Brush/Special/IntersectionDownsample`
-- `Brush/Special/WigglyGraphiteSingleSided`
+- `Brush/Special/Intersection` (Unity GPU-picking shader using `#pragma geometry geom` and `SV_PrimitiveID`, unsupported in WebGPU/WGSL)
 
 ### 5.3 Offscreen Renderer (`render/renderer.py`)
 
 - **`Renderer`** is a context manager rendering to `rgba8unorm` color + `depth32float` depth targets.
 - **Adapter selection**: `request_adapter_sync()` honors `WGPU_ADAPTER` (`cpu`/`software`/`fallback`/`llvmpipe`/`lavapipe` forces fallback adapter).
-- **Blend mode resolution & sorting**:
-  - Maps `0`/`"opaque"`, `1`/`"alpha"`, `2`/`"additive"`, `3`/`"multiply"`, with shader-name hints forcing additive for `*Additive*`/`*Bloom*` and multiply for `*Multiplicative*` unless explicitly overridden.
+- **Blend mode resolution, multi-pass & sorting**:
+  - Maps `0`/`"opaque"`, `1`/`"alpha"`, `2`/`"additive"`, `3`/`"multiply"`, plus `"additive_min"` (`color: One+One Add`, `alpha: One+One Min`), with `SHADER_BLEND_OVERRIDES` matching Unity shader source where descriptors disagree (`BubbleWand`, `WaveformTube`, `Drafting`, `Slice`, `Electricity`) and shader-name hints for `*Additive*`/`*Bloom*`/`*Multiplicative*`.
   - Sorts opaque draws first (depth write enabled), followed by blended draws in input order (depth test on, depth write off).
-  - Render pipelines globally set `topology="triangle-list"`, `cull_mode="none"`, `front_face="ccw"`.
+  - Supports multi-pass shaders via `SHADER_PASSES` / `passes_for_shader()` (`Toon`: colour + inflated black outline; `TubeToonInverted`: black front fill + inflated coloured edge; `Electricity`: all 3 curl-noise passes) and per-shader `cull_mode` via `SHADER_CULL_MODES` (15 single-sided `Cull Back` shaders).
 - **Cross-driver resource lifecycle & readback**:
-  - Caches compiled shader modules, `(shader_body, blend_mode)` pipelines, uploaded GPU textures, and texture bind groups.
+  - Caches compiled shader modules, `(shader_body, blend_mode, cull_mode, vertex_entry, fragment_entry)` pipelines, uploaded GPU textures, and texture bind groups.
   - Reuses per-draw-slot GPU buffers and bind groups (`_get_draw_slot`), growing buffers only when capacity is exceeded, to avoid blank/partial frames on Mesa V3D.
   - Tracks newly created pipelines in `_warmup_pending` and performs a 2-frame warmup pass before the returned render (Mesa 24.x V3D workaround).
   - Sets an explicit viewport, calls `device.queue.on_submitted_work_done_sync()` before staging readback, and strips WebGPU's 256-byte `bytes_per_row` alignment padding in `read_back()`.
@@ -321,16 +323,16 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
 
 - **Tools (`tools/`)**:
   - `extract_assets.py` — regenerates `data/` from a Unity project checkout (`--source`, `--out`, `OPENBRUSH_SOURCE`).
-  - `validate_shaders.py` — compiles every WGSL body with `_common.wgsl` and creates a render pipeline on the active `wgpu` adapter (`70/70 PASS` recorded).
+  - `validate_shaders.py` — compiles every WGSL body (and all multi-pass pipelines) with `_common.wgsl` on the active `wgpu` adapter (`74/74 PASS` recorded on Apple M2 Max Metal).
 - **Examples (`examples/`)**:
   - `draw_circle.py` — port of `MinimalExample.DrawCircle` (32-segment blue circle, radius 1.5, default Ink brush: 360 verts / 120 tris → `examples/output/draw_circle.obj`).
-  - `dump_brushes.py` — generates circle and wavy 3D paths for representative brushes (or `--all` for all 90 implemented manifest descriptors).
-  - `render_strokes.py` — renders curated brushes (or `--all` 90-brush sweep) to PNGs.
-  - `render_shader_samples.py` — renders one PNG + stats JSON per ported shader in `examples/output/shaders/`, with deterministic `RENDER_TIME_OVERRIDES`, `CAMERA_MARGIN_OVERRIDES`, and documented `FLAT_COLOUR_REASONS` / coverage exceptions.
-- **Test suite (`tests/`, 10 modules, 112 tests total)**:
+  - `dump_brushes.py` — generates circle and wavy 3D paths for representative brushes (or `--all` for all 100 stroke-generating manifest descriptors).
+  - `render_strokes.py` — renders curated brushes (or `--all` 100-brush sweep) to PNGs.
+  - `render_shader_samples.py` — renders one PNG + stats JSON per ported shader in `examples/output/shaders/`, with deterministic `RENDER_TIME_OVERRIDES`, `CAMERA_MARGIN_OVERRIDES`, synthetic Ink-circle rendering for catalog-less shaders (`AdditiveScrolling`, `IntersectionDownsample`), and documented `FLAT_COLOUR_REASONS` / coverage exceptions.
+- **Test suite (`tests/`, 11 modules, 122 tests total)**:
   - Core unit tests: `test_math.py`, `test_rng.py`, `test_catalog.py`, `test_geometry_pool.py`, `test_port_status.py`.
-  - Brush & regression tests: `test_quad_strip.py`, `test_geometry_brush_base.py`, `test_geometry_brushes.py`, `test_draw_circle.py` (verifies SHA-256 mesh checksum `c4a50bd2a2f10892da694edad4e1a19f1067a006e0fb4b8d1fb400963795d99d`).
-  - Renderer tests: `test_render.py` (includes 101×73 row-padding readback test and adapter-dependent smoke tests that skip cleanly when no GPU/software adapter is available).
+  - Brush & regression tests: `test_quad_strip.py`, `test_geometry_brush_base.py`, `test_geometry_brushes.py`, `test_new_brushes_and_fixes.py`, `test_draw_circle.py` (verifies SHA-256 mesh checksum `c4a50bd2a2f10892da694edad4e1a19f1067a006e0fb4b8d1fb400963795d99d`).
+  - Renderer tests: `test_render.py` (includes multi-pass/cull/blend contract tests, 101×73 row-padding readback test, and adapter-dependent smoke tests).
 
 ---
 
@@ -338,13 +340,11 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
 
 ### Deliberate Omissions & Constraints
 
-- **Single-pass pipeline contract**: Each draw issues one pipeline with fixed `vs_main` / `fs_main` entry points. Multi-pass Unity shaders render only their primary pass (e.g., `Toon` draws colour without the inflated black outline pass; `TubeToonInverted` draws the coloured edge pass without the black fill pass; `Electricity` renders `vert_1` only).
-- **Global `cull_mode="none"`**: Single-sided Unity shaders do not hardware-cull back faces.
-- **Blend mode fidelity**: WebGPU's fixed pipeline blend states do not emulate Unity's `BlendOp Add, Min` alpha op or arbitrary `ColorMask` directives. Where descriptors differ from Unity `SrcAlpha One`, WGSL fragments premultiply RGB by alpha when targeting additive `One One`.
+- **Unportable geometry shader**: `Brush/Special/Intersection` uses Unity's `#pragma geometry geom` + `SV_PrimitiveID` for GPU collision picking, which WebGPU/WGSL does not support; it resolves to `Fallback.wgsl`.
 - **Desktop/main, non-audio, NOTOOLKIT shader variants**: `AUDIO_REACTIVE`, `ODS`, `SELECTION_ON` / `HIGHLIGHT_ON`, mobile LOD variants, and `HDR_EMULATED`/`HDR_SIMPLE` branches are omitted with deterministic defaults.
-- **Dissolve dither origin**: Uses top-left WGSL framebuffer pixel coordinates rather than Unity's bottom-left screen origin (vertical mirror of the 8×8 dither pattern).
+- **Arbitrary `ColorMask` directives**: WebGPU pipeline blend states emulate `BlendOp Add, Min` via `additive_min`, while arbitrary per-channel `ColorMask` overrides are not modeled.
 - **Arithmetic precision**: Python uses `float64` intermediates packed to `float32`/`uint8` in `MeshData`; deterministic within this port, not guaranteed bit-identical to C# `float32` builds.
-- **Unported features**: 18 manifest brush descriptors remain `StubBrush` placeholders; no Unity scene graph, stroke batching, undo/copy plumbing, `GeniusParticlesBrush` custom vertex-data contract, or live particle simulation/animation.
+- **Unported features**: No Unity scene graph, stroke batching, undo/copy plumbing, or live particle simulation/animation. `BlocksBrushScript`, `EnvironmentBrushScript`, `PbrBrushScript`, and `SvgBrushScript` are layout-only container scripts by design.
 - **Data packaging**: `data/` is resolved relative to the repo root (or `OPENBRUSH_DATA_DIR`) and is not bundled into wheels unless packaged separately.
 
 ### Extending the Codebase

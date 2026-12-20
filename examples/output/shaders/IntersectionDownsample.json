@@ -1,0 +1,17 @@
+{
+  "shader": "IntersectionDownsample",
+  "unity_shader": "Brush/Special/IntersectionDownsample",
+  "brush": "(synthetic:IntersectionDownsample)",
+  "brush_guid": "",
+  "prefab_class": "",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.2640787760416667,
+  "png": "examples/output/shaders/IntersectionDownsample.png",
+  "geometry": "synthetic Ink circle mesh (shader not referenced by any catalog brush)",
+  "geometry_fallback": true,
+  "nonblank_verified": true,
+  "notes": "no catalog brush references this shader; synthetic material used; legitimately flat-colour render: synthetic 4x4 downsample over the 1x1 white fallback texture produces one solid non-background colour (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

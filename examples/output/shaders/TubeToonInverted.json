@@ -8,7 +8,7 @@
   "width": 640,
   "height": 480,
   "unique_colors": 104,
-  "nonblack_fraction": 0.23583658854166667,
+  "nonblack_fraction": 0.027718098958333333,
   "png": "examples/output/shaders/TubeToonInverted.png",
   "geometry": "generated demo circle via TubeBrush",
   "geometry_fallback": false,

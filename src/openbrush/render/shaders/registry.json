@@ -14,6 +14,13 @@
     "notes": "Desktop/main additive unlit port: _MainTex ST, TbVertToNative (identity), binary cutoff mask (vertexAlpha*texAlpha < _Cutoff ? 0 : 1), RGB = vertexColor*texRGB, alpha *= _Opacity, AlphaTest Greater .01 discard, SrcAlpha One emulated by premultiplying RGB by alpha under host additive One One; ODS/SELECTION_ON/mobile omitted. Render smoke: 2 unique RGBA (legitimately flat blue mask on black; documented flat-colour exception), nonblack=0.2201, QuadStripBrushDistanceUV geometry."
   },
   {
+    "name": "AdditiveScrolling",
+    "source": "Assets/Resources/Brushes/Shared/Shaders/Special/AdditiveScrolling.shader",
+    "validated": true,
+    "render_png": "examples/output/shaders/AdditiveScrolling.png",
+    "notes": "Desktop/main additive scrolling port: scroll displacement along _ScrollDistance, sinusoidal X/Z jitter, edge falloff pow(abs(dot(N,V)), _FalloffPower), _TintColor*2*_MainTex, AlphaTest > 0.01, SrcAlpha One premultiplied for host One One. Source omits _ClipStart/_ClipEnd/_Dissolve so clip/dissolve are not called. Not referenced by a catalog brush. Render 640x480 at t=0.35 (synthetic Ink circle): 2 unique RGBA (flat exception), nonblack=0.3345."
+  },
+  {
     "name": "BlocksGem",
     "source": "Assets/Resources/Brushes/Blocks/BlocksGem/BlocksGem.shader",
     "validated": true,
@@ -46,7 +53,7 @@
     "source": "Assets/Resources/X/Brushes/BubbleWand/BubbleWand.shader",
     "validated": true,
     "render_png": "examples/output/shaders/BubbleWand.png",
-    "notes": "Desktop/main Surface StandardSpecular branch (Blend One One; descriptor m_BlendMode=0 so host opaque pipeline; Cull Off; NOTOOLKIT; SHADER_SCRIPTING_ON clip/dissolve; ODS no-op). Vertex bulge radius*normal*sin(uv0.x*pi), Noise.cginc jitter+curl displacement via _ScrollRate/_ScrollJitterIntensity/_ScrollJitterFrequency with GetTime(), normal perturbation; surf Smoothness .9, Specular .6*color*_Opacity, zero albedo, rim=1-|dot(view,n)| scaled by 1-rim^5, _MainTex slit diffraction lookup at (rim+GetTime().x, rim), emission=rim*(.25*diffraction*rim+.75*diffraction*IN.color)*_Opacity, standard_specular_light+emission. Render at t=0.5: 1757 unique RGBA, nonblack=0.3496."
+    "notes": "Desktop/main Surface StandardSpecular branch (Blend One One via SHADER_BLEND_OVERRIDES; Cull Off; NOTOOLKIT; SHADER_SCRIPTING_ON clip/dissolve; ODS no-op). Vertex bulge radius*normal*sin(uv0.x*pi), Noise.cginc jitter+curl displacement via _ScrollRate/_ScrollJitterIntensity/_ScrollJitterFrequency with GetTime(), normal perturbation; surf Smoothness .9, Specular .6*color*_Opacity, zero albedo, rim=1-|dot(view,n)| scaled by 1-rim^5, _MainTex slit diffraction lookup at (rim+GetTime().x, rim), emission=rim*(.25*diffraction*rim+.75*diffraction*IN.color)*_Opacity, standard_specular_light+emission. Render at t=0.5: 1757 unique RGBA, nonblack=0.3496."
   },
   {
     "name": "Bubbles",
@@ -88,7 +95,7 @@
     "source": "Assets/Resources/Brushes/Basic/DiamondHull/DiamondHull.shader",
     "validated": true,
     "render_png": "examples/output/shaders/DiamondHull.png",
-    "notes": "Desktop/main StandardSpecular additive (Blend One One) surface port with full morpho thin-film interference (rs/rp/ts/tp/thinFilmReflectance/GetDiffraction), rim/150 hard-spec boost, _TimeOverride texture UV animation, _Opacity, SHADER_SCRIPTING_ON clip/dither; AUDIO_REACTIVE/SELECTION_ON/mobile omitted. Geometry fallback: HullBrush unimplemented, Ink-circle mesh with this material; coplanar fallback yields 3 unique RGBA incl. background (documented flat-shaded exception), nonblack=0.2641."
+    "notes": "Desktop/main StandardSpecular additive (Blend One One) surface port with full morpho thin-film interference (rs/rp/ts/tp/thinFilmReflectance/GetDiffraction), rim/150 hard-spec boost, _TimeOverride texture UV animation, _Opacity, SHADER_SCRIPTING_ON clip/dither, Cull Back via SHADER_CULL_MODES; AUDIO_REACTIVE/SELECTION_ON/mobile omitted. Uses ported HullBrush geometry."
   },
   {
     "name": "DiffuseDoubleSided",
@@ -158,14 +165,14 @@
     "source": "Assets/Resources/X/Brushes/Drafting/Drafting.shader",
     "validated": true,
     "render_png": "examples/output/shaders/Drafting.png",
-    "notes": "Desktop/main branch, NOTOOLKIT, non-audio; undeclared _DraftingVisibility01 not in Properties/Material uniform, fixed to material-authored deterministic default 1.0; _MainTex ST in vertex, c=color*tex, encodeHdr(c.rgb*c.a*_Opacity)*_Opacity, AlphaTest >0.01 on final alpha, SHADER_SCRIPTING_ON clip/dissolve ported. Unity Blend One One/BlendOp Add,Min; descriptor m_BlendMode=1 host alpha blend matches black-background smoke render at opacity=1 but differs on overlaps/nonblack backgrounds. ODS/HDR_EMULATED/HDR_SIMPLE omitted. Render 640x480: 256 unique RGBA, nonblack=0.1434."
+    "notes": "Desktop/main branch, NOTOOLKIT, non-audio; undeclared _DraftingVisibility01 not in Properties/Material uniform, fixed to material-authored deterministic default 1.0; _MainTex ST in vertex, c=color*tex, encodeHdr(c.rgb*c.a*_Opacity)*_Opacity, AlphaTest >0.01 on final alpha, SHADER_SCRIPTING_ON clip/dissolve ported. Unity Blend One One / BlendOp Add,Min via SHADER_BLEND_OVERRIDES (additive_min). ODS/HDR_EMULATED/HDR_SIMPLE omitted."
   },
   {
     "name": "Electricity",
     "source": "Assets/Resources/Brushes/Basic/Electricity/Electricity.shader",
     "validated": true,
     "render_png": "examples/output/shaders/Electricity.png",
-    "notes": "Desktop/non-D3D11 main branch (SHARP_AND_BLOOMY=0, widthScale=1.6, soft procedural lerp(2,1,edginess), vertex color unbloomed; Blend One One/Add,Min -> additive m_BlendMode=2; AlphaTest Greater .01; Cull Off Lighting Off ZWrite Off; NOTOOLKIT; SHADER_SCRIPTING_ON clip/dissolve; Hdr encodeHdr base; AUDIO_REACTIVE/SELECTION_ON/ODS not ported). FlatGeometryBrush uv1.xyz edge offset drives envelope^10 taper and two-octave Noise.cginc curl displacement (_DisplacementIntensity); _EmissionGain/_MainTex declared unused on this branch. Multi-pass limitation: source SubShader has vert_1/vert_2/vert_3 passes (mod 1/1.333/1.77); single-pipeline host renders vert_1 (mod=1) only. Legitimately flat 2-colour render (procedural^2 saturates constant blue vertex colour to pure blue) documented in JSON. Render at t=0.5: 2 unique RGBA (flat exception), nonblack=0.2497."
+    "notes": "Desktop/non-D3D11 main branch (SHARP_AND_BLOOMY=0, widthScale=1.6, soft procedural lerp(2,1,edginess), vertex color unbloomed; Blend One One / BlendOp Add,Min via SHADER_BLEND_OVERRIDES additive_min; AlphaTest Greater .01; Cull Off; NOTOOLKIT; SHADER_SCRIPTING_ON clip/dissolve; Hdr encodeHdr base; AUDIO_REACTIVE/SELECTION_ON/ODS not ported). Multi-pass: all three Unity SubShader passes (vs_main mod=1.0, vs_pass2 mod=1.333, vs_pass3 mod=1.77) are issued via SHADER_PASSES."
   },
   {
     "name": "Embers",
@@ -222,6 +229,20 @@
     "validated": true,
     "render_png": "examples/output/shaders/HypercolorDoubleSided.png",
     "notes": "Desktop/main branch, surface StandardSpecular Cull Off, alphatest _Cutoff, SHADER_SCRIPTING_ON clip/dissolve; non-audio GetTime().z sequential procedural colour (red/green/blue sine terms reading updated tex.r), bump map with VFACE z flip, StandardSpecular rig. AUDIO_REACTIVE waveform displacement/colour, ODS/SELECTION omitted; _Color declared but unused by surf. Render 640x480: 759 unique RGBA, nonblack=0.1490."
+  },
+  {
+    "name": "HypercolorSingleSided",
+    "source": "Assets/Resources/Brushes/Basic/Hypercolor/HypercolorSingleSided.shader",
+    "validated": true,
+    "render_png": "examples/output/shaders/HypercolorSingleSided.png",
+    "notes": "Desktop/main branch, surface StandardSpecular Cull Back (via SHADER_CULL_MODES), alphatest _Cutoff, non-audio GetTime().z sequential procedural colour, bump map without VFACE flip. Source omits _ClipStart/_ClipEnd/_Dissolve. Used by hidden compatibility descriptor Hypercolor. Render 640x480: 764 unique RGBA, nonblack=0.1491."
+  },
+  {
+    "name": "IntersectionDownsample",
+    "source": "Assets/Resources/Brushes/Shared/Shaders/Special/IntersectionDownsample.shader",
+    "validated": true,
+    "render_png": "examples/output/shaders/IntersectionDownsample.png",
+    "notes": "Desktop/main 4x4 first-valid downsample pass using textureSampleLevel(t_MainTex, s_linear, ..., 0.0). Source omits _ClipStart/_ClipEnd/_Dissolve. Not referenced by a catalog brush. Render 640x480 (synthetic Ink circle over 1x1 white fallback): 2 unique RGBA (flat exception), nonblack=0.2641."
   },
   {
     "name": "KeijiroTube",
@@ -333,7 +354,7 @@
     "source": "Assets/Resources/X/Brushes/Slice/Slice.shader",
     "validated": true,
     "render_png": "examples/output/shaders/Slice.png",
-    "notes": "Desktop/main branch, NOTOOLKIT, non-audio; raw uv0.xyz procedural (chroma,luma,hue), hlsl_fmod hue*5 by 6, ColorSpace hue06_to_base_rgb + cy_to_rgb, alpha=saturate(_Opacity), saturate RGB, _MainTex/_EmissionGain unused. AlphaTest >0.01; Unity Blend SrcAlpha OneMinusSrcAlpha but descriptor m_BlendMode=2 host additive One One, so RGB is premultiplied by alpha (identical on black background at default opacity=1). SHADER_SCRIPTING_ON clip/dissolve ported. Geometry class SliceBrush unimplemented -> Ink circle mesh fallback used for render (JSON geometry_fallback=true) with Slice material. Render 640x480: 5379 unique RGBA, nonblack=0.2627."
+    "notes": "Desktop/main branch, NOTOOLKIT, non-audio; raw uv0.xyz procedural (chroma,luma,hue), hlsl_fmod hue*5 by 6, ColorSpace hue06_to_base_rgb + cy_to_rgb, alpha=saturate(_Opacity), saturate RGB, _MainTex/_EmissionGain unused. AlphaTest >0.01; true Unity Blend SrcAlpha OneMinusSrcAlpha via SHADER_BLEND_OVERRIDES (alpha). SHADER_SCRIPTING_ON clip/dissolve ported. Uses ported SliceBrush geometry."
   },
   {
     "name": "Smoke",
@@ -417,14 +438,14 @@
     "source": "Assets/Resources/Brushes/Basic/Toon/Toon.shader",
     "validated": true,
     "render_png": "examples/output/shaders/Toon.png",
-    "notes": "Desktop/main branch color pass (vertInflate(v,0), world-normal.y*0.2 vertex-color tint clamped at 0, clip/dissolve, fog omitted). LIMITATION: Unity's second Cull Front inflated black outline pass (vertEdge inflate=1 / fragBlack) cannot be issued by the fixed single-pipeline/single-entry-point renderer; full vertInflate outline math is ported in toon_compute_pos() but not drawn. Render 640x480: 150 unique RGBA, nonblack=0.1925."
+    "notes": "Desktop/main two-pass shader via SHADER_PASSES: Pass 1 (cull=back) vs_main/fs_main colour pass (inflate=0, world-normal.y*0.2 tint); Pass 2 (cull=front) vs_outline/fs_outline inflated black outline pass (inflate=1). clip/dissolve ported, fog omitted."
   },
   {
     "name": "TubeToonInverted",
     "source": "Assets/Resources/Brushes/Basic/TubeToonInverted/TubeToonInverted.shader",
     "validated": true,
     "render_png": "examples/output/shaders/TubeToonInverted.png",
-    "notes": "Desktop/main two-pass Unity shader (Cull Back black fill + Cull Front inflated coloured edge). Renderer contract has one pipeline with cull_mode=none, so this port fully implements the coloured edge pass (vertEdge inflation length(xf_I_CS*(0.05,0,0)), alpha=1, normal.y*0.2, Cull Front emulated by front_facing discard) and omits the black front-fill pass (documented limitation, analogous to Toon). clip/dissolve ported. Render 640x480: 104 unique RGBA, nonblack=0.2358."
+    "notes": "Desktop/main two-pass shader via SHADER_PASSES: Pass 1 (cull=back) vs_fill/fs_fill uninflated black front fill; Pass 2 (cull=front) vs_main/fs_main inflated coloured edge pass (length(xf_I_CS*(0.05,0,0)), alpha=1, normal.y*0.2). clip/dissolve ported in both passes."
   },
   {
     "name": "Unlit",
@@ -466,7 +487,7 @@
     "source": "Assets/Resources/Brushes/Basic/WaveformTube/WaveformTube.shader",
     "validated": true,
     "render_png": "examples/output/shaders/WaveformTube.png",
-    "notes": "Desktop/main branch; audio globals defaulted deterministically to _BeatOutputAccum.x=0 and _WaveFormTex.r=0.5 (wav=0). Category Blend One One, host descriptor m_BlendMode=0 opaque (identical on black smoke background). _MainTex_ST in vertex, UV scroll/distortion, bloomColor, encodeHdr, clip/dissolve ported. Rendered at representative brush_size=2.0 because brush_size=1.0 is 0.00489 nonblack (just under threshold); result 126 unique RGBA, nonblack=0.0065."
+    "notes": "Desktop/main branch; audio globals defaulted deterministically to _BeatOutputAccum.x=0 and _WaveFormTex.r=0.5 (wav=0). Unity Blend One One / BlendOp Add,Min via SHADER_BLEND_OVERRIDES (additive_min). _MainTex_ST in vertex, UV scroll/distortion, bloomColor, encodeHdr, clip/dissolve ported. Rendered at representative brush_size=2.0 because brush_size=1.0 is 0.00489 nonblack (just under threshold)."
   },
   {
     "name": "WigglyGraphiteDoubleSided",
@@ -474,6 +495,13 @@
     "validated": true,
     "render_png": "examples/output/shaders/WigglyGraphiteDoubleSided.png",
     "notes": "Desktop/main Surface StandardSpecular branch (Cull Off, AlphaTest _Cutoff, NOTOOLKIT TbVertToSrgb identity, SHADER_SCRIPTING_ON clip/dissolve; AUDIO_REACTIVE/SELECTION_ON/ODS omitted: non-audio anim=ceil(fmod(GetTime().y*12,6))). MainTex ST transform in vertex; scrollUV.x=(uv.x+anim)*1.1; alpha=_MainTex A * vertex alpha compared against _Cutoff; specular/smoothness 0, Albedo=IN.color.rgb; o.Normal.z*=vface flips default tangent normal per @builtin(front_facing); forced alpha 1. Legitimately flat 2-colour render (demo ribbon normals face away from light rig -> constant ambient) documented in JSON. Render at t=0.25: 2 unique RGBA (flat exception), nonblack=0.1137."
+  },
+  {
+    "name": "WigglyGraphiteSingleSided",
+    "source": "Assets/Resources/Brushes/Basic/WigglyGraphite/WigglyGraphiteSingleSided.shader",
+    "validated": true,
+    "render_png": "examples/output/shaders/WigglyGraphiteSingleSided.png",
+    "notes": "Desktop/main Surface StandardSpecular branch (Cull Back via SHADER_CULL_MODES, AlphaTest _Cutoff, non-audio flipbook). Source omits _ClipStart/_ClipEnd/_Dissolve. Preserves _MainTex-at-uv_SecondaryTex quirk and HLSL float3-to-float truncation. Used by hidden compatibility descriptor WigglyGraphite. Render 640x480 at t=0.25: 2 unique RGBA (flat exception), nonblack=0.1134."
   },
   {
     "name": "Wind",

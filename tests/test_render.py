@@ -241,7 +241,8 @@ def test_empty_stroke_list_handled(small_renderer):
     arr = small_renderer.render_array([], camera, background=(0.1, 0.2, 0.3, 1.0))
     expected = np.array([round(0.1 * 255), round(0.2 * 255), round(0.3 * 255), 255], dtype=np.uint8)
     assert arr.shape == (192, 192, 4)
-    assert np.all(arr == expected)
+    # Allow ±1 LSB for GPU half-up vs Python banker's rounding (e.g. 0.3*255=76.5).
+    assert np.all(np.abs(arr.astype(np.int16) - expected.astype(np.int16)) <= 1)
     # Default render() path also handles an empty list and returns a PIL image.
     img = small_renderer.render([], camera, background=(0.0, 0.0, 0.0, 1.0))
     assert img.size == (192, 192)
@@ -315,3 +316,65 @@ def test_curated_geometry_and_fallback_render_smoke(small_renderer):
     coverage = np.any(arr[..., :3] > 0, axis=-1)
     assert float(coverage.mean()) > 0.001
     assert np.unique(arr.reshape(-1, 4), axis=0).shape[0] > 1
+
+
+def test_multipass_cull_and_blend_contracts():
+    assert "additive_min" in shaders_mod.BLEND_MODES
+    blend, depth_write = shaders_mod._blend_state("additive_min")
+    assert depth_write is False
+    assert blend["alpha"]["operation"] == "min"
+    assert blend["alpha"]["src_factor"] == "one"
+    assert blend["alpha"]["dst_factor"] == "one"
+
+    assert len(shaders_mod.passes_for_shader("Toon")) == 2
+    assert len(shaders_mod.passes_for_shader("TubeToonInverted")) == 2
+    assert len(shaders_mod.passes_for_shader("Electricity")) == 3
+    assert shaders_mod.passes_for_shader("StandardSingleSided")[0].cull_mode == "back"
+    assert shaders_mod.passes_for_shader("StandardDoubleSided")[0].cull_mode == "none"
+
+    assert resolve_material(shader="BubbleWand").blend_mode == "additive"
+    assert resolve_material(shader="WaveformTube").blend_mode == "additive_min"
+    assert resolve_material(shader="Drafting").blend_mode == "additive_min"
+    assert resolve_material(shader="Slice").blend_mode == "alpha"
+
+
+def test_new_shaders_and_multipass_validate_and_render(device, small_renderer, ink_mesh):
+    names = (
+        "AdditiveScrolling",
+        "HypercolorSingleSided",
+        "WigglyGraphiteSingleSided",
+        "IntersectionDownsample",
+        "Toon",
+        "TubeToonInverted",
+        "Electricity",
+    )
+    results = validate_and_report(device, names=names, verbose=False)
+    assert results == {name: "PASS" for name in names}
+
+    desc, mesh = ink_mesh
+    cam = Camera.framing(mesh.bounds_min, mesh.bounds_max, aspect=1.0)
+    for name in ("AdditiveScrolling", "IntersectionDownsample"):
+        arr = small_renderer.render_stroke(
+            mesh,
+            {
+                "shader_name": f"Brush/Special/{name}",
+                "colors": {"_TintColor": {"r": 0.5, "g": 0.8, "b": 1.0, "a": 1.0}},
+                "floats": {"_ScrollRate": 1.0, "_FalloffPower": 1.0},
+            },
+            cam,
+            shader=name,
+            time=0.35,
+            return_array=True,
+        )
+        assert float(np.any(arr[..., :3] > 0, axis=-1).mean()) > 0.001
+
+    for brush_name, t in (
+        ("Toon", 0.0),
+        ("TubeToonInverted", 0.0),
+        ("Electricity", 0.5),
+    ):
+        bdesc = get_desc(brush_name)
+        bmesh = recreate_mesh(bdesc, make_circle_control_points())
+        bcam = Camera.framing(bmesh.bounds_min, bmesh.bounds_max, aspect=1.0)
+        arr = small_renderer.render_stroke(bmesh, bdesc, bcam, time=t, return_array=True)
+        assert float(np.any(arr[..., :3] > 0, axis=-1).mean()) > 0.001

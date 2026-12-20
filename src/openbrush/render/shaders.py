@@ -14,6 +14,7 @@ Shader body files currently ported:
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 import functools
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -23,7 +24,68 @@ COMMON_NAME = "_common.wgsl"
 FALLBACK_NAME = "Fallback"
 
 # Blend mode names used by the renderer pipeline cache.
-BLEND_MODES = ("opaque", "alpha", "additive", "multiply")
+BLEND_MODES = ("opaque", "alpha", "additive", "multiply", "additive_min")
+
+
+@dataclass(frozen=True)
+class ShaderPass:
+    """One render pass within a WGSL shader module."""
+
+    vertex_entry: str = "vs_main"
+    fragment_entry: str = "fs_main"
+    cull_mode: Optional[str] = None
+    blend_mode: Optional[str] = None
+
+
+# Per-shader cull modes matching Unity Cull Back single-sided shaders.
+SHADER_CULL_MODES: Dict[str, str] = {
+    "DiffuseSingleSided": "back",
+    "DiffuseOpaqueSingleSided": "back",
+    "StandardSingleSided": "back",
+    "Faceted": "back",
+    "KeijiroTube": "back",
+    "Lacewing": "back",
+    "LeakyPen": "back",
+    "LoftedHueShift": "back",
+    "HypercolorSingleSided": "back",
+    "WigglyGraphiteSingleSided": "back",
+    "DiamondHull": "back",
+    "MylarTube": "back",
+    "MarbledRainbow": "back",
+    "BlocksPaper": "back",
+    "BlocksGem": "back",
+}
+
+# Multi-pass Unity shaders mapped to their WGSL entry points.
+SHADER_PASSES: Dict[str, Tuple[ShaderPass, ...]] = {
+    "Toon": (
+        ShaderPass("vs_main", "fs_main", cull_mode="back"),
+        ShaderPass("vs_outline", "fs_outline", cull_mode="front"),
+    ),
+    "TubeToonInverted": (
+        ShaderPass("vs_fill", "fs_fill", cull_mode="back"),
+        ShaderPass("vs_main", "fs_main", cull_mode="front"),
+    ),
+    "Electricity": (
+        ShaderPass("vs_main", "fs_main", cull_mode="none"),
+        ShaderPass("vs_pass2", "fs_main", cull_mode="none"),
+        ShaderPass("vs_pass3", "fs_main", cull_mode="none"),
+    ),
+}
+
+
+def passes_for_shader(shader_body: str) -> Tuple[ShaderPass, ...]:
+    """Return the ordered list of render passes for ``shader_body``."""
+    passes = SHADER_PASSES.get(shader_body)
+    if passes is not None:
+        return passes
+    return (
+        ShaderPass(
+            "vs_main",
+            "fs_main",
+            cull_mode=SHADER_CULL_MODES.get(shader_body, "none"),
+        ),
+    )
 
 
 def shader_names() -> List[str]:
@@ -244,6 +306,19 @@ def load_module(device, name: str):
 def _blend_state(blend_mode: str) -> Tuple[Optional[dict], bool]:
     """Return (target_blend_dict_or_None, depth_write_enabled)."""
     mode = (blend_mode or "opaque").lower()
+    if mode == "additive_min":
+        return {
+            "color": {
+                "src_factor": "one",
+                "dst_factor": "one",
+                "operation": "add",
+            },
+            "alpha": {
+                "src_factor": "one",
+                "dst_factor": "one",
+                "operation": "min",
+            },
+        }, False
     if mode == "additive":
         comp = {
             "src_factor": "one",
@@ -281,6 +356,9 @@ def create_render_pipeline(
     pipeline_layout=None,
     *,
     blend_mode: str = "opaque",
+    cull_mode: str = "none",
+    vertex_entry: str = "vs_main",
+    fragment_entry: str = "fs_main",
     color_format: str = "rgba8unorm",
     depth_format: str = "depth32float",
     label: str = "",
@@ -304,17 +382,17 @@ def create_render_pipeline(
         layout=pipeline_layout,
         vertex={
             "module": module,
-            "entry_point": "vs_main",
+            "entry_point": vertex_entry,
             "buffers": [create_vertex_buffer_layout()],
         },
         fragment={
             "module": module,
-            "entry_point": "fs_main",
+            "entry_point": fragment_entry,
             "targets": [target],
         },
         primitive={
             "topology": "triangle-list",
-            "cull_mode": "none",
+            "cull_mode": cull_mode or "none",
             "front_face": "ccw",
         },
         depth_stencil=depth_stencil,
@@ -346,13 +424,17 @@ def validate_and_report(
     for name in names:
         try:
             module = load_module(device, name)
-            create_render_pipeline(
-                device,
-                module,
-                pipeline_layout,
-                blend_mode="opaque",
-                label=f"validate.{name}",
-            )
+            for idx, sp in enumerate(passes_for_shader(name)):
+                create_render_pipeline(
+                    device,
+                    module,
+                    pipeline_layout,
+                    blend_mode=sp.blend_mode or "opaque",
+                    cull_mode=sp.cull_mode or "none",
+                    vertex_entry=sp.vertex_entry,
+                    fragment_entry=sp.fragment_entry,
+                    label=f"validate.{name}.p{idx}",
+                )
             results[name] = "PASS"
             if verbose:
                 print(f"PASS {name}")
@@ -370,6 +452,10 @@ __all__ = [
     "COMMON_NAME",
     "FALLBACK_NAME",
     "BLEND_MODES",
+    "ShaderPass",
+    "SHADER_CULL_MODES",
+    "SHADER_PASSES",
+    "passes_for_shader",
     "shader_names",
     "read_common_text",
     "read_body_text",

@@ -31,7 +31,7 @@ if str(_SRC) not in sys.path:
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.append(str(Path(__file__).resolve().parent))
 
-from openbrush.brushes import BRUSH_CLASSES  # noqa: E402
+from openbrush.brushes import STROKE_BRUSH_CLASSES  # noqa: E402
 from openbrush.catalog import BrushCatalog  # noqa: E402
 from openbrush.render import (  # noqa: E402
     Camera,
@@ -68,7 +68,9 @@ RENDER_TIME_OVERRIDES = {
     "BubbleWand": 0.5,
     # WigglyGraphite flipbook step and Electricity curl displacement.
     "WigglyGraphiteDoubleSided": 0.25,
+    "WigglyGraphiteSingleSided": 0.25,
     "Electricity": 0.5,
+    "AdditiveScrolling": 0.35,
 }
 
 # Per-shader camera framing margin overrides (default 1.25).
@@ -116,19 +118,23 @@ FLAT_COLOUR_REASONS = {
         "vertex colour is constant blue, giving 2 unique RGBA including "
         "background; non-blank verified by nonblack_fraction"
     ),
+    "WigglyGraphiteSingleSided": (
+        "legitimately flat-shaded render: same single-winding constant-ambient "
+        "behaviour as WigglyGraphiteDoubleSided on the demo ribbon (2 unique "
+        "RGBA including background); non-blank verified by nonblack_fraction"
+    ),
+    "IntersectionDownsample": (
+        "legitimately flat-colour render: synthetic 4x4 downsample over the "
+        "1x1 white fallback texture produces one solid non-background colour "
+        "(2 unique RGBA including background); non-blank verified by "
+        "nonblack_fraction"
+    ),
     "Electricity": (
         "legitimately flat-colour render: the soft interior procedural ramp "
         "(procedural^2 in [1,4]) multiplies the constant blue vertex colour, "
         "which saturates to pure blue everywhere in the RGBA8 target; 2 "
         "unique RGBA including background; non-blank verified by "
         "nonblack_fraction"
-    ),
-    "DiamondHull": (
-        "legitimately flat-shaded render: HullBrush geometry is unimplemented "
-        "so the required Ink-circle fallback mesh is used; its flat coplanar "
-        "faces and uniform vertex colour under StandardSpecular + diffraction "
-        "lighting yield only two stroke shades (3 unique RGBA including "
-        "background); non-blank verified by nonblack_fraction"
     ),
     "AdditiveCutout": (
         "legitimately flat-colour render: the shader thresholds vertex*texture "
@@ -182,50 +188,88 @@ def render_shader(
     notes: str = "",
 ) -> Optional[Dict]:
     desc = first_brush_for_shader(shader_body)
+    synthetic_material = None
     if desc is None:
-        print(f"FAIL {shader_body}: no catalog brush uses this shader", file=sys.stderr)
-        return None
-
-    notes_parts: List[str] = []
-    if notes:
-        notes_parts.append(notes)
-    brush_size = SAMPLE_BRUSH_SIZES.get(shader_body, 1.0)
-    if brush_size != 1.0:
-        notes_parts.append(
-            f"rendered with brush_size={brush_size} so the thin tube clears "
-            "the 0.005 non-black smoke threshold"
-        )
-    fallback_geometry = False
-    if desc.prefab_class in BRUSH_CLASSES:
-        cps = make_demo_circle_control_points()
-        mesh = recreate_mesh(desc, cps, brush_size=brush_size)
-        geoms = f"generated demo circle via {desc.prefab_class}"
-        if brush_size != 1.0:
-            geoms += f" at brush_size={brush_size}"
-    else:
-        # Geometry class not implemented: reuse the Ink circle mesh with this
-        # descriptor's material/shader, as required by the Phase 3 harness.
+        # Shaders not referenced by any catalog descriptor (AdditiveScrolling,
+        # IntersectionDownsample) are smoke-rendered with an Ink circle mesh.
         ink_desc = BrushCatalog.get_brush(INK_GUID)
         if ink_desc is None:
             raise RuntimeError("Ink fallback descriptor not found")
         mesh = recreate_mesh(ink_desc, make_minimal_circle_control_points())
+        unity_name = f"Brush/Special/{shader_body}"
+        synthetic_material = {
+            "shader_name": unity_name,
+            "blend_mode": 2 if shader_body == "AdditiveScrolling" else 0,
+            "colors": {"_TintColor": {"r": 0.5, "g": 0.8, "b": 1.0, "a": 1.0}},
+            "floats": {"_ScrollRate": 1.0, "_FalloffPower": 1.0},
+        }
+        geoms = "synthetic Ink circle mesh (shader not referenced by any catalog brush)"
         fallback_geometry = True
-        geoms = (
-            f"fallback MinimalExample Ink circle mesh "
-            f"(prefab_class {desc.prefab_class} is unimplemented)"
+        notes_parts = [notes] if notes else []
+        notes_parts.append("no catalog brush references this shader; synthetic material used")
+        brush_label = f"(synthetic:{shader_body})"
+        brush_guid = ""
+        prefab_class = ""
+        brush_size = 1.0
+        camera = Camera.framing(
+            mesh.bounds_min,
+            mesh.bounds_max,
+            aspect=float(width) / float(height),
+            direction=(0.0, 0.0, 1.0),
+            margin=CAMERA_MARGIN_OVERRIDES.get(shader_body, 1.25),
         )
-        notes_parts.append("geometry fallback: Ink circle mesh with this material")
+        img = renderer.render_stroke(
+            mesh,
+            synthetic_material,
+            camera,
+            shader=shader_body,
+            time=RENDER_TIME_OVERRIDES.get(shader_body, 0.0),
+        )
+        desc_unity_shader = unity_name
+    else:
+        notes_parts = []
+        if notes:
+            notes_parts.append(notes)
+        brush_size = SAMPLE_BRUSH_SIZES.get(shader_body, 1.0)
+        if brush_size != 1.0:
+            notes_parts.append(
+                f"rendered with brush_size={brush_size} so the thin tube clears "
+                "the 0.005 non-black smoke threshold"
+            )
+        fallback_geometry = False
+        if desc.prefab_class in STROKE_BRUSH_CLASSES:
+            cps = make_demo_circle_control_points()
+            mesh = recreate_mesh(desc, cps, brush_size=brush_size)
+            geoms = f"generated demo circle via {desc.prefab_class}"
+            if brush_size != 1.0:
+                geoms += f" at brush_size={brush_size}"
+        else:
+            # Layout-only container script (e.g. BlocksBrushScript): reuse Ink circle mesh.
+            ink_desc = BrushCatalog.get_brush(INK_GUID)
+            if ink_desc is None:
+                raise RuntimeError("Ink fallback descriptor not found")
+            mesh = recreate_mesh(ink_desc, make_minimal_circle_control_points())
+            fallback_geometry = True
+            geoms = (
+                f"fallback MinimalExample Ink circle mesh "
+                f"(prefab_class {desc.prefab_class} is layout-only)"
+            )
+            notes_parts.append("geometry fallback: Ink circle mesh with this material")
 
-    camera = Camera.framing(
-        mesh.bounds_min,
-        mesh.bounds_max,
-        aspect=float(width) / float(height),
-        direction=(0.0, 0.0, 1.0),
-        margin=CAMERA_MARGIN_OVERRIDES.get(shader_body, 1.25),
-    )
-    img = renderer.render_stroke(
-        mesh, desc, camera, time=RENDER_TIME_OVERRIDES.get(shader_body, 0.0)
-    )
+        camera = Camera.framing(
+            mesh.bounds_min,
+            mesh.bounds_max,
+            aspect=float(width) / float(height),
+            direction=(0.0, 0.0, 1.0),
+            margin=CAMERA_MARGIN_OVERRIDES.get(shader_body, 1.25),
+        )
+        img = renderer.render_stroke(
+            mesh, desc, camera, time=RENDER_TIME_OVERRIDES.get(shader_body, 0.0)
+        )
+        brush_label = desc.durable_name
+        brush_guid = desc.brush_guid
+        prefab_class = desc.prefab_class
+        desc_unity_shader = desc.shader_name
     arr = np.asarray(img)
     out_png = OUT_DIR / f"{shader_body}.png"
     save_png(img, out_png)
@@ -255,10 +299,10 @@ def render_shader(
         png_rel = str(out_png)
     stats = {
         "shader": shader_body,
-        "unity_shader": desc.shader_name,
-        "brush": desc.durable_name,
-        "brush_guid": desc.brush_guid,
-        "prefab_class": desc.prefab_class,
+        "unity_shader": desc_unity_shader,
+        "brush": brush_label,
+        "brush_guid": brush_guid,
+        "prefab_class": prefab_class,
         "brush_size": brush_size,
         "width": int(arr.shape[1]),
         "height": int(arr.shape[0]),
@@ -277,7 +321,7 @@ def render_shader(
     else:
         status = "BLANK"
     print(
-        f"{status} {shader_body}: brush={desc.durable_name} ({desc.brush_guid}) "
+        f"{status} {shader_body}: brush={brush_label} ({brush_guid}) "
         f"{arr.shape[1]}x{arr.shape[0]} unique_colours={unique_colors} "
         f"nonblack={nonblack:.4f} -> {out_png}"
     )

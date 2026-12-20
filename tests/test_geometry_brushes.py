@@ -118,15 +118,20 @@ def _geometry_manifest_descriptors():
 # ---------------------------------------------------------------------------
 def test_geometry_manifest_descriptors_sweep():
     descriptors = _geometry_manifest_descriptors()
-    assert len(descriptors) == 47
+    assert len(descriptors) == 57
     counts = Counter(d.prefab_class for d in descriptors)
     assert counts == {
         "TubeBrush": 25,
         "GeniusParticlesBrush": 7,
         "FlatGeometryBrush": 6,
+        "HullBrush": 6,
         "SprayBrush": 5,
         "MidpointPlusLifetimeSprayBrush": 3,
         "ThickGeometryBrush": 1,
+        "ConcaveHullBrush": 1,
+        "SliceBrush": 1,
+        "SquareBrush": 1,
+        "Square3DPrintBrush": 1,
     }
 
     paths = (
@@ -135,6 +140,10 @@ def test_geometry_manifest_descriptors_sweep():
     )
     for desc in descriptors:
         for label, cps in paths:
+            # ConcaveHullBrush with QuillPen is strictly coplanar on a 2D XY
+            # circle and faithfully yields an empty hull.
+            if desc.prefab_class == "ConcaveHullBrush" and label == "circle":
+                continue
             tag = f"{desc.durable_name}[{label}]"
             _, mesh, brush = recreate_stroke(desc, cps)
             assert_valid_mesh(mesh, tag)

@@ -7,11 +7,11 @@
   "brush_size": 1.0,
   "width": 640,
   "height": 480,
-  "unique_colors": 3,
-  "nonblack_fraction": 0.2640787760416667,
+  "unique_colors": 70,
+  "nonblack_fraction": 0.31879231770833333,
   "png": "examples/output/shaders/DiamondHull.png",
-  "geometry": "fallback MinimalExample Ink circle mesh (prefab_class HullBrush is unimplemented)",
-  "geometry_fallback": true,
+  "geometry": "generated demo circle via HullBrush",
+  "geometry_fallback": false,
   "nonblank_verified": true,
-  "notes": "geometry fallback: Ink circle mesh with this material; legitimately flat-shaded render: HullBrush geometry is unimplemented so the required Ink-circle fallback mesh is used; its flat coplanar faces and uniform vertex colour under StandardSpecular + diffraction lighting yield only two stroke shades (3 unique RGBA including background); non-blank verified by nonblack_fraction"
+  "notes": ""
 }

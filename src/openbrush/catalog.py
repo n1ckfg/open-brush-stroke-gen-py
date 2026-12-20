@@ -95,6 +95,15 @@ class BrushDescriptor:
         "m_BreakAngleMultiplier": 2.0,
         "m_bOffsetInTexcoord1": False,
         "m_TextureEdgeChop": 0.1,
+        # Hull / ConcaveHull / Environment / Square3DPrint prefab script fields.
+        "m_Faceted": False,
+        "m_TrackInterior": False,
+        "m_KnotConversion": 0,
+        "m_Simplification_PS": 0.0,
+        "m_SimplifyMode": 0,
+        "m_KnotsInHull": 1,
+        "m_UvSetCount": 0,
+        "m_debugShowSurfaceOrientation": False,
     }
 
     def __init__(self, raw: Dict[str, Any]):

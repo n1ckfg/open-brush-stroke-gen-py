@@ -133,6 +133,43 @@ class Stroke(StrokeData):
 
     set_parent = SetParent
 
+    def SetParentKeepWorldPosition(
+        self,
+        canvas: Canvas,
+        pointer: Optional[Pointer] = None,
+        leftTransform: Optional[TrTransform] = None,
+    ):
+        """Port of Stroke.SetParentKeepWorldPosition (preserves scene-relative pose)."""
+        prevCanvas = self.Canvas
+        if prevCanvas is canvas:
+            return
+        left_val = (
+            leftTransform
+            if leftTransform is not None
+            else (canvas.Pose.inverse * prevCanvas.Pose)
+        )
+        was_transformed = (
+            leftTransform is not None
+            and not TrTransform.Approximately(prevCanvas.Pose, leftTransform)
+        )
+        if self.m_Type == Stroke.Type.NotCreated or not was_transformed:
+            self.SetParent(canvas)
+            self.LeftTransformControlPoints(left_val)
+            return
+        if self.m_Type == Stroke.Type.BrushStroke:
+            if pointer is None:
+                pointer = Pointer(canvas)
+            self.Uncreate()
+            self.m_IntendedCanvas = canvas
+            self.LeftTransformControlPoints(leftTransform)
+            mesh = pointer.RecreateLineFromMemory(self)
+            if mesh is not None:
+                self.mesh_data = mesh
+                self.m_Mesh = mesh
+            return mesh
+
+    set_parent_keep_world_position = SetParentKeepWorldPosition
+
     def LeftTransformControlPoints(
         self, leftTransform: TrTransform, absoluteScale: bool = False
     ):

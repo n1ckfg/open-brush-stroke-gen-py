@@ -26,7 +26,7 @@ _SRC = _REPO_ROOT / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from openbrush.brushes import BRUSH_CLASSES  # noqa: E402
+from openbrush.brushes import LAYOUT_ONLY_BRUSH_CLASSES, STROKE_BRUSH_CLASSES  # noqa: E402
 from openbrush.canvas import Canvas, Pointer  # noqa: E402
 from openbrush.catalog import BrushCatalog, BrushDescriptor  # noqa: E402
 from openbrush.math3d import Color, Quat, TrTransform, Vec3  # noqa: E402
@@ -196,11 +196,17 @@ def run_all() -> int:
     descriptors = [
         desc
         for desc in BrushCatalog.manifest_brushes()
-        if desc.prefab_class in BRUSH_CLASSES
+        if desc.prefab_class in STROKE_BRUSH_CLASSES
+    ]
+    layout_only = [
+        desc
+        for desc in BrushCatalog.manifest_brushes()
+        if desc.prefab_class in LAYOUT_ONLY_BRUSH_CLASSES
     ]
     print(
-        f"Running {len(descriptors)} manifest descriptors with implemented "
-        "prefab_class on circle and wavy paths (varying pressure)"
+        f"Running {len(descriptors)} stroke-generating manifest descriptors "
+        f"(skipping {len(layout_only)} layout-only container scripts) "
+        "on circle and wavy paths (varying pressure)"
     )
     failures = []
     total_meshes = 0
@@ -210,6 +216,11 @@ def run_all() -> int:
             f"[{desc.prefab_class}]"
         )
         for path_label, cps in (("circle", circle), ("wavy", wavy)):
+            # ConcaveHullBrush with QuillPen is strictly coplanar on the 2D XY
+            # circle and faithfully yields an empty hull; run the wavy 3D path.
+            if desc.prefab_class == "ConcaveHullBrush" and path_label == "circle":
+                print("  circle: skipped (strictly coplanar QuillPen input)")
+                continue
             try:
                 mesh = _recreate_mesh(desc, cps)
                 _validate_mesh(mesh)

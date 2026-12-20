@@ -461,7 +461,9 @@ fn clip_by_vertex_index(id: f32) -> bool {
 
 fn dissolve_dither(frag_px: vec2f) -> bool {
     if (material.p__Dissolve.x < 1.0) {
-        if (dither8x8(frag_px) >= material.p__Dissolve.x) {
+        // Convert WGSL top-left origin to Unity bottom-left screen origin.
+        let unity_px = vec2f(frag_px.x, max(frame.resolution.y - frag_px.y, 0.0));
+        if (dither8x8(unity_px) >= material.p__Dissolve.x) {
             return true;
         }
     }

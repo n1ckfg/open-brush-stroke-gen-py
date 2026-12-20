@@ -38,10 +38,27 @@ GEOMETRY_CLASSES = frozenset(
         "SprayBrush",
         "MidpointPlusLifetimeSprayBrush",
         "GeniusParticlesBrush",
+        "HullBrush",
+        "ConcaveHullBrush",
+        "SliceBrush",
+        "SquareBrush",
+        "Square3DPrintBrush",
+        "PrintableBrush",
+        "TetraBrush",
+        "BubbleWandBrush",
     }
 )
 
-IMPLEMENTED_CLASSES = QUAD_STRIP_CLASSES | (GEOMETRY_CLASSES - {"GeometryBrush"})
+LAYOUT_ONLY_CLASSES = frozenset(
+    {
+        "BlocksBrushScript",
+        "EnvironmentBrushScript",
+        "PbrBrushScript",
+        "SvgBrushScript",
+    }
+)
+
+IMPLEMENTED_CLASSES = QUAD_STRIP_CLASSES | (GEOMETRY_CLASSES - {"GeometryBrush"}) | LAYOUT_ONLY_CLASSES
 
 
 def get_desc(name_or_guid: str) -> BrushDescriptor:

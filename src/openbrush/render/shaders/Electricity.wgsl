@@ -1,15 +1,13 @@
 // Port of Assets/Resources/Brushes/Basic/Electricity/Electricity.shader
-// Desktop/non-D3D11 main branch (SHADER_API_D3D11 is not defined under the
-// Vulkan/desktop harness, so SHARP_AND_BLOOMY == 0): Blend One One / BlendOp
-// Add,Min (descriptor m_BlendMode=2 additive), AlphaTest Greater .01,
-// ColorMask RGBA, Cull Off Lighting Off ZWrite Off, NOTOOLKIT TbVertToSrgb/
-// SrgbToNative identity, SHADER_SCRIPTING_ON clip/dissolve, Hdr encodeHdr
-// pass-through. Noise.cginc curl helpers come from _common.wgsl.
-// Multi-pass limitation: the Unity SubShader has three passes (vert_1,
-// vert_2, vert_3 with mod 1/1.333/1.77); the single-pipeline host renders the
-// first pass vert_1 (mod=1). AUDIO_REACTIVE / SELECTION_ON / ODS and the
-// D3D11 SHARP_AND_BLOOMY branch are not ported. _MainTex and _EmissionGain
-// are declared by the source but unused on this non-bloomy branch.
+// Desktop/non-D3D11 main branch (SHARP_AND_BLOOMY == 0, widthScale=1.6, soft
+// procedural lerp(2,1,edginess), vertex color unbloomed; Blend One One /
+// BlendOp Add,Min -> additive_min, AlphaTest Greater .01, Cull Off,
+// NOTOOLKIT TbVertToSrgb/SrgbToNative identity, SHADER_SCRIPTING_ON
+// clip/dissolve, Hdr encodeHdr pass-through).
+// All three Unity SubShader passes are exposed in SHADER_PASSES:
+//   Pass 1: vs_main  (mod = 1.0)
+//   Pass 2: vs_pass2 (mod = 1.333)
+//   Pass 3: vs_pass3 (mod = 1.77)
 
 struct VOut {
     @builtin(position) pos: vec4f,
@@ -23,7 +21,6 @@ fn electricity_displacement(
     mod_: f32,
     now: vec4f,
 ) -> vec3f {
-    // Noise
     let time0 = now.w;
     let d0 = 30.0;
     let freq0 = 0.1 + mod_;
@@ -40,8 +37,7 @@ fn electricity_displacement(
     return disp * 3.0 + disp2 * 7.0;
 }
 
-@vertex
-fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
+fn electricity_vert(in: VIn, vid: u32, mod_: f32) -> VOut {
     var o: VOut;
     let now = get_time_override();
 
@@ -49,9 +45,9 @@ fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
     let envelope_pow = 1.0 - pow(1.0 - envelope, 10.0);
 
     let offset = in.uv1.xyz;
-    let widthiness = length(offset) / 0.02;
+    let widthiness = max(length(offset) / 0.02, 1e-6);
     let midpoint = in.pos - offset;
-    var disp = electricity_displacement(midpoint / widthiness, 1.0, now);
+    var disp = electricity_displacement(midpoint / widthiness, mod_, now);
     disp = disp * widthiness;
 
     // Non-D3D11 branch: widthScale = 1.6, o.color = v.color.
@@ -65,6 +61,21 @@ fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
     o.texcoord = in.uv0.xy;
     o.id = f32(vid);
     return o;
+}
+
+@vertex
+fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
+    return electricity_vert(in, vid, 1.0);
+}
+
+@vertex
+fn vs_pass2(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
+    return electricity_vert(in, vid, 1.333);
+}
+
+@vertex
+fn vs_pass3(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
+    return electricity_vert(in, vid, 1.77);
 }
 
 @fragment

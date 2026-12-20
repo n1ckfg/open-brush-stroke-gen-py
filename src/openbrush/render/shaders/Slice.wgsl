@@ -44,7 +44,7 @@ fn fs_main(in: VOut) -> @location(0) vec4f {
     if (alpha <= 0.01) {
         discard;
     }
-    // saturate(tex) on RGB; premultiply by alpha for the host additive blend.
+    // saturate(tex) on RGB; renderer uses true alpha blend (SHADER_BLEND_OVERRIDES).
     let rgb_sat = saturate_v3(rgb);
-    return vec4f(rgb_sat * alpha, alpha);
+    return vec4f(rgb_sat, alpha);
 }

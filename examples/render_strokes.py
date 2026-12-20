@@ -30,7 +30,7 @@ _SRC = _REPO_ROOT / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from openbrush.brushes import BRUSH_CLASSES  # noqa: E402
+from openbrush.brushes import STROKE_BRUSH_CLASSES  # noqa: E402
 from openbrush.canvas import Canvas, Pointer  # noqa: E402
 from openbrush.catalog import BrushCatalog  # noqa: E402
 from openbrush.math3d import Color, Quat, TrTransform, Vec3  # noqa: E402
@@ -127,12 +127,20 @@ def _safe_filename(name: str) -> str:
     return s or "brush"
 
 
-def render_one(renderer: Renderer, desc, mesh, out_path: Path, *, label: str = ""):
+def render_one(
+    renderer: Renderer,
+    desc,
+    mesh,
+    out_path: Path,
+    *,
+    label: str = "",
+    render_time: float = 0.0,
+):
     aspect = float(renderer.width) / float(renderer.height)
     bmin = mesh.bounds_min if mesh.bounds_min is not None else np.zeros(3, dtype=np.float32)
     bmax = mesh.bounds_max if mesh.bounds_max is not None else np.ones(3, dtype=np.float32)
     camera = Camera.framing(bmin, bmax, aspect=aspect, direction=(0.0, 0.0, 1.0), margin=1.25)
-    img = renderer.render_stroke(mesh, desc, camera)
+    img = renderer.render_stroke(mesh, desc, camera, time=render_time)
     arr = np.asarray(img)
     save_png(img, out_path)
     rgb = arr[..., :3]
@@ -183,9 +191,23 @@ def main(argv=None) -> int:
     jobs = []
     if args.all:
         for desc in BrushCatalog.manifest_brushes():
-            if desc.prefab_class not in BRUSH_CLASSES:
+            if desc.prefab_class not in STROKE_BRUSH_CLASSES:
                 continue
-            cps = make_demo_circle_control_points()
+            # ConcaveHullBrush (QuillPen) is strictly coplanar on a 2D XY circle;
+            # give it a slight 3D wave so it produces a valid 3D hull.
+            if desc.prefab_class == "ConcaveHullBrush":
+                cps = make_demo_circle_control_points()
+                cps = [
+                    ControlPoint(
+                        m_Pos=Vec3(cp.m_Pos.x, cp.m_Pos.y, 0.35 * math.sin(i * 0.6)),
+                        m_Orient=cp.m_Orient,
+                        m_Pressure=cp.m_Pressure,
+                        m_TimestampMs=cp.m_TimestampMs,
+                    )
+                    for i, cp in enumerate(cps)
+                ]
+            else:
+                cps = make_demo_circle_control_points()
             jobs.append((desc, cps, out_dir / f"render_all_{_safe_filename(desc.durable_name)}.png"))
     else:
         for name, guid, label in DEFAULT_GUIDES:
@@ -207,7 +229,8 @@ def main(argv=None) -> int:
         for desc, cps, path in jobs:
             try:
                 mesh = recreate_mesh(desc, cps)
-                stats.append(render_one(renderer, desc, mesh, path))
+                render_time = 0.75 if resolve_shader_name(desc.shader_name) == "DanceFloor" else 0.0
+                stats.append(render_one(renderer, desc, mesh, path, render_time=render_time))
             except Exception as exc:  # noqa: BLE001
                 failures.append((desc.durable_name, exc))
                 print(f"FAIL {desc.durable_name}: {exc}", file=sys.stderr)

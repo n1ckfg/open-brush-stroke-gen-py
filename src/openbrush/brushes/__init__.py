@@ -1,10 +1,11 @@
 """Brush implementations and prefab-class dispatch.
 
-Phase 1a ports the QuadStrip family (Line / LineWithWidth / Line-DistanceUV /
-Line-UnitizedUV prefabs).  Phase 1b adds the GeometryBrush family:
-FlatGeometryBrush, ThickGeometryBrush, TubeBrush, SprayBrush,
-MidpointPlusLifetimeSprayBrush and GeniusParticlesBrush.  Remaining prefab
-classes are explicit stubs that raise NotImplementedError.
+Ports all Unity Open Brush prefab script classes:
+- QuadStrip family (QuadStripBrush, DistanceUV, StretchUV, UnitizedUV)
+- GeometryBrush family (Flat, Thick, Tube, Spray, MidpointPlusLifetimeSpray,
+  GeniusParticles, Hull, ConcaveHull, Slice, Square, Square3DPrint, Printable,
+  Tetra, BubbleWand)
+- Layout-only container scripts (Blocks, Environment, PBR, SVG)
 """
 
 from __future__ import annotations
@@ -15,17 +16,28 @@ from ..math3d import TrTransform
 from .base import BaseBrushScript, METERS_TO_UNITS, UNITS_TO_METERS, _ensure_color32
 from .flat import FlatGeometryBrush
 from .geometry_brush import GeometryBrush
+from .hull import ConcaveHullBrush, HullBrush
+from .layout_only import (
+    BlocksBrushScript,
+    EnvironmentBrushScript,
+    LayoutOnlyBrushScript,
+    PbrBrushScript,
+    SvgBrushScript,
+)
 from .master_brush import MasterBrush
 from .midpoint_spray import MidpointPlusLifetimeSprayBrush
-from .particles import GeniusParticlesBrush
+from .particles import GeniusParticlesBrush, ParticleQuadData
 from .quad_strip import QuadStripBrush
 from .quad_strip_variants import (
     QuadStripBrushDistanceUV,
     QuadStripBrushStretchUV,
     QuadStripUnitizedUVBrush,
 )
+from .slice import SliceBrush
 from .spray import SprayBrush
+from .square import PrintableBrush, Square3DPrintBrush, SquareBrush
 from .stubs import STUB_BRUSHES, StubBrush
+from .tetra import BubbleWandBrush, TetraBrush
 from .thick import ThickGeometryBrush
 from .tube import TubeBrush
 
@@ -41,9 +53,34 @@ BRUSH_CLASSES: Dict[str, Type[BaseBrushScript]] = {
     "SprayBrush": SprayBrush,
     "MidpointPlusLifetimeSprayBrush": MidpointPlusLifetimeSprayBrush,
     "GeniusParticlesBrush": GeniusParticlesBrush,
+    "HullBrush": HullBrush,
+    "ConcaveHullBrush": ConcaveHullBrush,
+    "SliceBrush": SliceBrush,
+    "SquareBrush": SquareBrush,
+    "Square3DPrintBrush": Square3DPrintBrush,
+    "PrintableBrush": PrintableBrush,
+    "TetraBrush": TetraBrush,
+    "BubbleWandBrush": BubbleWandBrush,
+    "BlocksBrushScript": BlocksBrushScript,
+    "EnvironmentBrushScript": EnvironmentBrushScript,
+    "PbrBrushScript": PbrBrushScript,
+    "SvgBrushScript": SvgBrushScript,
 }
 
-# Prefab classes that are still unported after Phase 1b.
+# Unity scripts that exist purely to declare a VertexLayout (no stroke geometry).
+LAYOUT_ONLY_BRUSH_CLASSES = frozenset(
+    {
+        "BlocksBrushScript",
+        "EnvironmentBrushScript",
+        "PbrBrushScript",
+        "SvgBrushScript",
+    }
+)
+
+# Prefab classes that generate stroke geometry from control points.
+STROKE_BRUSH_CLASSES = frozenset(BRUSH_CLASSES) - LAYOUT_ONLY_BRUSH_CLASSES
+
+# All catalog prefab classes are now ported; no stubs remain.
 STUB_PREFAB_CLASSES = frozenset(STUB_BRUSHES)
 
 
@@ -65,9 +102,8 @@ def create_brush_for_descriptor(
         name = getattr(desc, "durable_name", "?")
         if prefab_class in STUB_PREFAB_CLASSES:
             raise NotImplementedError(
-                f"Brush {name!r} uses prefab_class {prefab_class!r}, which is not "
-                "ported in Phase 1b (only the QuadStrip and GeometryBrush "
-                "families are implemented)."
+                f"Brush {name!r} uses prefab_class {prefab_class!r}, which is "
+                "not implemented."
             )
         raise NotImplementedError(
             f"Unknown or unsupported brush prefab_class {prefab_class!r} for {name!r}"
@@ -94,17 +130,33 @@ __all__ = [
     "BaseBrushScript",
     "MasterBrush",
     "GeometryBrush",
+    "LayoutOnlyBrushScript",
     "FlatGeometryBrush",
     "ThickGeometryBrush",
     "TubeBrush",
     "SprayBrush",
     "MidpointPlusLifetimeSprayBrush",
     "GeniusParticlesBrush",
+    "ParticleQuadData",
+    "HullBrush",
+    "ConcaveHullBrush",
+    "SliceBrush",
+    "SquareBrush",
+    "Square3DPrintBrush",
+    "PrintableBrush",
+    "TetraBrush",
+    "BubbleWandBrush",
+    "BlocksBrushScript",
+    "EnvironmentBrushScript",
+    "PbrBrushScript",
+    "SvgBrushScript",
     "QuadStripBrush",
     "QuadStripBrushDistanceUV",
     "QuadStripBrushStretchUV",
     "QuadStripUnitizedUVBrush",
     "BRUSH_CLASSES",
+    "LAYOUT_ONLY_BRUSH_CLASSES",
+    "STROKE_BRUSH_CLASSES",
     "STUB_PREFAB_CLASSES",
     "STUB_BRUSHES",
     "StubBrush",
@@ -113,4 +165,4 @@ __all__ = [
     "create_brush",
     "METERS_TO_UNITS",
     "UNITS_TO_METERS",
-] + sorted(STUB_BRUSHES)
+]

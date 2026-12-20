@@ -7,11 +7,11 @@
   "brush_size": 1.0,
   "width": 640,
   "height": 480,
-  "unique_colors": 5379,
-  "nonblack_fraction": 0.26267903645833335,
+  "unique_colors": 4185,
+  "nonblack_fraction": 0.01380859375,
   "png": "examples/output/shaders/Slice.png",
-  "geometry": "fallback MinimalExample Ink circle mesh (prefab_class SliceBrush is unimplemented)",
-  "geometry_fallback": true,
+  "geometry": "generated demo circle via SliceBrush",
+  "geometry_fallback": false,
   "nonblank_verified": true,
-  "notes": "geometry fallback: Ink circle mesh with this material"
+  "notes": ""
 }

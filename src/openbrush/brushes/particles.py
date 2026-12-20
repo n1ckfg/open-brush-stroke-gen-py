@@ -2,13 +2,30 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 import math
 from typing import List
 
-from ..geometry_pool import Semantic, TexcoordInfo, VertexLayout
+import numpy as np
+
+from ..geometry_pool import MeshData, Semantic, TexcoordInfo, VertexLayout
 from ..math3d import DEG2RAD, Quat, Vec3, Vec4, inverse_lerp, lerp
 from .base import METERS_TO_UNITS
 from .geometry_brush import GeometryBrush, Knot
+
+
+@dataclass
+class ParticleQuadData:
+    """Unpacked vertex-data contract for one ``GeniusParticlesBrush`` quad."""
+
+    corners: np.ndarray  # shape (4, 3) float32
+    center: np.ndarray  # shape (3,) float32 (stored in NORMAL)
+    origin: np.ndarray  # shape (3,) float32 (stored in TEXCOORD1)
+    rotation_rad: float  # stored in TEXCOORD0.z
+    birth_time: float  # stored in TEXCOORD0.w (negative in preview mode)
+    uv_min: np.ndarray  # shape (2,) float32
+    uv_max: np.ndarray  # shape (2,) float32
+    color: np.ndarray  # shape (4,) uint8 (RGBA)
 
 
 class GeniusParticlesBrush(GeometryBrush):
@@ -366,5 +383,35 @@ class GeniusParticlesBrush(GeometryBrush):
 
     create_particle_geometry = CreateParticleGeometry
 
+    @staticmethod
+    def unpack_particle_quads(mesh: MeshData) -> List[ParticleQuadData]:
+        """Unpack particle quads from a finalized ``GeniusParticlesBrush`` mesh."""
+        if mesh is None or mesh.num_verts == 0:
+            return []
+        if mesh.num_verts % GeniusParticlesBrush.kVertsInSolid != 0:
+            raise ValueError(
+                f"Expected vertex count divisible by 4, got {mesh.num_verts}"
+            )
+        if mesh.normals is None or mesh.uv0 is None or mesh.uv1 is None or mesh.colors is None:
+            raise ValueError("Particle mesh is missing required normals/uv0/uv1/colors")
+        quads: List[ParticleQuadData] = []
+        n_quads = mesh.num_verts // 4
+        for q in range(n_quads):
+            base = q * 4
+            uv_xy = mesh.uv0[base : base + 4, :2]
+            quads.append(
+                ParticleQuadData(
+                    corners=mesh.vertices[base : base + 4].copy(),
+                    center=mesh.normals[base].copy(),
+                    origin=mesh.uv1[base].copy(),
+                    rotation_rad=float(mesh.uv0[base, 2]),
+                    birth_time=float(mesh.uv0[base, 3]),
+                    uv_min=uv_xy.min(axis=0).copy(),
+                    uv_max=uv_xy.max(axis=0).copy(),
+                    color=mesh.colors[base].copy(),
+                )
+            )
+        return quads
 
-__all__ = ["GeniusParticlesBrush"]
+
+__all__ = ["GeniusParticlesBrush", "ParticleQuadData"]
