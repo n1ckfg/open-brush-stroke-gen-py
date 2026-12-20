@@ -1,0 +1,17 @@
+{
+  "shader": "LeakyPen",
+  "unity_shader": "Brush/Special/LeakyPen",
+  "brush": "LeakyPen",
+  "brush_guid": "ddda8745-4bb5-ac54-88b6-d1480370583e",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 118,
+  "nonblack_fraction": 0.164755859375,
+  "png": "examples/output/shaders/LeakyPen.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

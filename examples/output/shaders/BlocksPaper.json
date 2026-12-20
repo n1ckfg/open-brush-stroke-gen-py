@@ -1,0 +1,16 @@
+{
+  "shader": "BlocksPaper",
+  "unity_shader": "Blocks/Basic",
+  "brush": "BlocksBasic",
+  "brush_guid": "0e87b49c-6546-3a34-3a44-8a556d7d6c3e",
+  "prefab_class": "BlocksBrushScript",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.2640787760416667,
+  "png": "examples/output/shaders/BlocksPaper.png",
+  "geometry": "fallback MinimalExample Ink circle mesh (prefab_class BlocksBrushScript is unimplemented)",
+  "geometry_fallback": true,
+  "nonblank_verified": true,
+  "notes": "geometry fallback: Ink circle mesh with this material; legitimately flat-shaded render: the required Ink-circle fallback mesh has coplanar opposing normals and no texture, so constant StandardSpecular lighting produces one non-background colour (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

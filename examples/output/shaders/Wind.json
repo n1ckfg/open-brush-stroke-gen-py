@@ -1,0 +1,17 @@
+{
+  "shader": "Wind",
+  "unity_shader": "Brush/Special/Wind",
+  "brush": "Wind",
+  "brush_guid": "7136a729-1aab-bd24-f8b2-ca88b6adfb67",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 129,
+  "nonblack_fraction": 0.2718359375,
+  "png": "examples/output/shaders/Wind.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

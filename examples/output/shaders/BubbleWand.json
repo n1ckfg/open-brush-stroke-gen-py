@@ -1,0 +1,17 @@
+{
+  "shader": "BubbleWand",
+  "unity_shader": "Brush/Special/BubbleWand",
+  "brush": "BubbleWand",
+  "brush_guid": "EBA3F993-F9A1-4D35-B84E-BB08F48981A4",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 1757,
+  "nonblack_fraction": 0.349599609375,
+  "png": "examples/output/shaders/BubbleWand.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

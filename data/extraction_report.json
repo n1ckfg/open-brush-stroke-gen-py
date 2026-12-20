@@ -1,0 +1,168 @@
+{
+  "catalog_total": 121,
+  "manifest_entries": 108,
+  "manifest_missing_meta": [
+    "81969b4d6dd64af488d0ddece18329d8",
+    "b72ff267ccfa05a4d81f9da0e9e07539",
+    "731681c2cdd050b478219dc6153f2a5c",
+    "0eecc41a00bac3044a9c10591d311f06"
+  ],
+  "manifest_refs": {
+    "experimental_brushes": 55,
+    "experimental_compat": 0,
+    "standard_brushes": 48,
+    "standard_compat": 14,
+    "total_declarations": 117
+  },
+  "materials_count": 130,
+  "missing_descriptor_assets": [
+    {
+      "asset_guid": "81969b4d6dd64af488d0ddece18329d8",
+      "reason": "missing .meta or not .asset"
+    },
+    {
+      "asset_guid": "b72ff267ccfa05a4d81f9da0e9e07539",
+      "reason": "missing .meta or not .asset"
+    },
+    {
+      "asset_guid": "731681c2cdd050b478219dc6153f2a5c",
+      "reason": "missing .meta or not .asset"
+    },
+    {
+      "asset_guid": "0eecc41a00bac3044a9c10591d311f06",
+      "reason": "missing .meta or not .asset"
+    }
+  ],
+  "missing_textures": [
+    {
+      "source_path": null,
+      "texture_guid": "006eb4ee45e4eee4b84cf30d54b01889"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "059556fb548714a49a84b78d32489d59"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "05eafee566d1a0246aa955fe3b5c71e2"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "1ddc6c36982086143a13b9f3e30ee0e1"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "35c509404b758af4fb07fb3dc1ca76f0"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "36752f6114447a844a013406d30a3c29"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "40f5f7fe2711abc49996d6c0b10f65eb"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "4dc8839531391124e843ac89670b8ad7"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "5748e3a43c5fac54684f79a6f855b2f6"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "640eb58bac1e8c349b8aef55f817627b"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "8036ea6d636847a429e2def5bf99ffe0"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "c0338e66658989f46b502d8980827ae6"
+    },
+    {
+      "source_path": null,
+      "texture_guid": "dec29b4683895cf49ade2a3061fda84d"
+    }
+  ],
+  "prefab_class_counts_manifest": {
+    "BlocksBrushScript": 3,
+    "ConcaveHullBrush": 1,
+    "EnvironmentBrushScript": 2,
+    "FlatGeometryBrush": 6,
+    "GeniusParticlesBrush": 7,
+    "HullBrush": 6,
+    "MidpointPlusLifetimeSprayBrush": 3,
+    "PbrBrushScript": 2,
+    "QuadStripBrushDistanceUV": 20,
+    "QuadStripBrushStretchUV": 22,
+    "QuadStripUnitizedUVBrush": 1,
+    "SliceBrush": 1,
+    "SprayBrush": 5,
+    "Square3DPrintBrush": 1,
+    "SquareBrush": 1,
+    "SvgBrushScript": 1,
+    "ThickGeometryBrush": 1,
+    "TubeBrush": 25
+  },
+  "prefab_class_counts_total": {
+    "BlocksBrushScript": 3,
+    "ConcaveHullBrush": 1,
+    "EnvironmentBrushScript": 2,
+    "FlatGeometryBrush": 6,
+    "GeniusParticlesBrush": 7,
+    "HullBrush": 6,
+    "MidpointPlusLifetimeSprayBrush": 3,
+    "PbrBrushScript": 2,
+    "QuadStripBrushDistanceUV": 25,
+    "QuadStripBrushStretchUV": 28,
+    "QuadStripUnitizedUVBrush": 1,
+    "SliceBrush": 1,
+    "SprayBrush": 7,
+    "Square3DPrintBrush": 1,
+    "SquareBrush": 1,
+    "SvgBrushScript": 1,
+    "ThickGeometryBrush": 1,
+    "TubeBrush": 25
+  },
+  "shaders_count": 74,
+  "source": "/root/work/open-brush-stroke-gen-only",
+  "superseded_added_asset_guids": [
+    "c1105f80e6e305d42a2368476c5e8948",
+    "11adf4e049619d54696db54bcdd0c724",
+    "39d13a832a0de9347a03735ffa0fa075",
+    "dea67637cd1a27e4c9b152f4bbcb84e5",
+    "9c9fdb9e65c5dc2458d2db5ca8183471",
+    "c2166d6b2c9b4ac459f21599dd57aa9f",
+    "f3974944e708baf4e8bd5059dfa0c828",
+    "e853bc8fe41bf9d4cacbf15f1239a2b0",
+    "d55d8be5dac1cf748abe4ae1ae7fc341",
+    "491ce00afea904f4e83a83267ec30c5a",
+    "e814fef197fd71944a2f50c2bb918be2",
+    "4120e9061251b374d8fed28110fc9b70",
+    "4465b5ef3605bec42b3e6b04508ddb6b"
+  ],
+  "superseded_compatibility_added": 13,
+  "textures_extracted": 86,
+  "unique_manifest_guids": 112,
+  "unresolved_material": [
+    {
+      "asset_guid": "987198ed6dc42fb48861ac40965edb58",
+      "brush_guid": "f86a096c-2f4f-4f9d-ae19-81b99f2944e0",
+      "material_guid": "a24c5cab5717b124889fe758761686b4"
+    },
+    {
+      "asset_guid": "84463df8784ac6646ab814a16602c250",
+      "brush_guid": "19826f62-42ac-4a9e-8b77-4231fbd0cfbf",
+      "material_guid": "b2b07ce943390e34993803beeb1e8548"
+    },
+    {
+      "asset_guid": "2c424631fdf55254282d1aa5405ad63a",
+      "brush_guid": "cf3401b3-4ada-4877-995a-1aa64e7b604a",
+      "material_guid": "a24c5cab5717b124889fe758761686b4"
+    }
+  ],
+  "unresolved_prefab_class": []
+}

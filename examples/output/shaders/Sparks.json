@@ -1,0 +1,17 @@
+{
+  "shader": "Sparks",
+  "unity_shader": "Brush/Special/Sparks",
+  "brush": "Sparks",
+  "brush_guid": "50e99447-3861-05f4-697d-a1b96e771b98",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 179,
+  "nonblack_fraction": 0.043203125,
+  "png": "examples/output/shaders/Sparks.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

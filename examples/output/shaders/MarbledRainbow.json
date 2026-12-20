@@ -1,0 +1,17 @@
+{
+  "shader": "MarbledRainbow",
+  "unity_shader": "Brush/Special/MarbledRainbow",
+  "brush": "Marbled Rainbow",
+  "brush_guid": "c86c058d-1bda-2e94-08db-f3d6a96ac4a1",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 80,
+  "nonblack_fraction": 0.19366861979166666,
+  "png": "examples/output/shaders/MarbledRainbow.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

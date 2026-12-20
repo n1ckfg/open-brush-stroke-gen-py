@@ -1,0 +1,17 @@
+{
+  "shader": "AdditiveCutout",
+  "unity_shader": "Brush/Special/AdditiveCutout",
+  "brush": "Highlighter",
+  "brush_guid": "cf019139-d41c-4eb0-a1d0-5cf54b0a42f3",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.22011067708333334,
+  "png": "examples/output/shaders/AdditiveCutout.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-colour render: the shader thresholds vertex*texture alpha into a binary 0/1 mask (i.color.a >= _Cutoff -> 1), multiplies RGB by the uniform white maintexture/blue stroke colour and leaves alpha at _Opacity=1, so the faithful output is one blue shade on the black background (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

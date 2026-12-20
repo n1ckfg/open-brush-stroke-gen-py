@@ -1,0 +1,16 @@
+{
+  "shader": "Rain",
+  "unity_shader": "Brush/Special/Rain",
+  "brush": "Rain",
+  "brush_guid": "03a529e1-f519-3dd4-582d-2d5cd92c3f4f",
+  "prefab_class": "TubeBrush",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 255,
+  "nonblack_fraction": 0.08736002604166666,
+  "png": "examples/output/shaders/Rain.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

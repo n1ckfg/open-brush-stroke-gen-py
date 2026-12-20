@@ -1,0 +1,17 @@
+{
+  "shader": "Race",
+  "unity_shader": "Brush/Special/Race",
+  "brush": "Race",
+  "brush_guid": "abfbb2aa-70b4-4a5c-8126-8eedda2b3628",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 303,
+  "nonblack_fraction": 0.02087890625,
+  "png": "examples/output/shaders/Race.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

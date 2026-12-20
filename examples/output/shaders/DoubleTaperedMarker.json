@@ -1,0 +1,17 @@
+{
+  "shader": "DoubleTaperedMarker",
+  "unity_shader": "Brush/Special/DoubleTaperedMarker",
+  "brush": "DoubleTaperedMarker",
+  "brush_guid": "0d3889f3-3ede-470c-8af4-de4813306126",
+  "prefab_class": "FlatGeometryBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.14402669270833332,
+  "png": "examples/output/shaders/DoubleTaperedMarker.png",
+  "geometry": "generated demo circle via FlatGeometryBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-colour shader: unlit vertex-colour pass-through with a constant-blue vertex-colour stroke on a black background produces one non-background colour (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

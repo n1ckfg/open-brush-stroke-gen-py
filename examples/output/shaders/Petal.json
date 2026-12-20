@@ -1,0 +1,17 @@
+{
+  "shader": "Petal",
+  "unity_shader": "Brush/Special/Petal",
+  "brush": "Petal",
+  "brush_guid": "e0abbc80-0f80-e854-4970-8924a0863dcc",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 104,
+  "nonblack_fraction": 0.15094401041666666,
+  "png": "examples/output/shaders/Petal.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

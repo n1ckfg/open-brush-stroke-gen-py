@@ -1,0 +1,17 @@
+{
+  "shader": "Space",
+  "unity_shader": "Brush/Special/Space",
+  "brush": "Space",
+  "brush_guid": "bdf65db2-1fb7-4202-b5e0-c6b5e3ea851e",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 144,
+  "nonblack_fraction": 0.23358072916666667,
+  "png": "examples/output/shaders/Space.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

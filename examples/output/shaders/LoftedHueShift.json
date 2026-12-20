@@ -1,0 +1,17 @@
+{
+  "shader": "LoftedHueShift",
+  "unity_shader": "Brush/LoftedHueShift",
+  "brush": "Lofted (Hue Shift)",
+  "brush_guid": "c5da2e70-a6e4-63a4-898c-5cfedef09c97",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 5144,
+  "nonblack_fraction": 0.17871419270833333,
+  "png": "examples/output/shaders/LoftedHueShift.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

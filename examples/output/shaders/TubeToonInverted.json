@@ -1,0 +1,17 @@
+{
+  "shader": "TubeToonInverted",
+  "unity_shader": "Brush/Special/TubeToonInverted",
+  "brush": "TubeToonInverted",
+  "brush_guid": "9871385a-df73-4396-9e33-31e4e4930b27",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 104,
+  "nonblack_fraction": 0.23583658854166667,
+  "png": "examples/output/shaders/TubeToonInverted.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

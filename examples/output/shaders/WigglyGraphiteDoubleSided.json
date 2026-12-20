@@ -1,0 +1,17 @@
+{
+  "shader": "WigglyGraphiteDoubleSided",
+  "unity_shader": "Brush/Special/WigglyGraphiteDoubleSided",
+  "brush": "WigglyGraphite",
+  "brush_guid": "5347acf0-a8e2-47b6-8346-30c70719d763",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.113681640625,
+  "png": "examples/output/shaders/WigglyGraphiteDoubleSided.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-shaded render: the demo ribbon has a single visible winding with normals facing away from the light rig, so StandardSpecular lighting collapses to its constant ambient term; the texture is only sampled for the binary _Cutoff alpha test and vertex colour is constant blue, giving 2 unique RGBA including background; non-blank verified by nonblack_fraction"
+}

@@ -1,0 +1,17 @@
+{
+  "shader": "DanceFloor",
+  "unity_shader": "Brush/Special/DanceFloor",
+  "brush": "DanceFloor",
+  "brush_guid": "6a1cf9f9-032c-45ec-311e-a6680bee32e9",
+  "prefab_class": "MidpointPlusLifetimeSprayBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 179,
+  "nonblack_fraction": 0.13813151041666666,
+  "png": "examples/output/shaders/DanceFloor.png",
+  "geometry": "generated demo circle via MidpointPlusLifetimeSprayBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

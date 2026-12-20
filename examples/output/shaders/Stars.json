@@ -1,0 +1,17 @@
+{
+  "shader": "Stars",
+  "unity_shader": "Brush/Particle/Stars",
+  "brush": "Stars",
+  "brush_guid": "0eb4db27-3f82-408d-b5a1-19ebd7d5b711",
+  "prefab_class": "GeniusParticlesBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 95,
+  "nonblack_fraction": 0.008863932291666666,
+  "png": "examples/output/shaders/Stars.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

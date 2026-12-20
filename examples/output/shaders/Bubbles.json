@@ -1,0 +1,17 @@
+{
+  "shader": "Bubbles",
+  "unity_shader": "Brush/Particle/Bubbles",
+  "brush": "Bubbles",
+  "brush_guid": "89d104cd-d012-426b-b5b3-bbaee63ac43c",
+  "prefab_class": "GeniusParticlesBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 455,
+  "nonblack_fraction": 0.023251953125,
+  "png": "examples/output/shaders/Bubbles.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

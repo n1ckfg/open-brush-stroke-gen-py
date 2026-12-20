@@ -1,0 +1,16 @@
+{
+  "shader": "Dots",
+  "unity_shader": "Brush/Visualizer/Dots",
+  "brush": "Dots",
+  "brush_guid": "6a1cf9f9-032c-45ec-9b1d-a6680bee30f7",
+  "prefab_class": "GeniusParticlesBrush",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 244,
+  "nonblack_fraction": 0.15359375,
+  "png": "examples/output/shaders/Dots.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

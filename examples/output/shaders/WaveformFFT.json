@@ -1,0 +1,17 @@
+{
+  "shader": "WaveformFFT",
+  "unity_shader": "Brush/Visualizer/WaveformFFT",
+  "brush": "WaveformFFT",
+  "brush_guid": "d120944d-772f-4062-99c6-46a6f219eeaf",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 20,
+  "nonblack_fraction": 0.026588541666666667,
+  "png": "examples/output/shaders/WaveformFFT.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

@@ -1,0 +1,17 @@
+{
+  "shader": "Embers",
+  "unity_shader": "Brush/Particle/Embers",
+  "brush": "Embers",
+  "brush_guid": "02ffb866-7fb2-4d15-b761-1012cefb1360",
+  "prefab_class": "GeniusParticlesBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 256,
+  "nonblack_fraction": 0.3059537760416667,
+  "png": "examples/output/shaders/Embers.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

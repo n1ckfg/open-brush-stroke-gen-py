@@ -1,0 +1,17 @@
+{
+  "shader": "Plasma",
+  "unity_shader": "Brush/Special/Plasma",
+  "brush": "Plasma",
+  "brush_guid": "c33714d1-b2f9-412e-bd50-1884c9d46336",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 125,
+  "nonblack_fraction": 0.13154947916666668,
+  "png": "examples/output/shaders/Plasma.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

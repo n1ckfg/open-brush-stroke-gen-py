@@ -1,0 +1,17 @@
+{
+  "shader": "Smoke",
+  "unity_shader": "Brush/Particle/Smoke",
+  "brush": "Smoke",
+  "brush_guid": "70d79cca-b159-4f35-990c-f02193947fe8",
+  "prefab_class": "GeniusParticlesBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 193,
+  "nonblack_fraction": 0.133984375,
+  "png": "examples/output/shaders/Smoke.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

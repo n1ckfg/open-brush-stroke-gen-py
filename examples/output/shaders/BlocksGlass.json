@@ -1,0 +1,17 @@
+{
+  "shader": "BlocksGlass",
+  "unity_shader": "Blocks/BlocksGlass",
+  "brush": "BlocksGlass",
+  "brush_guid": "3d813d82-5839-4450-8ddc-8e889ecd96c7",
+  "prefab_class": "BlocksBrushScript",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.2640787760416667,
+  "png": "examples/output/shaders/BlocksGlass.png",
+  "geometry": "fallback MinimalExample Ink circle mesh (prefab_class BlocksBrushScript is unimplemented)",
+  "geometry_fallback": true,
+  "nonblank_verified": true,
+  "notes": "geometry fallback: Ink circle mesh with this material; legitimately flat-shaded render: BlocksBrushScript geometry is unimplemented so the required Ink-circle fallback mesh is used; its coplanar faces give constant StandardSpecular plus rim output on the white glass material (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

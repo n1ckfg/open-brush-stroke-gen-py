@@ -1,0 +1,17 @@
+{
+  "shader": "Fire",
+  "unity_shader": "Brush/Special/Fire",
+  "brush": "Fire",
+  "brush_guid": "cb92b597-94ca-4255-b017-0e3f42f12f9e",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 141,
+  "nonblack_fraction": 0.066005859375,
+  "png": "examples/output/shaders/Fire.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

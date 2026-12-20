@@ -1,0 +1,17 @@
+{
+  "shader": "CelVinyl",
+  "unity_shader": "Brush/Special/CelVinyl",
+  "brush": "CelVinyl",
+  "brush_guid": "700f3aa8-9a7c-2384-8b8a-ea028905dd8c",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 255,
+  "nonblack_fraction": 0.13949544270833333,
+  "png": "examples/output/shaders/CelVinyl.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

@@ -1,0 +1,17 @@
+{
+  "shader": "Rainbow",
+  "unity_shader": "Brush/Special/Rainbow",
+  "brush": "Rainbow",
+  "brush_guid": "ad1ad437-76e2-450d-a23a-e17f8310b960",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 123,
+  "nonblack_fraction": 0.023346354166666666,
+  "png": "examples/output/shaders/Rainbow.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

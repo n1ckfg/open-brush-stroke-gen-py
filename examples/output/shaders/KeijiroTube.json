@@ -1,0 +1,17 @@
+{
+  "shader": "KeijiroTube",
+  "unity_shader": "Brush/Special/KeijiroTube",
+  "brush": "KeijiroTube",
+  "brush_guid": "f8ba3d18-01fc-4d7b-b2d9-b99d10b8e7cf",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 69,
+  "nonblack_fraction": 0.024638671875,
+  "png": "examples/output/shaders/KeijiroTube.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

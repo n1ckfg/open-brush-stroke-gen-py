@@ -1,0 +1,17 @@
+{
+  "shader": "ChromaticWave",
+  "unity_shader": "Brush/Visualizer/RainbowTube",
+  "brush": "ChromaticWave",
+  "brush_guid": "0f0ff7b2-a677-45eb-a7d6-0cd7206f4816",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 177,
+  "nonblack_fraction": 0.036429036458333335,
+  "png": "examples/output/shaders/ChromaticWave.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

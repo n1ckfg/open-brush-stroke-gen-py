@@ -1,0 +1,16 @@
+{
+  "shader": "HyperGrid",
+  "unity_shader": "Brush/Special/HyperGrid",
+  "brush": "HyperGrid",
+  "brush_guid": "6a1cf9f9-032c-45ec-9b6e-a6680bee32e9",
+  "prefab_class": "MidpointPlusLifetimeSprayBrush",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 65,
+  "nonblack_fraction": 0.021569010416666666,
+  "png": "examples/output/shaders/HyperGrid.png",
+  "geometry": "generated demo circle via MidpointPlusLifetimeSprayBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

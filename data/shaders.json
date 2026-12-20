@@ -1,0 +1,5015 @@
+{
+  "Blocks/Basic": {
+    "name": "Blocks/Basic",
+    "path": "Assets/Resources/Brushes/Blocks/BlocksPaper/BlocksPaper.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      }
+    ],
+    "tags": {},
+    "texture_properties": []
+  },
+  "Blocks/BlocksGem": {
+    "name": "Blocks/BlocksGem",
+    "path": "Assets/Resources/Brushes/Blocks/BlocksGem/BlocksGem.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.8",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": ".2",
+        "description": "Rim Intensity",
+        "name": "_RimIntensity",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "5",
+        "description": "Rim Power",
+        "name": "_RimPower",
+        "type": "Range",
+        "type_spec": "Range(0,16)"
+      },
+      {
+        "default": "1",
+        "description": "Frequency",
+        "name": "_Frequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Jitter",
+        "name": "_Jitter",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": []
+  },
+  "Blocks/BlocksGlass": {
+    "name": "Blocks/BlocksGlass",
+    "path": "Assets/Resources/Brushes/Blocks/BlocksGlass/BlocksGlass.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Noise (RGB)",
+        "name": "_Noise",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.8",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": ".2",
+        "description": "Rim Intensity",
+        "name": "_RimIntensity",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "5",
+        "description": "Rim Power",
+        "name": "_RimPower",
+        "type": "Range",
+        "type_spec": "Range(0,16)"
+      }
+    ],
+    "tags": {
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_Noise"
+    ]
+  },
+  "Brush/Additive": {
+    "name": "Brush/Additive",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Additive.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Bloom": {
+    "name": "Brush/Bloom",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Bloom.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/DiffuseDoubleSided": {
+    "name": "Brush/DiffuseDoubleSided",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/DiffuseDoubleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) Trans (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/DiffuseOpaqueDoubleSided": {
+    "name": "Brush/DiffuseOpaqueDoubleSided",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/DiffuseOpaqueDoubleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": []
+  },
+  "Brush/DiffuseOpaqueSingleSided": {
+    "name": "Brush/DiffuseOpaqueSingleSided",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/DiffuseOpaqueSingleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": []
+  },
+  "Brush/DiffuseSingleSided": {
+    "name": "Brush/DiffuseSingleSided",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/DiffuseSingleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) Trans (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Disco": {
+    "name": "Brush/Disco",
+    "path": "Assets/Resources/Brushes/Basic/Disco/Disco.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "_Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/LoftedHueShift": {
+    "name": "Brush/LoftedHueShift",
+    "path": "Assets/Resources/X/Brushes/LoftedHueShift/LoftedHueShift.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Multiplicative": {
+    "name": "Brush/Multiplicative",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Multiplicative.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Particle/Bubbles": {
+    "name": "Brush/Particle/Bubbles",
+    "path": "Assets/Resources/Brushes/Basic/Bubbles/Bubbles.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Intensity",
+        "name": "_ScrollJitterIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Frequency",
+        "name": "_ScrollJitterFrequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.539",
+        "description": "Spread Rate",
+        "name": "_SpreadRate",
+        "type": "Range",
+        "type_spec": "Range(0.3, 5)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Particle/Embers": {
+    "name": "Brush/Particle/Embers",
+    "path": "Assets/Resources/Brushes/Basic/Embers/Embers.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(1.0, 0, 0)",
+        "description": "Scroll Distance",
+        "name": "_ScrollDistance",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Intensity",
+        "name": "_ScrollJitterIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Frequency",
+        "name": "_ScrollJitterFrequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.539",
+        "description": "Spread Rate",
+        "name": "_SpreadRate",
+        "type": "Range",
+        "type_spec": "Range(0.3, 5)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Particle/RisingBubbles": {
+    "name": "Brush/Particle/RisingBubbles",
+    "path": "Assets/Resources/X/Brushes/RisingBubbles/RisingBubbles.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(1.0, 0, 0)",
+        "description": "Scroll Distance",
+        "name": "_ScrollDistance",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Intensity",
+        "name": "_ScrollJitterIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Frequency",
+        "name": "_ScrollJitterFrequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.539",
+        "description": "Spread Rate",
+        "name": "_SpreadRate",
+        "type": "Range",
+        "type_spec": "Range(0.3, 5)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Particle/Smoke": {
+    "name": "Brush/Particle/Smoke",
+    "path": "Assets/Resources/Brushes/Basic/Smoke/Smoke.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Particle/Snow": {
+    "name": "Brush/Particle/Snow",
+    "path": "Assets/Resources/Brushes/Basic/Snow/Snow.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(1.0, 0, 0)",
+        "description": "Scroll Distance",
+        "name": "_ScrollDistance",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Intensity",
+        "name": "_ScrollJitterIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Frequency",
+        "name": "_ScrollJitterFrequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.539",
+        "description": "Spread Rate",
+        "name": "_SpreadRate",
+        "type": "Range",
+        "type_spec": "Range(0.3, 5)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Particle/Stars": {
+    "name": "Brush/Particle/Stars",
+    "path": "Assets/Resources/Brushes/Basic/Stars/Stars.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "2.5",
+        "description": "Sparkle Rate",
+        "name": "_SparkleRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.539",
+        "description": "Spread Rate",
+        "name": "_SpreadRate",
+        "type": "Range",
+        "type_spec": "Range(0.3, 5)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/AdditiveCutout": {
+    "name": "Brush/Special/AdditiveCutout",
+    "path": "Assets/Resources/Brushes/Basic/Highlighter/AdditiveCutout.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/AdditiveScrolling": {
+    "name": "Brush/Special/AdditiveScrolling",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Special/AdditiveScrolling.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(1.0, 0, 0)",
+        "description": "Scroll Distance",
+        "name": "_ScrollDistance",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Intensity",
+        "name": "_ScrollJitterIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Frequency",
+        "name": "_ScrollJitterFrequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "2.0",
+        "description": "Falloff Power",
+        "name": "_FalloffPower",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/BubbleWand": {
+    "name": "Brush/Special/BubbleWand",
+    "path": "Assets/Resources/X/Brushes/BubbleWand/BubbleWand.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Rate",
+        "name": "_ScrollRate",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Intensity",
+        "name": "_ScrollJitterIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Scroll Jitter Frequency",
+        "name": "_ScrollJitterFrequency",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/CelVinyl": {
+    "name": "Brush/Special/CelVinyl",
+    "path": "Assets/Resources/Brushes/Basic/CelVinyl/CelVinyl.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "MainTex",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(1,1,1,1)",
+        "description": "Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha Cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range (0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Comet": {
+    "name": "Brush/Special/Comet",
+    "path": "Assets/Resources/Brushes/Basic/Comet/Comet.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Alpha Mask",
+        "name": "_AlphaMask",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Animation Speed",
+        "name": "_Speed",
+        "type": "Range",
+        "type_spec": "Range (0,1)"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_AlphaMask"
+    ]
+  },
+  "Brush/Special/DanceFloor": {
+    "name": "Brush/Special/DanceFloor",
+    "path": "Assets/Resources/Brushes/Basic/DanceFloor/DanceFloor.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/DiamondHull": {
+    "name": "Brush/Special/DiamondHull",
+    "path": "Assets/Resources/Brushes/Basic/DiamondHull/DiamondHull.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/DiffuseNoTextureDoubleSided": {
+    "name": "Brush/Special/DiffuseNoTextureDoubleSided",
+    "path": "Assets/Resources/Brushes/Basic/DoubleTaperedFlat/DiffuseNoTextureDoubleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True"
+    },
+    "texture_properties": []
+  },
+  "Brush/Special/Digital": {
+    "name": "Brush/Special/Digital",
+    "path": "Assets/Resources/X/Brushes/Digital/Digital.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/DoubleTaperedMarker": {
+    "name": "Brush/Special/DoubleTaperedMarker",
+    "path": "Assets/Resources/Brushes/Basic/DoubleTaperedMarker/DoubleTaperedMarker.shader",
+    "properties": [
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True"
+    },
+    "texture_properties": []
+  },
+  "Brush/Special/Drafting": {
+    "name": "Brush/Special/Drafting",
+    "path": "Assets/Resources/X/Brushes/Drafting/Drafting.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Electricity": {
+    "name": "Brush/Special/Electricity",
+    "path": "Assets/Resources/Brushes/Basic/Electricity/Electricity.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Color",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": ".1",
+        "description": "Displacement",
+        "name": "_DisplacementIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Faceted": {
+    "name": "Brush/Special/Faceted",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Special/Faceted.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) Trans (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(1,0,0,1)",
+        "description": "Color X",
+        "name": "_ColorX",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0,1,0,1)",
+        "description": "Color Y",
+        "name": "_ColorY",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0,0,1,1)",
+        "description": "Color Z",
+        "name": "_ColorZ",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Fairy": {
+    "name": "Brush/Special/Fairy",
+    "path": "Assets/Resources/X/Brushes/Fairy/Fairy.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Fire": {
+    "name": "Brush/Special/Fire",
+    "path": "Assets/Resources/Brushes/Basic/Fire/Fire.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0",
+        "description": "Scroll1",
+        "name": "_Scroll1",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Scroll2",
+        "name": "_Scroll2",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": ".1",
+        "description": "Displacement",
+        "name": "_DisplacementIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Fire2": {
+    "name": "Brush/Special/Fire2",
+    "path": "Assets/Resources/X/Brushes/Fire 2/Fire2.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Displace Texture",
+        "name": "_DisplaceTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0",
+        "description": "Scroll1",
+        "name": "_Scroll1",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Scroll2",
+        "name": "_Scroll2",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": ".1",
+        "description": "Displacement",
+        "name": "_DisplacementIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Fade Flame Min",
+        "name": "_FlameFadeMin",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "30",
+        "description": "Fade Flame Max",
+        "name": "_FlameFadeMax",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_DisplaceTex"
+    ]
+  },
+  "Brush/Special/HyperGrid": {
+    "name": "Brush/Special/HyperGrid",
+    "path": "Assets/Resources/Brushes/Basic/HyperGrid/HyperGrid.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/HypercolorDoubleSided": {
+    "name": "Brush/Special/HypercolorDoubleSided",
+    "path": "Assets/Resources/Brushes/Basic/Hypercolor/HypercolorDoubleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/Special/HypercolorSingleSided": {
+    "name": "Brush/Special/HypercolorSingleSided",
+    "path": "Assets/Resources/Brushes/Basic/Hypercolor/HypercolorSingleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/Special/Intersection": {
+    "duplicate_paths": [
+      "Assets/Resources/Brushes/Shared/Shaders/Special/IntersectionNonGeomFallback.shader"
+    ],
+    "name": "Brush/Special/Intersection",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Special/Intersection.shader",
+    "properties": [],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Opaque",
+      "RenderType": "Opaque"
+    },
+    "texture_properties": []
+  },
+  "Brush/Special/IntersectionDownsample": {
+    "name": "Brush/Special/IntersectionDownsample",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Special/IntersectionDownsample.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/KeijiroTube": {
+    "name": "Brush/Special/KeijiroTube",
+    "path": "Assets/Resources/X/Brushes/KeijiroTube/KeijiroTube.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": []
+  },
+  "Brush/Special/Lacewing": {
+    "name": "Brush/Special/Lacewing",
+    "path": "Assets/Resources/X/Brushes/Lacewing/Lacewing.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range(0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_SpecTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_SpecTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/Special/LeakyPen": {
+    "name": "Brush/Special/LeakyPen",
+    "path": "Assets/Resources/X/Brushes/LeakyPen/LeakyPen.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Alpha Mask",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Diffuse Tex",
+        "name": "_SecondaryTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_SecondaryTex"
+    ]
+  },
+  "Brush/Special/LightWire": {
+    "name": "Brush/Special/LightWire",
+    "path": "Assets/Resources/Brushes/Basic/LightWire/LightWire.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/Special/MarbledRainbow": {
+    "name": "Brush/Special/MarbledRainbow",
+    "path": "Assets/Resources/X/Brushes/MarbledRainbow/MarbledRainbow.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range(0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_SpecTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_SpecTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/Special/MylarTube": {
+    "name": "Brush/Special/MylarTube",
+    "path": "Assets/Resources/X/Brushes/MylarTube/MylarTube.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "0.825",
+        "description": "Squeeze Amount",
+        "name": "_SqueezeAmount",
+        "type": "Range",
+        "type_spec": "Range(0.0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Petal": {
+    "name": "Brush/Special/Petal",
+    "path": "Assets/Resources/Brushes/Basic/Petal/Petal.shader",
+    "properties": [
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.3",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range(0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "RenderType": "Opaque"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Plasma": {
+    "name": "Brush/Special/Plasma",
+    "path": "Assets/Resources/Brushes/Basic/Plasma/Plasma.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0",
+        "description": "Scroll1",
+        "name": "_Scroll1",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Scroll2",
+        "name": "_Scroll2",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Emission Scroll1",
+        "name": "_EmissionScroll1",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Emission Scroll2",
+        "name": "_EmissionScroll2",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": ".1",
+        "description": "Displacement",
+        "name": "_DisplacementIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Race": {
+    "name": "Brush/Special/Race",
+    "path": "Assets/Resources/X/Brushes/Race/Race.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Rain": {
+    "name": "Brush/Special/Rain",
+    "path": "Assets/Resources/X/Brushes/Rain/Rain.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "5",
+        "description": "Number of Sides",
+        "name": "_NumSides",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Speed",
+        "name": "_Speed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "2.25",
+        "description": "Displacement Amount",
+        "name": "_Bulge",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Rainbow": {
+    "name": "Brush/Special/Rainbow",
+    "path": "Assets/Resources/Brushes/Basic/Rainbow/Rainbow.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Slice": {
+    "name": "Brush/Special/Slice",
+    "path": "Assets/Resources/X/Brushes/Slice/Slice.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/SoftHighlighter": {
+    "name": "Brush/Special/SoftHighlighter",
+    "path": "Assets/Resources/Brushes/Basic/SoftHighlighter/SoftHighlighter.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Space": {
+    "name": "Brush/Special/Space",
+    "path": "Assets/Resources/X/Brushes/Space/Space.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Sparks": {
+    "name": "Brush/Special/Sparks",
+    "path": "Assets/Resources/X/Brushes/Sparks/Sparks.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Displacement Amount",
+        "name": "_DisplacementAmount",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "3",
+        "description": "Displacement Exponent",
+        "name": "_DisplacementExponent",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "3",
+        "description": "Stretch Distortion Exponent",
+        "name": "_StretchDistortionExponent",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "5",
+        "description": "Number of Sides",
+        "name": "_NumSides",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Speed",
+        "name": "_Speed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Streamers": {
+    "name": "Brush/Special/Streamers",
+    "path": "Assets/Resources/Brushes/Basic/Streamers/Streamers.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0",
+        "description": "Scroll1",
+        "name": "_Scroll1",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Scroll2",
+        "name": "_Scroll2",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": ".1",
+        "description": "Displacement",
+        "name": "_DisplacementIntensity",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/TaperedHueShift": {
+    "name": "Brush/Special/TaperedHueShift",
+    "path": "Assets/Resources/X/Brushes/TaperedHueShift/TaperedHueShift.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Toon": {
+    "name": "Brush/Special/Toon",
+    "path": "Assets/Resources/Brushes/Basic/Toon/Toon.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) Trans (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": ".005",
+        "description": "Maximum outline size",
+        "name": "_OutlineMax",
+        "type": "Range",
+        "type_spec": "Range(0, .5)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/TubeToonInverted": {
+    "name": "Brush/Special/TubeToonInverted",
+    "path": "Assets/Resources/Brushes/Basic/TubeToonInverted/TubeToonInverted.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) Trans (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {},
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Unlit": {
+    "name": "Brush/Special/Unlit",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/Unlit.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/VelvetInk": {
+    "name": "Brush/Special/VelvetInk",
+    "path": "Assets/Resources/Brushes/Basic/VelvetInk/VelvetInk.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/WigglyGraphiteDoubleSided": {
+    "name": "Brush/Special/WigglyGraphiteDoubleSided",
+    "path": "Assets/Resources/Brushes/Basic/WigglyGraphite/WigglyGraphiteDoubleSided.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Main Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Diffuse Tex",
+        "name": "_SecondaryTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_SecondaryTex"
+    ]
+  },
+  "Brush/Special/WigglyGraphiteSingleSided": {
+    "name": "Brush/Special/WigglyGraphiteSingleSided",
+    "path": "Assets/Resources/Brushes/Basic/WigglyGraphite/WigglyGraphiteSingleSided.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Main Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Diffuse Tex",
+        "name": "_SecondaryTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_SecondaryTex"
+    ]
+  },
+  "Brush/Special/Wind": {
+    "name": "Brush/Special/Wind",
+    "path": "Assets/Resources/X/Brushes/Wind/Wind.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Animation Speed",
+        "name": "_Speed",
+        "type": "Range",
+        "type_spec": "Range (0,1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Special/Wireframe": {
+    "name": "Brush/Special/Wireframe",
+    "path": "Assets/Resources/Brushes/Basic/Wireframe/Wireframe.shader",
+    "properties": [
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": []
+  },
+  "Brush/Standard Wireframe": {
+    "name": "Brush/Standard Wireframe",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/StandardWireframe.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Vertex Ordering",
+        "name": "_VertOrder",
+        "type": "Int",
+        "type_spec": "Int"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/StandardDoubleSided": {
+    "name": "Brush/StandardDoubleSided",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/StandardDoubleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "LightMode": "ForwardBase",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/StandardSingleSided": {
+    "name": "Brush/StandardSingleSided",
+    "path": "Assets/Resources/Brushes/Shared/Shaders/StandardSingleSided.shader",
+    "properties": [
+      {
+        "default": "(1,1,1,1)",
+        "description": "Main Color",
+        "name": "_Color",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "(0.5, 0.5, 0.5, 0)",
+        "description": "Specular Color",
+        "name": "_SpecColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "0.078125",
+        "description": "Shininess",
+        "name": "_Shininess",
+        "type": "Range",
+        "type_spec": "Range (0.01, 1)"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Base (RGB) TransGloss (A)",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "\"bump\" {}",
+        "description": "Normalmap",
+        "name": "_BumpMap",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Alpha cutoff",
+        "name": "_Cutoff",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0,1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "LightMode": "ForwardBase",
+      "Queue": "AlphaTest",
+      "RenderType": "TransparentCutout"
+    },
+    "texture_properties": [
+      "_MainTex",
+      "_BumpMap"
+    ]
+  },
+  "Brush/Visualizer/Dots": {
+    "name": "Brush/Visualizer/Dots",
+    "path": "Assets/Resources/Brushes/Basic/Dots/Dots.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "1",
+        "description": "Waveform Freq",
+        "name": "_WaveformFreq",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "(0,1,0,0)",
+        "description": "Waveform Intensity",
+        "name": "_WaveformIntensity",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Base Gain",
+        "name": "_BaseGain",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "0",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "_Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "DisableBatching": "True",
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Visualizer/RainbowTube": {
+    "name": "Brush/Visualizer/RainbowTube",
+    "path": "Assets/Resources/Brushes/Basic/ChromaticWave/ChromaticWave.shader",
+    "properties": [
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": []
+  },
+  "Brush/Visualizer/Waveform": {
+    "name": "Brush/Visualizer/Waveform",
+    "path": "Assets/Resources/Brushes/Basic/Waveform/Waveform.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Visualizer/WaveformFFT": {
+    "name": "Brush/Visualizer/WaveformFFT",
+    "path": "Assets/Resources/Brushes/Basic/WaveformFFT/WaveformFFT.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Visualizer/WaveformParticles": {
+    "name": "Brush/Visualizer/WaveformParticles",
+    "path": "Assets/Resources/Brushes/Basic/WaveformParticles/WaveformParticles.shader",
+    "properties": [
+      {
+        "default": "(0.5,0.5,0.5,0.5)",
+        "description": "Tint Color",
+        "name": "_TintColor",
+        "type": "Color",
+        "type_spec": "Color"
+      },
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Opacity",
+        "name": "_Opacity",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  },
+  "Brush/Visualizer/WaveformPulse": {
+    "name": "Brush/Visualizer/WaveformPulse",
+    "path": "Assets/Resources/Brushes/Basic/WaveformPulse/NeonPulse.shader",
+    "properties": [
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "(0,0,0,0)",
+        "description": "Time Override Value",
+        "name": "_TimeOverrideValue",
+        "type": "Vector",
+        "type_spec": "Vector"
+      },
+      {
+        "default": "0",
+        "description": "Time Blend",
+        "name": "_TimeBlend",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1.0",
+        "description": "Time Speed",
+        "name": "_TimeSpeed",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": []
+  },
+  "Brush/Visualizer/WaveformTube": {
+    "name": "Brush/Visualizer/WaveformTube",
+    "path": "Assets/Resources/Brushes/Basic/WaveformTube/WaveformTube.shader",
+    "properties": [
+      {
+        "default": "\"white\" {}",
+        "description": "Particle Texture",
+        "name": "_MainTex",
+        "type": "2D",
+        "type_spec": "2D"
+      },
+      {
+        "default": "0.5",
+        "description": "Emission Gain",
+        "name": "_EmissionGain",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "1",
+        "description": "Dissolve",
+        "name": "_Dissolve",
+        "type": "Range",
+        "type_spec": "Range(0, 1)"
+      },
+      {
+        "default": "0",
+        "description": "Clip Start",
+        "name": "_ClipStart",
+        "type": "Float",
+        "type_spec": "Float"
+      },
+      {
+        "default": "-1",
+        "description": "Clip End",
+        "name": "_ClipEnd",
+        "type": "Float",
+        "type_spec": "Float"
+      }
+    ],
+    "tags": {
+      "IgnoreProjector": "True",
+      "Queue": "Transparent",
+      "RenderType": "Transparent"
+    },
+    "texture_properties": [
+      "_MainTex"
+    ]
+  }
+}

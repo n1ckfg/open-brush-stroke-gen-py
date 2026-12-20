@@ -1,0 +1,16 @@
+{
+  "shader": "Comet",
+  "unity_shader": "Brush/Special/Comet",
+  "brush": "Comet",
+  "brush_guid": "1caa6d7d-f015-3f54-3a4b-8b5354d39f81",
+  "prefab_class": "TubeBrush",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 256,
+  "nonblack_fraction": 0.15390299479166666,
+  "png": "examples/output/shaders/Comet.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

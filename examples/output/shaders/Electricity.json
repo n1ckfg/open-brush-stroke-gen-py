@@ -1,0 +1,17 @@
+{
+  "shader": "Electricity",
+  "unity_shader": "Brush/Special/Electricity",
+  "brush": "Electricity",
+  "brush_guid": "f6e85de3-6dcc-4e7f-87fd-cee8c3d25d51",
+  "prefab_class": "FlatGeometryBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.24974609375,
+  "png": "examples/output/shaders/Electricity.png",
+  "geometry": "generated demo circle via FlatGeometryBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-colour render: the soft interior procedural ramp (procedural^2 in [1,4]) multiplies the constant blue vertex colour, which saturates to pure blue everywhere in the RGBA8 target; 2 unique RGBA including background; non-blank verified by nonblack_fraction"
+}

@@ -1,0 +1,17 @@
+{
+  "shader": "BlocksGem",
+  "unity_shader": "Blocks/BlocksGem",
+  "brush": "BlocksGem",
+  "brush_guid": "232998f8-d357-47a2-993a-53415df9be10",
+  "prefab_class": "BlocksBrushScript",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 8,
+  "nonblack_fraction": 0.2640787760416667,
+  "png": "examples/output/shaders/BlocksGem.png",
+  "geometry": "fallback MinimalExample Ink circle mesh (prefab_class BlocksBrushScript is unimplemented)",
+  "geometry_fallback": true,
+  "nonblank_verified": true,
+  "notes": "geometry fallback: Ink circle mesh with this material"
+}

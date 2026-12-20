@@ -1,0 +1,17 @@
+{
+  "shader": "NeonPulse",
+  "unity_shader": "Brush/Visualizer/WaveformPulse",
+  "brush": "NeonPulse",
+  "brush_guid": "b2ffef01-eaaa-4ab5-aa64-95a2c4f5dbc6",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 666,
+  "nonblack_fraction": 0.19129231770833333,
+  "png": "examples/output/shaders/NeonPulse.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

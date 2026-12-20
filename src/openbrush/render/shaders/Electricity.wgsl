@@ -1,0 +1,92 @@
+// Port of Assets/Resources/Brushes/Basic/Electricity/Electricity.shader
+// Desktop/non-D3D11 main branch (SHADER_API_D3D11 is not defined under the
+// Vulkan/desktop harness, so SHARP_AND_BLOOMY == 0): Blend One One / BlendOp
+// Add,Min (descriptor m_BlendMode=2 additive), AlphaTest Greater .01,
+// ColorMask RGBA, Cull Off Lighting Off ZWrite Off, NOTOOLKIT TbVertToSrgb/
+// SrgbToNative identity, SHADER_SCRIPTING_ON clip/dissolve, Hdr encodeHdr
+// pass-through. Noise.cginc curl helpers come from _common.wgsl.
+// Multi-pass limitation: the Unity SubShader has three passes (vert_1,
+// vert_2, vert_3 with mod 1/1.333/1.77); the single-pipeline host renders the
+// first pass vert_1 (mod=1). AUDIO_REACTIVE / SELECTION_ON / ODS and the
+// D3D11 SHARP_AND_BLOOMY branch are not ported. _MainTex and _EmissionGain
+// are declared by the source but unused on this non-bloomy branch.
+
+struct VOut {
+    @builtin(position) pos: vec4f,
+    @location(0) color: vec4f,
+    @location(1) texcoord: vec2f,
+    @location(2) id: f32,
+};
+
+fn electricity_displacement(
+    pos: vec3f,
+    mod_: f32,
+    now: vec4f,
+) -> vec3f {
+    // Noise
+    let time0 = now.w;
+    let d0 = 30.0;
+    let freq0 = 0.1 + mod_;
+    let p0 = pos * freq0 + vec3f(time0);
+    let disp = vec3f(
+        curl_x(p0, d0), curl_y(p0, d0), curl_z(p0, d0));
+
+    let time1 = now.w * 1.777;
+    let d1 = 100.0;
+    let freq1 = 0.2 + mod_;
+    let p1 = pos * freq1 + vec3f(time1);
+    let disp2 = vec3f(
+        curl_x(p1, d1), curl_y(p1, d1), curl_z(p1, d1));
+    return disp * 3.0 + disp2 * 7.0;
+}
+
+@vertex
+fn vs_main(in: VIn, @builtin(vertex_index) vid: u32) -> VOut {
+    var o: VOut;
+    let now = get_time_override();
+
+    let envelope = sin(in.uv0.x * 3.14159);
+    let envelope_pow = 1.0 - pow(1.0 - envelope, 10.0);
+
+    let offset = in.uv1.xyz;
+    let widthiness = length(offset) / 0.02;
+    let midpoint = in.pos - offset;
+    var disp = electricity_displacement(midpoint / widthiness, 1.0, now);
+    disp = disp * widthiness;
+
+    // Non-D3D11 branch: widthScale = 1.6, o.color = v.color.
+    let width_scale = 1.6;
+    var vertex = midpoint + offset * envelope_pow * width_scale;
+    vertex = vertex + disp * material.p__DisplacementIntensity.x * envelope_pow;
+
+    let wp = model_point(vertex);
+    o.pos = frame.view_proj * vec4f(wp, 1.0);
+    o.color = tb_vert_to_srgb(in.color);
+    o.texcoord = in.uv0.xy;
+    o.id = f32(vid);
+    return o;
+}
+
+@fragment
+fn fs_main(in: VOut) -> @location(0) vec4f {
+    if (clip_by_vertex_index(in.id)) {
+        discard;
+    }
+    if (dissolve_dither(in.pos.xy)) {
+        discard;
+    }
+
+    // Soft interior procedural line (SHARP_AND_BLOOMY == 0).
+    let edginess = abs(in.texcoord.y - 0.5) * 2.0;
+    let procedural = mix(2.0, 1.0, edginess);
+
+    // Ignore incoming i.color.a.
+    let unencoded = in.color.rgb * (procedural * procedural);
+    var color = encode_hdr(unencoded);
+    color = srgb_to_native(color * material.p__Dissolve.x);
+    // AlphaTest Greater .01
+    if (color.a <= 0.01) {
+        discard;
+    }
+    return color;
+}

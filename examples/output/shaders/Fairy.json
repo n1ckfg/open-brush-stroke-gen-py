@@ -1,0 +1,17 @@
+{
+  "shader": "Fairy",
+  "unity_shader": "Brush/Special/Fairy",
+  "brush": "Fairy",
+  "brush_guid": "d9cc5e99-ace1-4d12-96e0-4a7c18c99cfc",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 256,
+  "nonblack_fraction": 0.046826171875,
+  "png": "examples/output/shaders/Fairy.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

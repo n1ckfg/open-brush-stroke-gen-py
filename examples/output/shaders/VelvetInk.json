@@ -1,0 +1,17 @@
+{
+  "shader": "VelvetInk",
+  "unity_shader": "Brush/Special/VelvetInk",
+  "brush": "VelvetInk",
+  "brush_guid": "d229d335-c334-495a-a801-660ac8a87360",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 127,
+  "nonblack_fraction": 0.12647135416666666,
+  "png": "examples/output/shaders/VelvetInk.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

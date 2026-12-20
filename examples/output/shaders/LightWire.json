@@ -1,0 +1,17 @@
+{
+  "shader": "LightWire",
+  "unity_shader": "Brush/Special/LightWire",
+  "brush": "LightWire",
+  "brush_guid": "4391aaaa-df81-4396-9e33-31e4e4930b27",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 516,
+  "nonblack_fraction": 0.21059244791666668,
+  "png": "examples/output/shaders/LightWire.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

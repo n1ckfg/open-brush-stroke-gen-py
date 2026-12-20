@@ -1,0 +1,17 @@
+{
+  "shader": "Drafting",
+  "unity_shader": "Brush/Special/Drafting",
+  "brush": "Drafting",
+  "brush_guid": "492b36ff-b337-436a-ba5f-1e87ee86747e",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 256,
+  "nonblack_fraction": 0.14337565104166666,
+  "png": "examples/output/shaders/Drafting.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

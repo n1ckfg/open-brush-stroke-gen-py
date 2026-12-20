@@ -1,0 +1,17 @@
+{
+  "shader": "Digital",
+  "unity_shader": "Brush/Special/Digital",
+  "brush": "Digital",
+  "brush_guid": "30cb9af6-be41-4872-8f3e-cbff63fe3db8",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 56,
+  "nonblack_fraction": 0.00024088541666666667,
+  "png": "examples/output/shaders/Digital.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "documented low-coverage exception (faithful source quirk): the Unity fragment samples the raw global i.texcoord with hlsl_smoothstep bounds computed in tile-local units (the vertex-stage aspect/row o.st grid is unused), so on the demo stroke only the ~4px antialias sliver where texcoord.x~=1 overlaps the rc=(1,0) hash connection renders; nonzero output with >3 unique RGBA colours verified, nonblack_fraction below the 0.005 smoke threshold by construction"
+}

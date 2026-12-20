@@ -1,0 +1,17 @@
+{
+  "shader": "TaperedHueShift",
+  "unity_shader": "Brush/Special/TaperedHueShift",
+  "brush": "TaperedHueShift",
+  "brush_guid": "3d9755da-56c7-7294-9b1d-5ec349975f52",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 245,
+  "nonblack_fraction": 0.148720703125,
+  "png": "examples/output/shaders/TaperedHueShift.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

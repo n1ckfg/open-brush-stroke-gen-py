@@ -1,0 +1,17 @@
+{
+  "shader": "RisingBubbles",
+  "unity_shader": "Brush/Particle/RisingBubbles",
+  "brush": "Rising Bubbles",
+  "brush_guid": "a8147ce1-005e-abe4-88e8-09a1eaadcc89",
+  "prefab_class": "GeniusParticlesBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 1721,
+  "nonblack_fraction": 0.287236328125,
+  "png": "examples/output/shaders/RisingBubbles.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

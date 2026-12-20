@@ -1,0 +1,17 @@
+{
+  "shader": "Waveform",
+  "unity_shader": "Brush/Visualizer/Waveform",
+  "brush": "Waveform",
+  "brush_guid": "10201aa3-ebc2-42d8-84b7-2e63f6eeb8ab",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 156,
+  "nonblack_fraction": 0.017858072916666665,
+  "png": "examples/output/shaders/Waveform.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

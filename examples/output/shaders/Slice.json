@@ -1,0 +1,17 @@
+{
+  "shader": "Slice",
+  "unity_shader": "Brush/Special/Slice",
+  "brush": "Slice",
+  "brush_guid": "8d1510b2-1fc5-4c90-8db7-4c07eecfd849",
+  "prefab_class": "SliceBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 5379,
+  "nonblack_fraction": 0.26267903645833335,
+  "png": "examples/output/shaders/Slice.png",
+  "geometry": "fallback MinimalExample Ink circle mesh (prefab_class SliceBrush is unimplemented)",
+  "geometry_fallback": true,
+  "nonblank_verified": true,
+  "notes": "geometry fallback: Ink circle mesh with this material"
+}

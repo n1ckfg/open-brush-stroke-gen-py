@@ -1,0 +1,16 @@
+{
+  "shader": "Wireframe",
+  "unity_shader": "Brush/Special/Wireframe",
+  "brush": "Wireframe",
+  "brush_guid": "2c1a6a63-6552-4d23-86d7-58f6fba8581b",
+  "prefab_class": "QuadStripUnitizedUVBrush",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.043444010416666665,
+  "png": "examples/output/shaders/Wireframe.png",
+  "geometry": "generated demo circle via QuadStripUnitizedUVBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-colour shader: constant vertex colour and binary edge thresholds produce one non-background colour (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

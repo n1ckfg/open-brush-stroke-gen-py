@@ -1,0 +1,17 @@
+{
+  "shader": "MylarTube",
+  "unity_shader": "Brush/Special/MylarTube",
+  "brush": "MylarTube",
+  "brush_guid": "8e58ceea-7830-49b4-aba9-6215104ab52a",
+  "prefab_class": "TubeBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 1114,
+  "nonblack_fraction": 0.09962890625,
+  "png": "examples/output/shaders/MylarTube.png",
+  "geometry": "generated demo circle via TubeBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

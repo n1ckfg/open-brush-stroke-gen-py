@@ -1,0 +1,16 @@
+{
+  "shader": "SoftHighlighter",
+  "unity_shader": "Brush/Special/SoftHighlighter",
+  "brush": "SoftHighlighter",
+  "brush_guid": "accb32f5-4509-454f-93f8-1df3fd31df1b",
+  "prefab_class": "QuadStripBrushStretchUV",
+  "width": 640,
+  "height": 480,
+  "unique_colors": 129,
+  "nonblack_fraction": 0.17966471354166666,
+  "png": "examples/output/shaders/SoftHighlighter.png",
+  "geometry": "generated demo circle via QuadStripBrushStretchUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

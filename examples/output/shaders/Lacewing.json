@@ -1,0 +1,17 @@
+{
+  "shader": "Lacewing",
+  "unity_shader": "Brush/Special/Lacewing",
+  "brush": "Lacewing",
+  "brush_guid": "1cf94f63-f57a-4a1a-ad14-295af4f5ab5c",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 117,
+  "nonblack_fraction": 0.198759765625,
+  "png": "examples/output/shaders/Lacewing.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

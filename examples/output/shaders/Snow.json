@@ -1,0 +1,17 @@
+{
+  "shader": "Snow",
+  "unity_shader": "Brush/Particle/Snow",
+  "brush": "Snow",
+  "brush_guid": "d902ed8b-d0d1-476c-a8de-878a79e3a34c",
+  "prefab_class": "GeniusParticlesBrush",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 2,
+  "nonblack_fraction": 0.006162109375,
+  "png": "examples/output/shaders/Snow.png",
+  "geometry": "generated demo circle via GeniusParticlesBrush",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "legitimately flat-colour shader: the white fallback particle texture and demo stroke's blue vertex colour multiplied by 2.0 saturate to one blue in the additive One One blend (2 unique RGBA including background); non-blank verified by nonblack_fraction"
+}

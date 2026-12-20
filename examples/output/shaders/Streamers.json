@@ -1,0 +1,17 @@
+{
+  "shader": "Streamers",
+  "unity_shader": "Brush/Special/Streamers",
+  "brush": "Streamers",
+  "brush_guid": "44bb800a-fbc3-4592-8426-94ecb05ddec3",
+  "prefab_class": "QuadStripBrushDistanceUV",
+  "brush_size": 1.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 72,
+  "nonblack_fraction": 0.010172526041666666,
+  "png": "examples/output/shaders/Streamers.png",
+  "geometry": "generated demo circle via QuadStripBrushDistanceUV",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": ""
+}

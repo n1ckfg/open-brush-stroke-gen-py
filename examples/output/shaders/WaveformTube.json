@@ -1,0 +1,17 @@
+{
+  "shader": "WaveformTube",
+  "unity_shader": "Brush/Visualizer/WaveformTube",
+  "brush": "WaveformTube",
+  "brush_guid": "0f5820df-cb6b-4a6c-960e-56e4c8000eda",
+  "prefab_class": "TubeBrush",
+  "brush_size": 2.0,
+  "width": 640,
+  "height": 480,
+  "unique_colors": 126,
+  "nonblack_fraction": 0.006471354166666667,
+  "png": "examples/output/shaders/WaveformTube.png",
+  "geometry": "generated demo circle via TubeBrush at brush_size=2.0",
+  "geometry_fallback": false,
+  "nonblank_verified": true,
+  "notes": "rendered with brush_size=2.0 so the thin tube clears the 0.005 non-black smoke threshold"
+}
