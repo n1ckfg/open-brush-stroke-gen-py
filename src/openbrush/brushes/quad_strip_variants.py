@@ -7,11 +7,12 @@
 
 from __future__ import annotations
 
-from typing import List
+from typing import List, Optional, Tuple
 
 from ..geometry_pool import Semantic, TexcoordInfo, VertexLayout
 from ..math3d import Color32, TrTransform, Vec2, Vec3
 from .base import METERS_TO_UNITS
+from .master_brush import WriteTrackedList
 from .quad_strip import QuadStripBrush
 
 
@@ -191,6 +192,9 @@ class QuadStripBrushStretchUV(QuadStripBrush):
         self.m_StoreWidthInTexcoord0Z = False
         self.m_QuadLengths: List[float] = []
         self._uv_request = _UVRequest()
+        # (first, end) quad range whose m_QuadLengths were current at the last
+        # UpdateUVs call; see _first_stale_quad.
+        self._lengths_valid: Optional[Tuple[int, int]] = None
 
     def InitBrush(self, desc, localPointerXf: TrTransform):
         sw = getattr(desc, "m_StoreWidthInTexcoord0Z", None)
@@ -200,6 +204,7 @@ class QuadStripBrushStretchUV(QuadStripBrush):
         super().InitBrush(desc, localPointerXf)
         self.m_QuadLengths = [0.0] * self.m_NumQuads
         self._uv_request.clear()
+        self._lengths_valid = None
 
     init_brush = InitBrush
 
@@ -329,9 +334,35 @@ class QuadStripBrushStretchUV(QuadStripBrush):
 
     def UpdateUVs(self, iQuad0: int, iQuad1: int, size: float):
         iNumQuadsPer = 2 if self.m_EnableBackfaces else 1
-        for i in range(iQuad0, iQuad1, iNumQuadsPer):
+        # Unity recomputes every quad length from the segment start on each
+        # new point, which is quadratic in stroke length. Lengths depend only
+        # on vertex positions, so quads whose vertices were not written since
+        # the last call keep their length; the result is identical.
+        for i in range(self._first_stale_quad(iQuad0, iNumQuadsPer), iQuad1, iNumQuadsPer):
             self.UpdateUVsForQuad(i)
+        self._lengths_valid = (iQuad0, iQuad1)
         self.UpdateUVsForSegment(self.m_InitialQuadIndex, iQuad1, size)
+
+    def _first_stale_quad(self, iQuad0: int, step: int) -> int:
+        """First quad on the ``iQuad0 + k * step`` grid whose length may be out of date.
+
+        A grid quad ``i`` is skipped only if it was computed in the previous
+        call's range and every vertex its length reads lies below the lowest
+        vertex written since. ``QuadLength(i)`` reads quad ``(i // step) * step``,
+        which is at most ``i``, so ``i < written // 6`` is enough.
+        """
+        take = getattr(self.m_Geometry.m_Vertices, "take_min_written", None)
+        written = take() if take is not None else 0
+        valid = self._lengths_valid
+        if take is None or valid is None:
+            return iQuad0
+        lo, hi = valid
+        if iQuad0 < lo or (iQuad0 - lo) % step:
+            return iQuad0
+        limit = min(hi, written // 6)
+        if limit <= iQuad0:
+            return iQuad0
+        return iQuad0 + ((limit - iQuad0 + step - 1) // step) * step
 
     update_uvs = UpdateUVs
 
@@ -346,12 +377,26 @@ class QuadStripBrushStretchUV(QuadStripBrush):
 # QuadStripUnitizedUVBrush
 # ----------------------------------------------------------------------
 class QuadStripUnitizedUVBrush(QuadStripBrush):
+    def InitBrush(self, desc, localPointerXf: TrTransform):
+        super().InitBrush(desc, localPointerXf)
+        self._uvs_valid = None
+        # Tangents read normals too, so track writes to them for this brush.
+        geom = self.m_Geometry
+        if not isinstance(geom.m_Normals, WriteTrackedList):
+            geom.m_Normals = WriteTrackedList(geom.m_Normals)
+
+    init_brush = InitBrush
+
     def UpdateUVs(self, iQuad0: int, iQuad1: int, size: float):
+        # Unity rewrites UVs and tangents from the segment start on each new
+        # point, which is quadratic in stroke length. The pass is resumed at
+        # the first solid whose inputs changed instead; see _first_stale_solid.
         rMasterBrush = self.m_Geometry
-        iNumQuadsCreated = iQuad1 - iQuad0
         quadsPerSolid = 2 if self.m_EnableBackfaces else 1
-        for i in range(iNumQuadsCreated, 0, -quadsPerSolid):
-            iIndex = (iQuad1 - i) * 6
+        iStart = self._first_stale_solid(iQuad0, iQuad1, quadsPerSolid)
+        self._uvs_valid = (iQuad0, iQuad1)
+        for iQuad in range(iStart, iQuad1, quadsPerSolid):
+            iIndex = iQuad * 6
             rMasterBrush.m_UVs[iIndex] = Vec2(0.0, 1.0)
             rMasterBrush.m_UVs[iIndex + 1] = Vec2(1.0, 1.0)
             rMasterBrush.m_UVs[iIndex + 2] = Vec2(0.0, 0.0)
@@ -367,13 +412,38 @@ class QuadStripUnitizedUVBrush(QuadStripBrush):
             quadsPerSolid * 6,
             iQuad0 * 6,
             iQuad1 * 6,
+            iStart=iStart * 6,
         )
 
         if self.m_EnableBackfaces:
-            for i in range(iNumQuadsCreated, 0, -quadsPerSolid):
-                iIndex = (iQuad1 - i) * 6
+            # The first recomputed solid also rewrites the leading edge of the
+            # one before it, so that one's back face is mirrored again too.
+            for iQuad in range(max(iQuad0, iStart - quadsPerSolid), iQuad1, quadsPerSolid):
+                iIndex = iQuad * 6
                 self.MirrorQuadFace(rMasterBrush.m_UVs, iIndex)
                 self.MirrorTangents(rMasterBrush.m_Tangents, iIndex)
+
+    def _first_stale_solid(self, iQuad0: int, iQuad1: int, step: int) -> int:
+        """First solid on the ``iQuad0 + k * step`` grid that must be recomputed.
+
+        Solid ``i`` (quads ``i .. i + step - 1``) can keep its UVs and tangents
+        if the previous pass covered it with the same start (the tangent sign
+        ``w`` chains from the first solid) and none of its vertices or normals
+        were written since. The last solid is always redone: its leading edge
+        depends on whether another solid follows.
+        """
+        geom = self.m_Geometry
+        takes = [getattr(a, "take_min_written", None) for a in (geom.m_Vertices, geom.m_Normals)]
+        written = min(t() if t is not None else 0 for t in takes)
+        valid = getattr(self, "_uvs_valid", None)
+        last = iQuad0 + max(0, (iQuad1 - iQuad0 - 1) // step) * step
+        if valid is None or None in takes or valid[0] != iQuad0:
+            return iQuad0
+        limit = min(valid[1], written // 6 - step + 1)
+        if limit <= iQuad0:
+            return iQuad0
+        first = iQuad0 + ((limit - iQuad0 + step - 1) // step) * step
+        return min(first, last)
 
     update_uvs = UpdateUVs
 

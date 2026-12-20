@@ -78,7 +78,7 @@ flowchart TD
 | `src/openbrush/geometry_pool.py` | `Semantic`, `TexcoordInfo`, `VertexLayout`, `TexcoordData`, mutable `GeometryPool`, and immutable-array `MeshData` with AABB bounds. |
 | `src/openbrush/catalog.py` | `BrushDescriptor`, `BrushCatalog` static facade, `data_dir()`, and JSON loaders (`load_catalog`, `load_materials`, `load_shaders`). |
 | `src/openbrush/canvas.py` | Minimal `Canvas` pose holder and `Pointer` deterministic replay subset (`RecreateLineFromMemory`). |
-| `src/openbrush/convex_hull.py` | Pure-Python deterministic 3D Quickhull (`HullVertex`, `HullFace`, `ConvexHull3D`, `convex_hull_3d`) with zero extra dependencies. |
+| `src/openbrush/convex_hull.py` | Deterministic 3D Quickhull (`HullVertex`, `HullFace`, `ConvexHull3D`, `convex_hull_3d`). Point-to-face distances use plain Python for small inputs and NumPy for large ones, with the same float operations, so results are bit-identical either way. |
 | `src/openbrush/stroke.py` | `ControlPoint`, `StrokeData`, `Stroke` lifecycle (`NotCreated`, `BrushStroke`, `BatchedBrushStroke`), `Recreate`, `Uncreate`, `SetParentKeepWorldPosition`, `LeftTransformControlPoints`. |
 | `src/openbrush/export.py` | Wavefront OBJ exporter (`mesh_to_obj_string`, `write_obj`); no MTL output. |
 | `src/openbrush/brushes/__init__.py` | `BRUSH_CLASSES` (22 classes: 18 stroke-generating + 4 layout-only), `STROKE_BRUSH_CLASSES`, `LAYOUT_ONLY_BRUSH_CLASSES`, `STUB_PREFAB_CLASSES` (empty), `brush_class_for_descriptor()`, `create_brush_for_descriptor()`. |
@@ -203,7 +203,8 @@ classDiagram
 
 #### QuadStrip Family (`master_brush.py`, `quad_strip.py`, `quad_strip_variants.py`) — 43 manifest / 54 total
 
-- Backed by **`MasterBrush`**, a fixed-capacity 1000-quad (6000-vertex) scratch buffer.
+- Backed by **`MasterBrush`**, a fixed-capacity 1000-quad (6000-vertex) scratch buffer. Its lists are shallow-copied from a template built once (vectors are immutable), instead of being rebuilt per stroke.
+- `MasterBrush.m_Vertices` is a **`WriteTrackedList`** that records the lowest index written since it was last asked. Unity's `UpdateUVs` reprocesses every quad from the segment start on each new point (quadratic in stroke length); `QuadStripBrushStretchUV` (quad lengths) and `QuadStripUnitizedUVBrush` (UVs and tangents, also tracking `m_Normals`) resume at the first quad whose inputs changed. Output is identical; `tests/test_performance_invariants.py` checks every QuadStrip brush against a forced full recompute.
 - **`QuadStripBrush`** implements the ribbon state machine: spawn intervals, leading/simple quad creation, sharp-bend detection and breaks, `FuseQuads`, pressure smoothing (`kPressureSmoothWindowMeters_PS = 0.20`), interleaved front/back quads (`Stride = 6 * (2 if m_EnableBackfaces else 1)`), and backface hue shift.
 - Three concrete UV variants:
   - `QuadStripBrushStretchUV` (22 manifest / 28 total): atlas/stretch UVs with pending UV union/flush, optional width in `uv0.z`.
@@ -329,9 +330,10 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
   - `dump_brushes.py` — generates circle and wavy 3D paths for representative brushes (or `--all` for all 100 stroke-generating manifest descriptors).
   - `render_strokes.py` — renders curated brushes (or `--all` 100-brush sweep) to PNGs.
   - `render_shader_samples.py` — renders one PNG + stats JSON per ported shader in `examples/output/shaders/`, with deterministic `RENDER_TIME_OVERRIDES`, `CAMERA_MARGIN_OVERRIDES`, synthetic Ink-circle rendering for catalog-less shaders (`AdditiveScrolling`, `IntersectionDownsample`), and documented `FLAT_COLOUR_REASONS` / coverage exceptions.
-- **Test suite (`tests/`, 11 modules, 122 tests total)**:
+- **Test suite (`tests/`, 12 modules, 215 tests total)**:
   - Core unit tests: `test_math.py`, `test_rng.py`, `test_catalog.py`, `test_geometry_pool.py`, `test_port_status.py`.
   - Brush & regression tests: `test_quad_strip.py`, `test_geometry_brush_base.py`, `test_geometry_brushes.py`, `test_new_brushes_and_fixes.py`, `test_draw_circle.py` (verifies SHA-256 mesh checksum `c4a50bd2a2f10892da694edad4e1a19f1067a006e0fb4b8d1fb400963795d99d`).
+  - Performance invariants: `test_performance_invariants.py` (skipped-quad UV/tangent passes vs a forced full recompute for every QuadStrip brush, Python vs NumPy hull paths, `MasterBrush` template isolation).
   - Renderer tests: `test_render.py` (includes multi-pass/cull/blend contract tests, 101×73 row-padding readback test, and adapter-dependent smoke tests).
 
 ---

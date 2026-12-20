@@ -365,9 +365,16 @@ class BaseBrushScript:
         stride: int,
         iVert0: int,
         iVert1: int,
+        iStart: Optional[int] = None,
     ):
+        """Tangents for quads ``iVert0 .. iVert1`` (vertex indices, one quad per ``stride``).
+
+        ``iStart`` resumes the loop part-way: quads before it are assumed to
+        hold the tangents a full pass would give them, so the result equals a
+        full pass while their inputs are unchanged.
+        """
         # See http://www.terathon.com/code/tangent.html
-        for iCur in range(iVert0, iVert1, stride):
+        for iCur in range(iVert0 if iStart is None else iStart, iVert1, stride):
             n023 = aNormals[iCur]
             n145 = aNormals[iCur + 1]
 

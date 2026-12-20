@@ -1,7 +1,9 @@
 """Deterministic pure-Python 3D convex hull (Quickhull) for HullBrush / ConcaveHullBrush.
 
-Matches the subset of MIConvexHull used by Tilt Brush / Open Brush without
-adding external dependencies beyond the standard library.
+Matches the subset of MIConvexHull used by Tilt Brush / Open Brush. Point-to-
+face distances, the hot loop, are evaluated with NumPy using the same float
+operations as ``Vec3.dot(normal, p - v0)``, so results are bit-identical to a
+pure-Python evaluation.
 """
 
 from __future__ import annotations
@@ -9,6 +11,8 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set, Tuple
+
+import numpy as np
 
 from .math3d import Vec3
 
@@ -80,26 +84,113 @@ def _make_outward_face(
     return (i0, i1, i2), normal
 
 
+_NUMPY_MIN_WORK = 256  # points x faces below which plain Python is faster
+
+
+class _FaceTable:
+    """Face normals and first-vertex positions, indexed by face id.
+
+    Kept both as Python tuples and as NumPy rows: small queries (the many
+    10-point hulls of ConcaveHullBrush) run in Python, large ones in NumPy.
+    Both evaluate ``n.x * (p.x - o.x) + n.y * (p.y - o.y) + n.z * (p.z - o.z)``,
+    the operations of ``Vec3.dot(normal, p - v0)``, so they agree exactly.
+    """
+
+    def __init__(self, vertices: Sequence[HullVertex], capacity: int = 64):
+        self.py_points = [(v.position.x, v.position.y, v.position.z) for v in vertices]
+        self.points = np.array(self.py_points, dtype=np.float64).reshape(-1, 3)
+        self.py_faces: Dict[int, Tuple[Tuple[float, float, float], Tuple[float, float, float]]] = {}
+        self.normals = np.zeros((capacity, 3), dtype=np.float64)
+        self.origins = np.zeros((capacity, 3), dtype=np.float64)
+        self.alive = np.zeros(capacity, dtype=bool)
+
+    def add(self, fid: int, tri: Tuple[int, int, int], normal: Vec3) -> None:
+        if fid >= len(self.alive):
+            grow = max(fid + 1, 2 * len(self.alive))
+            for name in ("normals", "origins"):
+                arr = np.zeros((grow, 3), dtype=np.float64)
+                arr[: len(self.alive)] = getattr(self, name)
+                setattr(self, name, arr)
+            alive = np.zeros(grow, dtype=bool)
+            alive[: len(self.alive)] = self.alive
+            self.alive = alive
+        n = (normal.x, normal.y, normal.z)
+        o = self.py_points[tri[0]]
+        self.py_faces[fid] = (n, o)
+        self.normals[fid] = n
+        self.origins[fid] = o
+        self.alive[fid] = True
+
+    def remove(self, fid: int) -> None:
+        del self.py_faces[fid]
+        self.alive[fid] = False
+
+    def _np_distances(self, fids, point_ids) -> np.ndarray:
+        n = self.normals[fids]
+        o = self.origins[fids]
+        q = self.points[point_ids]
+        return (
+            n[None, :, 0] * (q[:, None, 0] - o[None, :, 0])
+            + n[None, :, 1] * (q[:, None, 1] - o[None, :, 1])
+            + n[None, :, 2] * (q[:, None, 2] - o[None, :, 2])
+        )
+
+    def _py_distance(self, fid: int, vi: int) -> float:
+        (nx, ny, nz), (ox, oy, oz) = self.py_faces[fid]
+        px, py, pz = self.py_points[vi]
+        return nx * (px - ox) + ny * (py - oy) + nz * (pz - oz)
+
+    def farthest_face(self, fids: Sequence[int], point_ids: Sequence[int], tol: float) -> List[int]:
+        """For each point, the position in ``fids`` of the first face it is farthest outside of, or -1."""
+        if len(fids) * len(point_ids) < _NUMPY_MIN_WORK:
+            out = []
+            for vi in point_ids:
+                best, best_d = -1, tol
+                for k, fid in enumerate(fids):
+                    d = self._py_distance(fid, vi)
+                    if d > best_d:
+                        best, best_d = k, d
+                out.append(best)
+            return out
+        d = self._np_distances(np.asarray(fids), np.asarray(point_ids))
+        best = d.argmax(axis=1)  # first maximum, like a strict ``>`` scan
+        hit = d[np.arange(len(point_ids)), best] > tol
+        return np.where(hit, best, -1).tolist()
+
+    def farthest_point(self, fid: int, point_ids: Sequence[int], tol: float) -> int:
+        """Position in ``point_ids`` of the first point farthest outside face ``fid``, or -1."""
+        if len(point_ids) < _NUMPY_MIN_WORK:
+            best, best_d = -1, tol
+            for k, vi in enumerate(point_ids):
+                d = self._py_distance(fid, vi)
+                if d > best_d:
+                    best, best_d = k, d
+            return best
+        d = self._np_distances([fid], point_ids)[:, 0]
+        k = int(d.argmax())
+        return k if d[k] > tol else -1
+
+    def visible_from(self, vi: int, tol: float) -> List[int]:
+        """Live faces that point ``vi`` is more than ``tol`` outside of, in increasing id order."""
+        if len(self.py_faces) < _NUMPY_MIN_WORK:
+            return [fid for fid in self.py_faces if self._py_distance(fid, vi) > tol]
+        live = np.flatnonzero(self.alive)
+        return live[self._np_distances(live, [vi])[0] > tol].tolist()
+
+
 def _assign_outside_points(
-    verts: Sequence[HullVertex],
+    table: _FaceTable,
     face_indices: Sequence[int],
-    faces: Dict[int, Tuple[Tuple[int, int, int], Vec3]],
     outside: Dict[int, List[int]],
     candidate_ids: Sequence[int],
     tol: float,
 ) -> None:
-    for vi in candidate_ids:
-        p = verts[vi].position
-        best_fid: Optional[int] = None
-        best_dist = tol
-        for fid in face_indices:
-            tri, normal = faces[fid]
-            d = _signed_distance(normal, verts[tri[0]].position, p)
-            if d > best_dist:
-                best_dist = d
-                best_fid = fid
-        if best_fid is not None:
-            outside[best_fid].append(vi)
+    """Give each candidate to the first face it is farthest outside of (beyond ``tol``)."""
+    if not candidate_ids or not face_indices:
+        return
+    for vi, k in zip(candidate_ids, table.farthest_face(face_indices, candidate_ids, tol)):
+        if k >= 0:
+            outside[face_indices[k]].append(vi)
 
 
 def _order_horizon(edges: Sequence[Tuple[int, int]]) -> List[Tuple[int, int]]:
@@ -211,6 +302,9 @@ def convex_hull_3d(
         + vertices[i_fourth].position
     ) * 0.25
 
+    table = _FaceTable(vertices)
+    # Face ids only increase and both dicts are filled in id order, so
+    # iterating them visits faces in increasing id order.
     faces: Dict[int, Tuple[Tuple[int, int, int], Vec3]] = {}
     outside: Dict[int, List[int]] = {}
     next_fid = 0
@@ -226,13 +320,14 @@ def convex_hull_3d(
             return None
         faces[next_fid] = res
         outside[next_fid] = []
+        table.add(next_fid, *res)
         next_fid += 1
 
     # Assign remaining unique vertices to outside sets.
     tet_set = set(tet)
     initial_candidates = [i for i in unique_indices if i not in tet_set]
     initial_fids = list(faces.keys())
-    _assign_outside_points(vertices, initial_fids, faces, outside, initial_candidates, tol)
+    _assign_outside_points(table, initial_fids, outside, initial_candidates, tol)
 
     used_apices: Set[int] = set(tet)
     max_iterations = max(len(unique_indices) * 4, 64)
@@ -242,7 +337,7 @@ def convex_hull_3d(
     while iterations < max_iterations:
         # Pick the lowest face id with a non-empty outside set (deterministic).
         active_fid: Optional[int] = None
-        for fid in sorted(outside):
+        for fid in outside:
             if outside[fid]:
                 active_fid = fid
                 break
@@ -250,30 +345,17 @@ def convex_hull_3d(
             break
         iterations += 1
 
-        tri, normal = faces[active_fid]
-        v0_pos = vertices[tri[0]].position
-        apex = -1
-        best_dist = tol
-        for vi in outside[active_fid]:
-            if vi in used_apices:
-                continue
-            d = _signed_distance(normal, v0_pos, vertices[vi].position)
-            if d > best_dist:
-                best_dist = d
-                apex = vi
+        cands = [vi for vi in outside[active_fid] if vi not in used_apices]
+        k = table.farthest_point(active_fid, cands, tol) if cands else -1
+        apex = cands[k] if k >= 0 else -1
 
         if apex < 0:
             outside[active_fid].clear()
             continue
 
         used_apices.add(apex)
-        apex_pos = vertices[apex].position
-
-        # Collect all visible faces from apex.
-        visible_fids: List[int] = []
-        for fid, (ftri, fnorm) in faces.items():
-            if _signed_distance(fnorm, vertices[ftri[0]].position, apex_pos) > tol:
-                visible_fids.append(fid)
+        # Collect all visible faces from apex, in increasing face id order.
+        visible_fids: List[int] = table.visible_from(apex, tol)
         if not visible_fids:
             outside[active_fid].clear()
             continue
@@ -310,6 +392,7 @@ def convex_hull_3d(
                     orphans.append(vi)
             del faces[fid]
             del outside[fid]
+            table.remove(fid)
 
         # Build new cone faces connecting horizon edges to apex.
         # Keeping (u, v, apex) preserves the outward winding of the removed face.
@@ -322,6 +405,7 @@ def convex_hull_3d(
             next_fid += 1
             faces[fid] = res
             outside[fid] = []
+            table.add(fid, *res)
             new_fids.append(fid)
 
         if not new_fids:
@@ -329,7 +413,7 @@ def convex_hull_3d(
             break
 
         if orphans:
-            _assign_outside_points(vertices, new_fids, faces, outside, orphans, tol)
+            _assign_outside_points(table, new_fids, outside, orphans, tol)
 
         # Safety check: if all faces were removed unexpectedly, abort.
         if not faces:
