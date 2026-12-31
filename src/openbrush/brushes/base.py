@@ -24,6 +24,12 @@ METERS_TO_UNITS = 10.0
 UNITS_TO_METERS = 0.1
 
 
+try:
+    import cython
+    _CYTHON_COMPILED = cython.compiled
+except ImportError:
+    _CYTHON_COMPILED = False
+
 _F32_STRUCT = struct.Struct("<f")
 _pack_f32 = _F32_STRUCT.pack
 _unpack_f32 = _F32_STRUCT.unpack
@@ -36,6 +42,8 @@ _unpack_q = _Q_STRUCT.unpack
 
 
 def _f32(x: float) -> float:
+    if _CYTHON_COMPILED:
+        return _c_f32(x)
     return _unpack_f32(_pack_f32(x))[0]
 
 

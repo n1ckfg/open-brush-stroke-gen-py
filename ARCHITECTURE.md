@@ -9,7 +9,7 @@ For the detailed C#-file → Python-module mapping, per-brush coverage lists, an
 ## 1. Overview & Design Goals
 
 - **Deterministic geometry generation**: Stroke meshes are reproducible across runs via a stateless O(1) salted PRNG (`StatelessRng`), explicit deterministic clock/decay/birth-time stand-ins on `GeometryBrush`, and fixed operation order mirroring the C# source.
-- **Pure-Python scalar math, NumPy at the boundary**: Hot geometry paths use immutable pure-Python value objects (`Vec2`, `Vec3`, `Vec4`, `Quat`, `Mat4`, `TrTransform`, `Color`, `Color32`, `HSLColor`) evaluated in `float64` and packed to `float32` / `int32` / `uint8` only when constructing `MeshData`.
+- **Pure-Python scalar math, NumPy at the boundary**: Hot geometry paths use immutable value objects (`Vec2`, `Vec3`, `Vec4`, `Quat`, `Mat4`, `TrTransform`, `Color`, `Color32`, `HSLColor`) evaluated in `float64` and packed to `float32` / `int32` / `uint8` only when constructing `MeshData`. Core modules and hot brush modules also have optional Cython pure-Python-mode `.pxd` companions (`setup.py`) that compile to C extensions with automatic fallback to pure Python when unbuilt or when `OPENBRUSH_PURE_PYTHON=1`.
 - **Three decoupled stages**: Offline asset extraction (`tools/extract_assets.py` → `data/`), runtime stroke geometry generation (`src/openbrush/` + `brushes/`), and offscreen WebGPU rendering / OBJ export (`render/`, `export.py`).
 - **Fail-loud boundaries**: `StubBrush` raises `NotImplementedError` for any unknown/unported `prefab_class` (all 121 catalog entries are now ported). Unportable shaders (currently only `Brush/Special/Intersection`) resolve cleanly to `Fallback.wgsl`.
 - **Cross-driver offscreen rendering**: The `wgpu` renderer targets headless/offscreen execution (`rgba8unorm` + `depth32float`) with resource reuse and synchronization verified on Vulkan llvmpipe (Mesa 25.2) and Raspberry Pi V3D 4.2 (Mesa 24.2).
@@ -322,6 +322,9 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
 
 ## 6. Tooling, Examples & Verification
 
+- **Optional Cython build (`setup.py`)**:
+  - `python3 setup.py build_ext --inplace -j 4` (or `pip install -e ".[cython]"`) compiles the 4 core modules (`math3d`, `rng`, `convex_hull`, `geometry_pool`) and 15 hot brush modules using `.py` + `.pxd` pure-Python mode.
+  - Pure-Python installs need neither Cython nor a C compiler; set `OPENBRUSH_PURE_PYTHON=1` to skip compilation in `setup.py`.
 - **Tools (`tools/`)**:
   - `extract_assets.py` — regenerates `data/` from a Unity project checkout (`--source`, `--out`, `OPENBRUSH_SOURCE`).
   - `validate_shaders.py` — compiles every WGSL body (and all multi-pass pipelines) with `_common.wgsl` on the active `wgpu` adapter (`74/74 PASS` recorded on Apple M2 Max Metal).

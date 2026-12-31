@@ -12,6 +12,12 @@ import numpy as np
 
 from .math3d import Color32, TrTransform, Vec2, Vec3, Vec4
 
+try:
+    import cython
+    _CYTHON_COMPILED = cython.compiled
+except ImportError:
+    _CYTHON_COMPILED = False
+
 _GET_XY = attrgetter("x", "y")
 _GET_XYZ = attrgetter("x", "y", "z")
 _GET_XYZW = attrgetter("x", "y", "z", "w")
@@ -28,6 +34,79 @@ def _pack_attrs(lst, start: int, count: int, getter, width: int, dtype) -> np.nd
         dtype=dtype,
         count=count * width,
     ).reshape(count, width)
+
+
+def _pack_vec2_cy(lst, start, count, out):
+    for i in range(count):
+        v = lst[start + i]
+        out[i, 0] = v.x
+        out[i, 1] = v.y
+
+
+def _pack_vec3_cy(lst, start, count, out):
+    for i in range(count):
+        v = lst[start + i]
+        out[i, 0] = v.x
+        out[i, 1] = v.y
+        out[i, 2] = v.z
+
+
+def _pack_vec4_cy(lst, start, count, out):
+    for i in range(count):
+        v = lst[start + i]
+        out[i, 0] = v.x
+        out[i, 1] = v.y
+        out[i, 2] = v.z
+        out[i, 3] = v.w
+
+
+def _pack_color32_cy(lst, start, count, out):
+    for i in range(count):
+        c = lst[start + i]
+        out[i, 0] = c.r
+        out[i, 1] = c.g
+        out[i, 2] = c.b
+        out[i, 3] = c.a
+
+
+def _pack_vec2(lst, start: int, count: int) -> np.ndarray:
+    if count == 0:
+        return np.zeros((0, 2), dtype=np.float32)
+    if _CYTHON_COMPILED and type(lst) is list:
+        out = np.empty((count, 2), dtype=np.float32)
+        _pack_vec2_cy(lst, start, count, out)
+        return out
+    return _pack_attrs(lst, start, count, _GET_XY, 2, np.float32)
+
+
+def _pack_vec3(lst, start: int, count: int) -> np.ndarray:
+    if count == 0:
+        return np.zeros((0, 3), dtype=np.float32)
+    if _CYTHON_COMPILED and type(lst) is list:
+        out = np.empty((count, 3), dtype=np.float32)
+        _pack_vec3_cy(lst, start, count, out)
+        return out
+    return _pack_attrs(lst, start, count, _GET_XYZ, 3, np.float32)
+
+
+def _pack_vec4(lst, start: int, count: int) -> np.ndarray:
+    if count == 0:
+        return np.zeros((0, 4), dtype=np.float32)
+    if _CYTHON_COMPILED and type(lst) is list:
+        out = np.empty((count, 4), dtype=np.float32)
+        _pack_vec4_cy(lst, start, count, out)
+        return out
+    return _pack_attrs(lst, start, count, _GET_XYZW, 4, np.float32)
+
+
+def _pack_color32(lst, start: int, count: int) -> np.ndarray:
+    if count == 0:
+        return np.zeros((0, 4), dtype=np.uint8)
+    if _CYTHON_COMPILED and type(lst) is list:
+        out = np.empty((count, 4), dtype=np.uint8)
+        _pack_color32_cy(lst, start, count, out)
+        return out
+    return _pack_attrs(lst, start, count, _GET_RGBA, 4, np.uint8)
 
 
 class Semantic(IntEnum):
@@ -559,12 +638,12 @@ class GeometryPool:
             if info.size == 0:
                 return None
             if info.size == 2:
-                return _pack_attrs(txc.v2, start, count, _GET_XY, 2, np.float32)
+                return _pack_vec2(txc.v2, start, count)
             if info.size == 3:
-                return _pack_attrs(txc.v3, start, count, _GET_XYZ, 3, np.float32)
-            return _pack_attrs(txc.v4, start, count, _GET_XYZW, 4, np.float32)
+                return _pack_vec3(txc.v3, start, count)
+            return _pack_vec4(txc.v4, start, count)
 
-        vertices = _pack_attrs(self.m_Vertices, start_vert, num_vert, _GET_XYZ, 3, np.float32)
+        vertices = _pack_vec3(self.m_Vertices, start_vert, num_vert)
         tris_raw = self.m_Tris[start_tri:start_tri + num_tri_indices]
         tris = np.array(tris_raw, dtype=np.int32)
         if num_tri_indices and num_tri_indices % 3 != 0:
@@ -574,17 +653,17 @@ class GeometryPool:
         triangles = tris.reshape(-1, 3).astype(np.int32)
 
         normals = (
-            _pack_attrs(self.m_Normals, start_vert, num_vert, _GET_XYZ, 3, np.float32)
+            _pack_vec3(self.m_Normals, start_vert, num_vert)
             if layout.bUseNormals
             else None
         )
         colors = (
-            _pack_attrs(self.m_Colors, start_vert, num_vert, _GET_RGBA, 4, np.uint8)
+            _pack_color32(self.m_Colors, start_vert, num_vert)
             if layout.bUseColors
             else None
         )
         tangents = (
-            _pack_attrs(self.m_Tangents, start_vert, num_vert, _GET_XYZW, 4, np.float32)
+            _pack_vec4(self.m_Tangents, start_vert, num_vert)
             if layout.bUseTangents
             else None
         )

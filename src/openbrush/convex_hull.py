@@ -17,6 +17,12 @@ import numpy as np
 
 from .math3d import Vec3
 
+try:
+    import cython
+    _CYTHON_COMPILED = cython.compiled
+except ImportError:
+    _CYTHON_COMPILED = False
+
 
 @dataclass
 class HullVertex:
@@ -103,6 +109,70 @@ def _make_outward_face(
 
 
 _NUMPY_MIN_WORK = 256  # points x faces below which plain Python is faster
+
+
+def _np_farthest_face_cy(points, normals, origins, fids, point_ids, tol):
+    n_fids = len(fids)
+    out = []
+    for vi in point_ids:
+        px = points[vi, 0]
+        py = points[vi, 1]
+        pz = points[vi, 2]
+        best = -1
+        best_d = tol
+        for k in range(n_fids):
+            fid = fids[k]
+            d = (
+                normals[fid, 0] * (px - origins[fid, 0])
+                + normals[fid, 1] * (py - origins[fid, 1])
+                + normals[fid, 2] * (pz - origins[fid, 2])
+            )
+            if d > best_d:
+                best = k
+                best_d = d
+        out.append(best)
+    return out
+
+
+def _np_farthest_point_cy(points, normals, origins, fid, point_ids, tol):
+    nx = normals[fid, 0]
+    ny = normals[fid, 1]
+    nz = normals[fid, 2]
+    ox = origins[fid, 0]
+    oy = origins[fid, 1]
+    oz = origins[fid, 2]
+    best = -1
+    best_d = tol
+    k = 0
+    for vi in point_ids:
+        d = (
+            nx * (points[vi, 0] - ox)
+            + ny * (points[vi, 1] - oy)
+            + nz * (points[vi, 2] - oz)
+        )
+        if d > best_d:
+            best = k
+            best_d = d
+        k += 1
+    return best
+
+
+def _np_visible_from_cy(points, normals, origins, alive, vi, tol):
+    px = points[vi, 0]
+    py = points[vi, 1]
+    pz = points[vi, 2]
+    n_alive = alive.shape[0]
+    out = []
+    for fid in range(n_alive):
+        if alive[fid]:
+            d = (
+                normals[fid, 0] * (px - origins[fid, 0])
+                + normals[fid, 1] * (py - origins[fid, 1])
+                + normals[fid, 2] * (pz - origins[fid, 2])
+            )
+            if d > tol:
+                out.append(fid)
+    return out
 
 
 class _FaceTable:
@@ -199,6 +269,10 @@ class _FaceTable:
                 out.append(best)
             return out
         self._ensure_np()
+        if _CYTHON_COMPILED:
+            return _np_farthest_face_cy(
+                self.points, self.normals, self.origins, fids, point_ids, tol
+            )
         d = self._np_distances(np.asarray(fids), np.asarray(point_ids))
         best = d.argmax(axis=1)  # first maximum, like a strict ``>`` scan
         hit = d[np.arange(len(point_ids)), best] > tol
@@ -217,6 +291,10 @@ class _FaceTable:
                     best, best_d = k, d
             return best
         self._ensure_np()
+        if _CYTHON_COMPILED:
+            return _np_farthest_point_cy(
+                self.points, self.normals, self.origins, fid, point_ids, tol
+            )
         d = self._np_distances([fid], point_ids)[:, 0]
         k = int(d.argmax())
         return k if d[k] > tol else -1
@@ -231,6 +309,15 @@ class _FaceTable:
                 if nx * (px - ox) + ny * (py - oy) + nz * (pz - oz) > tol
             ]
         self._ensure_np()
+        if _CYTHON_COMPILED:
+            return _np_visible_from_cy(
+                self.points,
+                self.normals,
+                self.origins,
+                self.alive.view(np.uint8),
+                vi,
+                tol,
+            )
         live = np.flatnonzero(self.alive)
         return live[self._np_distances(live, [vi])[0] > tol].tolist()
 

@@ -11,6 +11,7 @@ dependencies = ["numpy"]
 
 [project.optional-dependencies]
 render = ["wgpu", "pillow"]
+cython = ["cython>=3.0"]
 test = ["pytest"]
 dev = ["pillow", "pytest"]
 

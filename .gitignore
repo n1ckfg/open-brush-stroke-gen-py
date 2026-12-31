@@ -8,3 +8,8 @@ Temp/
 .vs/
 venv/
 .venv/
+*.c
+*.so
+*.pyd
+build/
+*.egg-info/

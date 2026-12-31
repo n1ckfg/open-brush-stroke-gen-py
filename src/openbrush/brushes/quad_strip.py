@@ -12,11 +12,10 @@ from ..geometry_pool import (
     Semantic,
     TexcoordInfo,
     VertexLayout,
-    _GET_RGBA,
-    _GET_XY,
-    _GET_XYZ,
-    _GET_XYZW,
-    _pack_attrs,
+    _pack_color32,
+    _pack_vec2,
+    _pack_vec3,
+    _pack_vec4,
 )
 from ..math3d import Color, Color32, HSLColor, Quat, TrTransform, Vec2, Vec3, Vec4, lerp
 from .base import BaseBrushScript, METERS_TO_UNITS, UNITS_TO_METERS
@@ -153,14 +152,14 @@ class QuadStripBrush(BaseBrushScript):
         n_tris = n  # identity indices, one index per vertex
 
         layout = geom.VertexLayout or self.GetVertexLayout(self.m_Desc)
-        vertices = _pack_attrs(geom.m_Vertices, 0, n, _GET_XYZ, 3, np.float32)
-        normals = _pack_attrs(geom.m_Normals, 0, n, _GET_XYZ, 3, np.float32)
+        vertices = _pack_vec3(geom.m_Vertices, 0, n)
+        normals = _pack_vec3(geom.m_Normals, 0, n)
         if layout.texcoord0.size == 3:
-            uv0 = _pack_attrs(geom.m_UVWs, 0, n, _GET_XYZ, 3, np.float32)
+            uv0 = _pack_vec3(geom.m_UVWs, 0, n)
         else:
-            uv0 = _pack_attrs(geom.m_UVs, 0, n, _GET_XY, 2, np.float32)
-        colors = _pack_attrs(geom.m_Colors, 0, n, _GET_RGBA, 4, np.uint8)
-        tangents = _pack_attrs(geom.m_Tangents, 0, n, _GET_XYZW, 4, np.float32)
+            uv0 = _pack_vec2(geom.m_UVs, 0, n)
+        colors = _pack_color32(geom.m_Colors, 0, n)
+        tangents = _pack_vec4(geom.m_Tangents, 0, n)
         tris = np.arange(n_tris, dtype=np.int32)
         if n_tris % 3 != 0:
             # In practice n is always a multiple of 6; keep shape valid regardless.

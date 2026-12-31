@@ -217,3 +217,42 @@ def test_recreate_line_from_memory_matches_apply_then_finalize():
         m2 = line.FinalizeSolitaryBrush()
 
         assert mesh_checksum(m1) == mesh_checksum(m2), cls
+
+
+def test_math3d_cdef_class_compatibility():
+    from openbrush import math3d
+
+    assert math3d.Vec2.zero == math3d.Vec2(0.0, 0.0)
+    assert math3d.Vec2.one == math3d.Vec2(1.0, 1.0)
+    assert math3d.Vec3.zero == math3d.Vec3(0.0, 0.0, 0.0)
+    assert math3d.Vec3.up == math3d.Vec3(0.0, 1.0, 0.0)
+    assert math3d.Vec4.zero == math3d.Vec4(0.0, 0.0, 0.0, 0.0)
+    assert math3d.Quat.identity == math3d.Quat(0.0, 0.0, 0.0, 1.0)
+    assert math3d.TrTransform.identity.scale == 1.0
+    assert math3d.Color32.white == math3d.Color32(255, 255, 255, 255)
+
+    assert 2 * math3d.Vec2(1.0, 2.0) == math3d.Vec2(2.0, 4.0)
+    assert 2.0 * math3d.Vec3(1.0, 2.0, 3.0) == math3d.Vec3(2.0, 4.0, 6.0)
+    assert 2.0 * math3d.Vec4(1.0, 2.0, 3.0, 4.0) == math3d.Vec4(2.0, 4.0, 6.0, 8.0)
+    assert math3d.Vec3(1.0, 2.0, 3.0).__mul__(object()) is NotImplemented
+    assert math3d.Vec2(1.0, 2.0).__mul__(object()) is NotImplemented
+    assert math3d.Vec4(1.0, 2.0, 3.0, 4.0).__mul__(object()) is NotImplemented
+
+
+def test_compiled_and_pure_python_fallback_agree():
+    from openbrush import math3d, rng
+
+    is_compiled = math3d.__file__.endswith((".so", ".pyd"))
+    if is_compiled:
+        assert rng.__file__.endswith((".so", ".pyd"))
+        assert convex_hull.__file__.endswith((".so", ".pyd"))
+    r = rng.StatelessRng(12345)
+    assert r.in01(0) == 0.5671232342720032
+    assert rng._f32(1.0 - 2.0 ** -24) == rng.K_LARGEST_FLOAT_LESS_THAN_ONE
+    assert _hull(np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])) is not None
+    ink = get_desc("f5c336cf-5108-4b40-ade9-c687504385ab")
+    from helpers import make_circle_control_points
+
+    assert mesh_checksum(recreate_mesh(ink, make_circle_control_points())) == (
+        "c4a50bd2a2f10892da694edad4e1a19f1067a006e0fb4b8d1fb400963795d99d"
+    )
