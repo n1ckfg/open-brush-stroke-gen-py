@@ -8,9 +8,14 @@ import struct
 from .math3d import Quat, Vec2, Vec3
 
 
+_F32_STRUCT = struct.Struct("<f")
+_pack_f32 = _F32_STRUCT.pack
+_unpack_f32 = _F32_STRUCT.unpack
+
+
 def _f32(x: float) -> float:
     """Round a Python float through IEEE-754 binary32 like C# float."""
-    return struct.unpack("<f", struct.pack("<f", float(x)))[0]
+    return _unpack_f32(_pack_f32(x))[0]
 
 
 _TWO_TO_NEGATIVE_24 = _f32(2.0 ** -24)

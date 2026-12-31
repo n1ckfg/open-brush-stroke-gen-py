@@ -4,11 +4,30 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import IntEnum
+from itertools import chain, islice
+from operator import attrgetter
 from typing import List, Optional, Tuple
 
 import numpy as np
 
 from .math3d import Color32, TrTransform, Vec2, Vec3, Vec4
+
+_GET_XY = attrgetter("x", "y")
+_GET_XYZ = attrgetter("x", "y", "z")
+_GET_XYZW = attrgetter("x", "y", "z", "w")
+_GET_RGBA = attrgetter("r", "g", "b", "a")
+
+
+def _pack_attrs(lst, start: int, count: int, getter, width: int, dtype) -> np.ndarray:
+    """Pack a slice of attribute objects into a contiguous ``(count, width)`` array."""
+    if count == 0:
+        return np.zeros((0, width), dtype=dtype)
+    src = lst if (start == 0 and count == len(lst)) else islice(lst, start, start + count)
+    return np.fromiter(
+        chain.from_iterable(map(getter, src)),
+        dtype=dtype,
+        count=count * width,
+    ).reshape(count, width)
 
 
 class Semantic(IntEnum):
@@ -95,11 +114,11 @@ class TexcoordData:
 
     def extend_default(self, count: int):
         if self.v2 is not None:
-            self.v2.extend(Vec2(0.0, 0.0) for _ in range(count))
+            self.v2.extend([Vec2.zero] * count)
         elif self.v3 is not None:
-            self.v3.extend(Vec3(0.0, 0.0, 0.0) for _ in range(count))
+            self.v3.extend([Vec3.zero] * count)
         elif self.v4 is not None:
-            self.v4.extend(Vec4(0.0, 0.0, 0.0, 0.0) for _ in range(count))
+            self.v4.extend([Vec4.zero] * count)
 
     def truncate(self, count: int):
         if self.v2 is not None:
@@ -295,16 +314,16 @@ class GeometryPool:
             self._truncate_arrays(value)
         else:
             extra = value - current
-            self.m_Vertices.extend(Vec3(0.0, 0.0, 0.0) for _ in range(extra))
+            self.m_Vertices.extend([Vec3.zero] * extra)
             if self.m_Layout.bUseNormals:
-                self.m_Normals.extend(Vec3(0.0, 0.0, 0.0) for _ in range(extra))
+                self.m_Normals.extend([Vec3.zero] * extra)
             for channel in range(self.kNumTexcoords):
                 txc = self.get_texcoord_data(channel)
                 txc.extend_default(extra)
             if self.m_Layout.bUseColors:
-                self.m_Colors.extend(Color32(0, 0, 0, 0) for _ in range(extra))
+                self.m_Colors.extend([Color32.clear] * extra)
             if self.m_Layout.bUseTangents:
-                self.m_Tangents.extend(Vec4(0.0, 0.0, 0.0, 0.0) for _ in range(extra))
+                self.m_Tangents.extend([Vec4.zero] * extra)
 
     def _truncate_arrays(self, n: int):
         del self.m_Vertices[n:]
@@ -536,23 +555,16 @@ class GeometryPool:
             num_tri_indices = self.NumTriIndices - start_tri
         layout = self.Layout
 
-        def pack_vec3(lst, start, count):
-            if count == 0:
-                return np.zeros((0, 3), dtype=np.float32)
-            return np.array([(v.x, v.y, v.z) for v in lst[start:start + count]], dtype=np.float32)
-
         def pack_tex(txc: TexcoordData, info: TexcoordInfo, start, count):
             if info.size == 0:
                 return None
-            if count == 0:
-                return np.zeros((0, info.size), dtype=np.float32)
             if info.size == 2:
-                return np.array([(v.x, v.y) for v in txc.v2[start:start + count]], dtype=np.float32)
+                return _pack_attrs(txc.v2, start, count, _GET_XY, 2, np.float32)
             if info.size == 3:
-                return np.array([(v.x, v.y, v.z) for v in txc.v3[start:start + count]], dtype=np.float32)
-            return np.array([(v.x, v.y, v.z, v.w) for v in txc.v4[start:start + count]], dtype=np.float32)
+                return _pack_attrs(txc.v3, start, count, _GET_XYZ, 3, np.float32)
+            return _pack_attrs(txc.v4, start, count, _GET_XYZW, 4, np.float32)
 
-        vertices = pack_vec3(self.m_Vertices, start_vert, num_vert)
+        vertices = _pack_attrs(self.m_Vertices, start_vert, num_vert, _GET_XYZ, 3, np.float32)
         tris_raw = self.m_Tris[start_tri:start_tri + num_tri_indices]
         tris = np.array(tris_raw, dtype=np.int32)
         if num_tri_indices and num_tri_indices % 3 != 0:
@@ -561,25 +573,21 @@ class GeometryPool:
             tris = tris - start_vert
         triangles = tris.reshape(-1, 3).astype(np.int32)
 
-        normals = pack_vec3(self.m_Normals, start_vert, num_vert) if layout.bUseNormals else None
-        colors = None
-        if layout.bUseColors:
-            if num_vert == 0:
-                colors = np.zeros((0, 4), dtype=np.uint8)
-            else:
-                colors = np.array(
-                    [(c.r, c.g, c.b, c.a) for c in self.m_Colors[start_vert:start_vert + num_vert]],
-                    dtype=np.uint8,
-                )
-        tangents = None
-        if layout.bUseTangents:
-            if num_vert == 0:
-                tangents = np.zeros((0, 4), dtype=np.float32)
-            else:
-                tangents = np.array(
-                    [(t.x, t.y, t.z, t.w) for t in self.m_Tangents[start_vert:start_vert + num_vert]],
-                    dtype=np.float32,
-                )
+        normals = (
+            _pack_attrs(self.m_Normals, start_vert, num_vert, _GET_XYZ, 3, np.float32)
+            if layout.bUseNormals
+            else None
+        )
+        colors = (
+            _pack_attrs(self.m_Colors, start_vert, num_vert, _GET_RGBA, 4, np.uint8)
+            if layout.bUseColors
+            else None
+        )
+        tangents = (
+            _pack_attrs(self.m_Tangents, start_vert, num_vert, _GET_XYZW, 4, np.float32)
+            if layout.bUseTangents
+            else None
+        )
         uv0 = pack_tex(self.m_Texcoord0, layout.texcoord0, start_vert, num_vert)
         uv1 = pack_tex(self.m_Texcoord1, layout.texcoord1, start_vert, num_vert)
         uv2 = pack_tex(self.m_Texcoord2, layout.texcoord2, start_vert, num_vert)

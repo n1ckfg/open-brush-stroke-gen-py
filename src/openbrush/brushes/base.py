@@ -24,8 +24,19 @@ METERS_TO_UNITS = 10.0
 UNITS_TO_METERS = 0.1
 
 
+_F32_STRUCT = struct.Struct("<f")
+_pack_f32 = _F32_STRUCT.pack
+_unpack_f32 = _F32_STRUCT.unpack
+_D_STRUCT = struct.Struct("<d")
+_pack_d = _D_STRUCT.pack
+_unpack_d = _D_STRUCT.unpack
+_Q_STRUCT = struct.Struct("<q")
+_pack_q = _Q_STRUCT.pack
+_unpack_q = _Q_STRUCT.unpack
+
+
 def _f32(x: float) -> float:
-    return struct.unpack("<f", struct.pack("<f", float(x)))[0]
+    return _unpack_f32(_pack_f32(x))[0]
 
 
 def _ieee_inv(x: float) -> float:
@@ -306,9 +317,9 @@ class BaseBrushScript:
     def _SetExponent(x: float, exp: int) -> float:
         exp_mask = ((1 << 11) - 1) << 52
         exp_bits = ((exp + 1023) << 52) & exp_mask
-        bits = struct.unpack("<q", struct.pack("<d", float(x)))[0]
+        bits = _unpack_q(_pack_d(x))[0]
         bits = (bits & ~exp_mask) | exp_bits
-        return struct.unpack("<d", struct.pack("<q", bits))[0]
+        return _unpack_d(_pack_q(bits))[0]
 
     @staticmethod
     def HashFloat01(f: float) -> float:

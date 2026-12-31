@@ -122,3 +122,98 @@ def test_write_tracked_list_reports_lowest_write():
     assert lst.take_min_written() == 0
     lst.append(5)
     assert lst.take_min_written() == 0
+
+
+def test_convex_hull_face_table_lazy_numpy():
+    rng = np.random.default_rng(7)
+    small_verts = []
+    for p in rng.normal(size=(10, 3)):
+        v = convex_hull.HullVertex()
+        v.set_data(Vec3(*p))
+        small_verts.append(v)
+    small_table = convex_hull._FaceTable(small_verts)
+    for i in range(4):
+        small_table.add(i, (i, (i + 1) % 4, (i + 2) % 4), Vec3(0.0, 0.0, 1.0))
+    assert small_table._np_ready is False
+    small_table.farthest_face([0, 1, 2, 3], list(range(10)), 1e-6)
+    small_table.farthest_point(0, list(range(10)), 1e-6)
+    small_table.visible_from(0, 1e-6)
+    assert small_table._np_ready is False
+
+    large_verts = []
+    for p in rng.normal(size=(400, 3)):
+        v = convex_hull.HullVertex()
+        v.set_data(Vec3(*p))
+        large_verts.append(v)
+    large_table = convex_hull._FaceTable(large_verts)
+    for i in range(4):
+        large_table.add(i, (i, (i + 1) % 4, (i + 2) % 4), Vec3(0.0, 0.0, 1.0))
+    assert large_table._np_ready is False
+    large_table.farthest_point(0, list(range(400)), 1e-6)
+    assert large_table._np_ready is True
+    assert large_table.points is not None and large_table.points.shape == (400, 3)
+
+
+def test_quad_strip_distance_uv_avoids_write_tracked_list():
+    from openbrush.brushes import create_brush_for_descriptor
+    from openbrush.math3d import Color, TrTransform
+
+    BrushCatalog.init()
+    seen = set()
+    for desc in BrushCatalog.manifest_brushes():
+        cls = desc.prefab_class
+        if cls in QUAD_STRIP_CLASSES and cls not in seen:
+            seen.add(cls)
+            brush = create_brush_for_descriptor(
+                TrTransform.identity, desc, Color.blue, 1.0
+            )
+            if cls == "QuadStripBrushDistanceUV":
+                assert type(brush.m_Geometry.m_Vertices) is list
+            else:
+                assert isinstance(brush.m_Geometry.m_Vertices, WriteTrackedList)
+    assert seen == {
+        "QuadStripBrushDistanceUV",
+        "QuadStripBrushStretchUV",
+        "QuadStripUnitizedUVBrush",
+    }
+
+
+def test_recreate_line_from_memory_matches_apply_then_finalize():
+    from helpers import make_stroke
+    from openbrush.canvas import Canvas, Pointer
+
+    BrushCatalog.init()
+    target_classes = {
+        "FlatGeometryBrush",
+        "ThickGeometryBrush",
+        "TubeBrush",
+        "SprayBrush",
+        "MidpointPlusLifetimeSprayBrush",
+        "GeniusParticlesBrush",
+        "HullBrush",
+        "ConcaveHullBrush",
+        "SliceBrush",
+        "SquareBrush",
+        "Square3DPrintBrush",
+    }
+    by_class = {}
+    for desc in BrushCatalog.manifest_brushes():
+        if desc.prefab_class in target_classes and desc.prefab_class not in by_class:
+            by_class[desc.prefab_class] = desc
+    assert set(by_class) == target_classes
+
+    cps = make_curve_control_points()
+    for cls, desc in sorted(by_class.items()):
+        c1 = Canvas()
+        s1 = make_stroke(desc, c1, cps)
+        m1 = Pointer(c1).RecreateLineFromMemory(s1)
+
+        c2 = Canvas()
+        s2 = make_stroke(desc, c2, cps)
+        p2 = Pointer(c2)
+        line = p2.BeginLineFromMemory(s2, c2)
+        p2.UpdateLineFromStroke(s2)
+        line.ApplyChangesToVisuals()
+        m2 = line.FinalizeSolitaryBrush()
+
+        assert mesh_checksum(m1) == mesh_checksum(m2), cls

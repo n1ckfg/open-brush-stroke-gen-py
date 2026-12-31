@@ -164,8 +164,16 @@ class Pointer:
         if line is None:
             return None
 
+        from .brushes.geometry_brush import GeometryBrush
+
         self.UpdateLineFromStroke(stroke)
-        self.m_CurrentLine.ApplyChangesToVisuals()
+        if (
+            isinstance(self.m_CurrentLine, GeometryBrush)
+            and type(self.m_CurrentLine).ApplyChangesToVisuals is GeometryBrush.ApplyChangesToVisuals
+        ):
+            self.m_CurrentLine._flush_pending_control_points()
+        else:
+            self.m_CurrentLine.ApplyChangesToVisuals()
         mesh = self.m_CurrentLine.FinalizeSolitaryBrush()
 
         brush = self.m_CurrentLine

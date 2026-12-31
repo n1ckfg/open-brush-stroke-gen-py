@@ -118,12 +118,26 @@ class QuadStripBrushDistanceUV(QuadStripBrush):
 
             iVert = iSolid * stride
             colors = rMasterBrush.m_Colors
+            last_key = None
+            last_col = None
             for idx in (iVert + 0, iVert + 2, iVert + 3):
                 c = colors[idx]
-                colors[idx] = Color32(c.r, c.g, c.b, trailingA)
+                if c.a != trailingA:
+                    key = (c.r, c.g, c.b)
+                    if key != last_key:
+                        last_key = key
+                        last_col = Color32(c.r, c.g, c.b, trailingA)
+                    colors[idx] = last_col
+            last_key = None
+            last_col = None
             for idx in (iVert + 1, iVert + 4, iVert + 5):
                 c = colors[idx]
-                colors[idx] = Color32(c.r, c.g, c.b, leadingA)
+                if c.a != leadingA:
+                    key = (c.r, c.g, c.b)
+                    if key != last_key:
+                        last_key = key
+                        last_col = Color32(c.r, c.g, c.b, leadingA)
+                    colors[idx] = last_col
             if self.m_EnableBackfaces:
                 self.MirrorQuadFace(colors, iVert)
 
@@ -187,6 +201,8 @@ class QuadStripBrushDistanceUV(QuadStripBrush):
 # QuadStripBrushStretchUV
 # ----------------------------------------------------------------------
 class QuadStripBrushStretchUV(QuadStripBrush):
+    _track_vertices = True
+
     def __init__(self, b_can_batch: bool = True):
         super().__init__(b_can_batch=b_can_batch)
         self.m_StoreWidthInTexcoord0Z = False
@@ -377,6 +393,8 @@ class QuadStripBrushStretchUV(QuadStripBrush):
 # QuadStripUnitizedUVBrush
 # ----------------------------------------------------------------------
 class QuadStripUnitizedUVBrush(QuadStripBrush):
+    _track_vertices = True
+
     def InitBrush(self, desc, localPointerXf: TrTransform):
         super().InitBrush(desc, localPointerXf)
         self._uvs_valid = None
