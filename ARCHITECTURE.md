@@ -314,13 +314,34 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
   - Supports multi-pass shaders via `SHADER_PASSES` / `passes_for_shader()` (`Toon`: colour + inflated black outline; `TubeToonInverted`: black front fill + inflated coloured edge; `Electricity`: all 3 curl-noise passes) and per-shader `cull_mode` via `SHADER_CULL_MODES` (15 single-sided `Cull Back` shaders).
 - **Cross-driver resource lifecycle & readback**:
   - Caches compiled shader modules, `(shader_body, blend_mode, cull_mode, vertex_entry, fragment_entry)` pipelines, uploaded GPU textures, and texture bind groups.
-  - Reuses per-draw-slot GPU buffers and bind groups (`_get_draw_slot`), growing buffers only when capacity is exceeded, to avoid blank/partial frames on Mesa V3D.
+  - Reuses per-draw-slot GPU buffers and bind groups (`_get_draw_slot`), growing buffers only when capacity is exceeded; freshly created resources / destroyed buffers caused intermittent blank/partial frames on Mesa V3D.
   - Tracks newly created pipelines in `_warmup_pending` and performs a 2-frame warmup pass before the returned render (Mesa 24.x V3D workaround).
   - Sets an explicit viewport, calls `device.queue.on_submitted_work_done_sync()` before staging readback, and strips WebGPU's 256-byte `bytes_per_row` alignment padding in `read_back()`.
 
 ---
 
-## 6. Tooling, Examples & Verification
+## 6. Setup, Tooling, Examples & Verification
+
+### Installation & Testing
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e . wgpu==0.33.0 numpy pillow pytest
+python -m pytest -q
+```
+
+Rendering requires a working Vulkan/GL (or Metal) adapter selected automatically by `wgpu`; adapter-dependent tests skip cleanly if no adapter is available (verified on Vulkan llvmpipe / Mesa 25.2 and Raspberry Pi V3D 4.2 / Mesa 24.2).
+
+### Common CLI Commands
+
+```bash
+python examples/draw_circle.py                                        # Ink circle → examples/output/draw_circle.obj
+python examples/dump_brushes.py --all                                 # generate meshes for all implemented brushes
+python examples/render_strokes.py                                     # render curated brushes → PNGs
+python examples/render_shader_samples.py                              # one PNG + stats JSON per ported shader
+python tools/validate_shaders.py                                      # naga + pipeline validation for all WGSL shaders
+python tools/extract_assets.py --source ../open-brush-stroke-gen-only # refresh data/
+```
 
 - **Optional Cython build (`setup.py`)**:
   - `python3 setup.py build_ext --inplace -j 4` (or `pip install -e ".[cython]"`) compiles the 4 core modules (`math3d`, `rng`, `convex_hull`, `geometry_pool`), C-level acceleration kernels (`_cy_accel.pyx`: Quickhull, attribute packers, `BaseBrushScript`/`QuadStrip*`, and `TubeBrush` inner loops), and 15 hot brush modules using `-ffp-contract=off` (strict IEEE-754 rounding matching pure Python bit-for-bit).
@@ -368,3 +389,7 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
 3. Validate compilation and pipeline creation: `python tools/validate_shaders.py <ShaderName>`.
 4. Generate a sample render and stats JSON: `python examples/render_shader_samples.py <ShaderName>`.
 5. Record port notes, deterministic defaults, and any multi-pass/blend caveats in `docs/PORT_STATUS.md`.
+
+### Workflow Note
+
+- **Do not commit without explicit instruction.**
