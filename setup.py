@@ -15,6 +15,7 @@ import os
 from setuptools import Extension, setup
 
 CORE_MODULES = [
+    "openbrush._cy_accel",
     "openbrush.math3d",
     "openbrush.rng",
     "openbrush.convex_hull",
@@ -49,11 +50,15 @@ def _build_ext_modules():
     except ImportError:
         return []
 
-    extra_args = ["-O3"] if os.name != "nt" else ["/O2"]
+    extra_args = (
+        ["-O3", "-ffp-contract=off"] if os.name != "nt" else ["/O2", "/fp:precise"]
+    )
     include_dirs = [np.get_include()]
     exts = []
     for mod in CORE_MODULES + BRUSH_MODULES:
-        rel_path = os.path.join("src", *mod.split(".")) + ".py"
+        base_path = os.path.join("src", *mod.split("."))
+        pyx_path = base_path + ".pyx"
+        rel_path = pyx_path if os.path.exists(pyx_path) else (base_path + ".py")
         exts.append(
             Extension(
                 mod,

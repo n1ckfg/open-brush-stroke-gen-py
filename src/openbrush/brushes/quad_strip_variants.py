@@ -15,6 +15,17 @@ from .base import METERS_TO_UNITS
 from .master_brush import WriteTrackedList
 from .quad_strip import QuadStripBrush
 
+try:
+    from .._cy_accel import (
+        quad_strip_distance_uv_segment_cy as _qs_dist_uv_cy,
+        quad_strip_stretch_uv_flush_cy as _qs_stretch_flush_cy,
+        quad_strip_unitized_uv_cy as _qs_unitized_uv_cy,
+    )
+except ImportError:
+    _qs_dist_uv_cy = None
+    _qs_stretch_flush_cy = None
+    _qs_unitized_uv_cy = None
+
 
 def _clamp_byte(v: float) -> int:
     iv = int(v)
@@ -74,6 +85,23 @@ class QuadStripBrushDistanceUV(QuadStripBrush):
             * METERS_TO_UNITS
             * self.POINTER_TO_LOCAL
         )
+        if _qs_dist_uv_cy is not None:
+            _qs_dist_uv_cy(
+                rMasterBrush.m_Vertices,
+                rMasterBrush.m_UVs,
+                rMasterBrush.m_Colors,
+                self.m_rng,
+                iQuad0,
+                iQuad1,
+                size,
+                fadeDistance,
+                self.m_Desc.m_TileRate,
+                int(self.m_Desc.m_TextureAtlasV),
+                self.m_EnableBackfaces,
+            )
+            self._lazy_update_tangents_for_segment(iQuad0, iQuad1)
+            return
+
         stride = self.Stride
         quadsPerSolid = 2 if self.m_EnableBackfaces else 1
         iSolid0 = iQuad0 // quadsPerSolid
@@ -276,6 +304,23 @@ class QuadStripBrushStretchUV(QuadStripBrush):
         iSegmentFront = req.front
         req.clear()
 
+        if _qs_stretch_flush_cy is not None:
+            _qs_stretch_flush_cy(
+                rMasterBrush.m_Vertices,
+                rMasterBrush.m_UVs,
+                rMasterBrush.m_UVWs,
+                rMasterBrush.m_Normals,
+                rMasterBrush.m_Tangents,
+                self.m_QuadLengths,
+                self.m_rng,
+                iSegmentBack,
+                iSegmentFront,
+                int(self.m_Desc.m_TextureAtlasV),
+                self.m_EnableBackfaces,
+                self.m_StoreWidthInTexcoord0Z,
+            )
+            return
+
         quadsPerSolid = 2 if self.m_EnableBackfaces else 1
         numSolids = (iSegmentFront - iSegmentBack) // quadsPerSolid
 
@@ -413,6 +458,19 @@ class QuadStripUnitizedUVBrush(QuadStripBrush):
         quadsPerSolid = 2 if self.m_EnableBackfaces else 1
         iStart = self._first_stale_solid(iQuad0, iQuad1, quadsPerSolid)
         self._uvs_valid = (iQuad0, iQuad1)
+        if _qs_unitized_uv_cy is not None:
+            _qs_unitized_uv_cy(
+                rMasterBrush.m_Vertices,
+                rMasterBrush.m_UVs,
+                rMasterBrush.m_Normals,
+                rMasterBrush.m_Tangents,
+                iQuad0,
+                iQuad1,
+                iStart,
+                self.m_EnableBackfaces,
+            )
+            return
+
         for iQuad in range(iStart, iQuad1, quadsPerSolid):
             iIndex = iQuad * 6
             rMasterBrush.m_UVs[iIndex] = Vec2(0.0, 1.0)

@@ -30,6 +30,19 @@ try:
 except ImportError:
     _CYTHON_COMPILED = False
 
+try:
+    from .._cy_accel import (
+        compute_surface_frame_new_cy as _compute_surface_frame_new_cy,
+        compute_tangent_space_for_quads_cy as _compute_tangent_space_for_quads_cy,
+        mirror_quad_face_cy as _mirror_quad_face_cy,
+        mirror_tangents_cy as _mirror_tangents_cy,
+    )
+except ImportError:
+    _compute_surface_frame_new_cy = None
+    _compute_tangent_space_for_quads_cy = None
+    _mirror_quad_face_cy = None
+    _mirror_tangents_cy = None
+
 _F32_STRUCT = struct.Struct("<f")
 _pack_f32 = _F32_STRUCT.pack
 _unpack_f32 = _F32_STRUCT.unpack
@@ -304,6 +317,8 @@ class BaseBrushScript:
     def ComputeSurfaceFrameNew(
         vPreferredR: Vec3, nMove: Vec3, ori: Quat
     ) -> Tuple[Vec3, Vec3]:
+        if _compute_surface_frame_new_cy is not None:
+            return _compute_surface_frame_new_cy(vPreferredR, nMove, ori)
         nPointerF = ori * Vec3.forward
         nPointerU = ori * Vec3.up
 
@@ -340,6 +355,9 @@ class BaseBrushScript:
 
     @staticmethod
     def MirrorQuadFace(array: List[Any], index: int):
+        if _mirror_quad_face_cy is not None:
+            _mirror_quad_face_cy(array, index)
+            return
         dst = index + 6
         array[dst] = array[index]
         array[dst + 1] = array[index + 2]
@@ -352,6 +370,9 @@ class BaseBrushScript:
 
     @staticmethod
     def MirrorTangents(array: List[Vec4], index: int):
+        if _mirror_tangents_cy is not None:
+            _mirror_tangents_cy(array, index)
+            return
         BaseBrushScript.MirrorQuadFace(array, index)
         dst = index + 6
         for i in range(6):
@@ -392,6 +413,18 @@ class BaseBrushScript:
         hold the tangents a full pass would give them, so the result equals a
         full pass while their inputs are unchanged.
         """
+        if _compute_tangent_space_for_quads_cy is not None:
+            _compute_tangent_space_for_quads_cy(
+                aVertices,
+                aUVs,
+                aNormals,
+                aTangents,
+                stride,
+                iVert0,
+                iVert1,
+                iVert0 if iStart is None else iStart,
+            )
+            return
         # See http://www.terathon.com/code/tangent.html
         for iCur in range(iVert0 if iStart is None else iStart, iVert1, stride):
             n023 = aNormals[iCur]

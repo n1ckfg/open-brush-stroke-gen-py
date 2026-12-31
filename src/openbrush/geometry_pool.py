@@ -13,10 +13,15 @@ import numpy as np
 from .math3d import Color32, TrTransform, Vec2, Vec3, Vec4
 
 try:
-    import cython
-    _CYTHON_COMPILED = cython.compiled
+    from ._cy_accel import (
+        pack_color32_cy as _pack_color32_cy,
+        pack_vec2_cy as _pack_vec2_cy,
+        pack_vec3_cy as _pack_vec3_cy,
+        pack_vec4_cy as _pack_vec4_cy,
+    )
+    _HAS_CY_ACCEL = True
 except ImportError:
-    _CYTHON_COMPILED = False
+    _HAS_CY_ACCEL = False
 
 _GET_XY = attrgetter("x", "y")
 _GET_XYZ = attrgetter("x", "y", "z")
@@ -36,43 +41,10 @@ def _pack_attrs(lst, start: int, count: int, getter, width: int, dtype) -> np.nd
     ).reshape(count, width)
 
 
-def _pack_vec2_cy(lst, start, count, out):
-    for i in range(count):
-        v = lst[start + i]
-        out[i, 0] = v.x
-        out[i, 1] = v.y
-
-
-def _pack_vec3_cy(lst, start, count, out):
-    for i in range(count):
-        v = lst[start + i]
-        out[i, 0] = v.x
-        out[i, 1] = v.y
-        out[i, 2] = v.z
-
-
-def _pack_vec4_cy(lst, start, count, out):
-    for i in range(count):
-        v = lst[start + i]
-        out[i, 0] = v.x
-        out[i, 1] = v.y
-        out[i, 2] = v.z
-        out[i, 3] = v.w
-
-
-def _pack_color32_cy(lst, start, count, out):
-    for i in range(count):
-        c = lst[start + i]
-        out[i, 0] = c.r
-        out[i, 1] = c.g
-        out[i, 2] = c.b
-        out[i, 3] = c.a
-
-
 def _pack_vec2(lst, start: int, count: int) -> np.ndarray:
     if count == 0:
         return np.zeros((0, 2), dtype=np.float32)
-    if _CYTHON_COMPILED and type(lst) is list:
+    if _HAS_CY_ACCEL and isinstance(lst, list):
         out = np.empty((count, 2), dtype=np.float32)
         _pack_vec2_cy(lst, start, count, out)
         return out
@@ -82,7 +54,7 @@ def _pack_vec2(lst, start: int, count: int) -> np.ndarray:
 def _pack_vec3(lst, start: int, count: int) -> np.ndarray:
     if count == 0:
         return np.zeros((0, 3), dtype=np.float32)
-    if _CYTHON_COMPILED and type(lst) is list:
+    if _HAS_CY_ACCEL and isinstance(lst, list):
         out = np.empty((count, 3), dtype=np.float32)
         _pack_vec3_cy(lst, start, count, out)
         return out
@@ -92,7 +64,7 @@ def _pack_vec3(lst, start: int, count: int) -> np.ndarray:
 def _pack_vec4(lst, start: int, count: int) -> np.ndarray:
     if count == 0:
         return np.zeros((0, 4), dtype=np.float32)
-    if _CYTHON_COMPILED and type(lst) is list:
+    if _HAS_CY_ACCEL and isinstance(lst, list):
         out = np.empty((count, 4), dtype=np.float32)
         _pack_vec4_cy(lst, start, count, out)
         return out
@@ -102,7 +74,7 @@ def _pack_vec4(lst, start: int, count: int) -> np.ndarray:
 def _pack_color32(lst, start: int, count: int) -> np.ndarray:
     if count == 0:
         return np.zeros((0, 4), dtype=np.uint8)
-    if _CYTHON_COMPILED and type(lst) is list:
+    if _HAS_CY_ACCEL and isinstance(lst, list):
         out = np.empty((count, 4), dtype=np.uint8)
         _pack_color32_cy(lst, start, count, out)
         return out

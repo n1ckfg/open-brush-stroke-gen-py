@@ -23,6 +23,14 @@ try:
 except ImportError:
     _CYTHON_COMPILED = False
 
+try:
+    from ._cy_accel import convex_hull_3d_cy as _convex_hull_3d_cy
+except ImportError:
+    _convex_hull_3d_cy = None
+
+_DEFAULT_NUMPY_MIN_WORK = 256
+_USE_CY_HULL = True
+
 
 @dataclass
 class HullVertex:
@@ -381,6 +389,14 @@ def convex_hull_3d(
     n = len(vertices)
     if n < 4:
         return None
+    if (
+        _convex_hull_3d_cy is not None
+        and _USE_CY_HULL
+        and _NUMPY_MIN_WORK == _DEFAULT_NUMPY_MIN_WORK
+    ):
+        return _convex_hull_3d_cy(
+            vertices, plane_distance_tolerance, HullFace, ConvexHull3D
+        )
     tol = max(float(plane_distance_tolerance), 1e-12)
 
     # Deduplicate exact-coincident positions deterministically (keep first index).

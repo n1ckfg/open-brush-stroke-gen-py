@@ -21,6 +21,11 @@ from ..math3d import Color, Color32, HSLColor, Quat, TrTransform, Vec2, Vec3, Ve
 from .base import BaseBrushScript, METERS_TO_UNITS, UNITS_TO_METERS
 from .master_brush import MasterBrush
 
+try:
+    from .._cy_accel import quad_strip_append_leading_quad_cy as _qs_append_cy
+except ImportError:
+    _qs_append_cy = None
+
 
 class QuadStripBrush(BaseBrushScript):
     """Base class of brushes that draw flat ribbons of connected quads.
@@ -205,6 +210,53 @@ class QuadStripBrush(BaseBrushScript):
         aColors = rMasterBrush.m_Colors
 
         stride = self.Stride
+        if _qs_append_cy is not None:
+            alpha = int(max(0.0, min(1.0, opacity01)) * 255.0)
+            cColor = (
+                self.m_Color
+                if alpha == self.m_Color.a
+                else Color32(self.m_Color.r, self.m_Color.g, self.m_Color.b, alpha)
+            )
+            hue_shift = self.m_Desc.m_BackfaceHueShift
+            has_hue_shift = bool(self.m_EnableBackfaces and hue_shift != 0)
+            if has_hue_shift:
+                key = (self.m_Color, hue_shift)
+                cache = self._backface_color_cache
+                if cache is not None and cache[0] == key:
+                    backColor = cache[1]
+                else:
+                    hsl = HSLColor.from_color32(self.m_Color)
+                    hsl.hue_degrees = hsl.hue_degrees + hue_shift
+                    backColor = hsl.to_color().to_color32()
+                    self._backface_color_cache = (key, backColor)
+            else:
+                backColor = cColor
+            new_lead, earliest, need_uv = _qs_append_cy(
+                aVerts,
+                aNorms,
+                aColors,
+                self.m_LeadingQuadIndex,
+                self.m_InitialQuadIndex,
+                self.m_LastSegmentLengthSolids,
+                stride,
+                self.m_EnableBackfaces,
+                bGenerateNew,
+                cColor,
+                backColor,
+                has_hue_shift,
+                vCenter,
+                vForward,
+                vNormal,
+                vRight,
+                self.m_LastQuadCenter,
+                self.m_LastQuadForward,
+                self.m_LastQuadRight,
+            )
+            self.m_LeadingQuadIndex = new_lead
+            if need_uv >= 0:
+                self.UpdateUVsForQuad(need_uv)
+            return earliest
+
         iVertIndex = self.m_LeadingQuadIndex * 6
         self._position_quad(aVerts, iVertIndex, vCenter, vForward, vRight)
         for i in range(6):

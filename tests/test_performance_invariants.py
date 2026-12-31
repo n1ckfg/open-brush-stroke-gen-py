@@ -101,6 +101,22 @@ def test_convex_hull_python_and_numpy_paths_agree(monkeypatch, cloud):
     assert python_only == numpy_only
 
 
+@pytest.mark.parametrize("cloud", list(_clouds()), ids=["gauss", "grid", "sphere", "dupes", "small"])
+def test_convex_hull_cy_matches_python_and_numpy(monkeypatch, cloud):
+    if convex_hull._convex_hull_3d_cy is None:
+        return
+    monkeypatch.setattr(convex_hull, "_USE_CY_HULL", False)
+    monkeypatch.setattr(convex_hull, "_NUMPY_MIN_WORK", 10**12)
+    python_only = _hull(cloud)
+    monkeypatch.setattr(convex_hull, "_NUMPY_MIN_WORK", 0)
+    numpy_only = _hull(cloud)
+    monkeypatch.setattr(convex_hull, "_NUMPY_MIN_WORK", convex_hull._DEFAULT_NUMPY_MIN_WORK)
+    monkeypatch.setattr(convex_hull, "_USE_CY_HULL", True)
+    cy_only = _hull(cloud)
+    assert python_only is not None
+    assert cy_only == python_only == numpy_only
+
+
 def test_master_brush_instances_do_not_share_lists():
     a, b = MasterBrush(), MasterBrush()
     for name in ("m_Vertices", "m_Tris", "m_Normals", "m_UVs", "m_UVWs", "m_Colors", "m_Tangents"):

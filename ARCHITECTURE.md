@@ -323,7 +323,7 @@ Each shader file `<ShaderName>.wgsl` is a body providing `vs_main` and `fs_main`
 ## 6. Tooling, Examples & Verification
 
 - **Optional Cython build (`setup.py`)**:
-  - `python3 setup.py build_ext --inplace -j 4` (or `pip install -e ".[cython]"`) compiles the 4 core modules (`math3d`, `rng`, `convex_hull`, `geometry_pool`) and 15 hot brush modules using `.py` + `.pxd` pure-Python mode.
+  - `python3 setup.py build_ext --inplace -j 4` (or `pip install -e ".[cython]"`) compiles the 4 core modules (`math3d`, `rng`, `convex_hull`, `geometry_pool`), C-level acceleration kernels (`_cy_accel.pyx`: Quickhull, attribute packers, `BaseBrushScript`/`QuadStrip*`, and `TubeBrush` inner loops), and 15 hot brush modules using `-ffp-contract=off` (strict IEEE-754 rounding matching pure Python bit-for-bit).
   - Pure-Python installs need neither Cython nor a C compiler; set `OPENBRUSH_PURE_PYTHON=1` to skip compilation in `setup.py`.
 - **Tools (`tools/`)**:
   - `extract_assets.py` — regenerates `data/` from a Unity project checkout (`--source`, `--out`, `OPENBRUSH_SOURCE`).
